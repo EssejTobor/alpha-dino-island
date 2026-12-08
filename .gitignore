@@ -1,0 +1,29 @@
+# Local clutter
+node_modules/
+.playwright-mcp/
+.uv-cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# Downloaded source models stay off GitHub; the game ships converted .js copies
+reference-assets/
+*.glb
+*.gltf
+*.fbx
+
+# proof/ holds videos, screenshots, test results and saved worlds from
+# development. The game loads none of it (see tools/playable-files.cjs).
+# Ignore everything in it except the few files listed after it.
+proof/**
+!proof/**/
+
+# Kept: the model licence record that build docs/ASSET-CREDITS.md links to
+!proof/archive-update/source-inventory.json
+
+# Kept: the art-check scripts and the small files they read
+!proof/expansion/art/*.cjs
+!proof/expansion/art/model-study.html
+!proof/expansion/art/prior-portrait-function.txt
+!proof/expansion/art/v040-portrait-reference.json

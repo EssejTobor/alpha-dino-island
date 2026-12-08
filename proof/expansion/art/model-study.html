@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Alpha Dino Island · Creature study</title>
+<style>
+  * { box-sizing: border-box }
+  html, body, canvas, #labels { width:100%;height:100%;margin:0;overflow:hidden }
+  body { background:#d8dfd6;color:#354440;font:600 17px/1.35 Arial,sans-serif }
+  canvas,#labels { display:block;position:absolute;inset:0 }
+  #labels { display:grid;pointer-events:none }
+  .label { align-self:end;text-align:center;margin:0;padding:7px 2px 9px;background:#d8dfd6;letter-spacing:.01em }
+  .label small { display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#62736b }
+</style>
+<canvas aria-label="Rendered expedition animals"></canvas><div id="labels"></div>
+<script src="../../../vendor/three-r187.classic.js"></script>
+<script src="../../../creatures.js"></script>
+<script src="../../../expedition-models.js"></script>
+<script src="../../../expedition-species.js"></script>
+<script>
+"use strict";
+// This contact sheet uses the same classic scripts, skinned geometry, shader,
+// state animations and ground sampler as the playable island.
+const T=FlightThree,I=DinoIsland,qs=new URLSearchParams(location.search);
+const mode=qs.get("view")||"film",batch=Math.min(2,Math.max(0,Number(qs.get("batch")||0)));
+const blind=qs.has("blind"),film=mode==="film",motion=mode==="motion";
+const expansion=Object.keys(I.species).slice(8,30),hybrids=["alphahybrid","deltacrest"];
+const keys=film?hybrids.flatMap(k=>[k,k,k]):motion?hybrids.flatMap(k=>[k,k]):expansion.slice(batch*8,batch*8+8);
+const cols=film?3:motion?2:keys.length===6?3:4,rows=2;
+const labelGrid=document.querySelector("#labels");
+labelGrid.style.gridTemplateColumns="repeat("+cols+",1fr)";
+labelGrid.style.gridTemplateRows="repeat("+rows+",1fr)";
+const renderer=new T.WebGLRenderer({canvas:document.querySelector("canvas"),antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight,false);renderer.shadowMap.enabled=true;
+renderer.setScissorTest(true);
+const aw=innerWidth/cols,ah=innerHeight/rows,aspect=aw/ah;
+const scenes=keys.map((key,index)=>{
+  const data=I.species[key],model=I.makeCreature(T,key,.46),scene=new T.Scene();
+  const head=model.mesh.skeleton.bones.find(b=>b.name==="skull");
+  const view=film?["side","quarter","face"][index%3]:motion?["side","quarter"][index%2]:mode;
+  const label=document.createElement("div"),caption=document.createElement("small");label.className="label";
+  if(!blind)label.append(document.createTextNode(data.name+" · "+data.letter));
+  if(film||motion)caption.textContent={side:"Side profile",quarter:"Three-quarter view",face:"Skull and jaw"}[view];
+  label.append(caption);labelGrid.append(label);
+  scene.background=new T.Color(0xd8dfd6);scene.add(model.group);
+  model.setGroundSampler(()=>0);
+  const box=model.mesh.geometry.boundingBox,center=new T.Vector3(),size=new T.Vector3();
+  box.getCenter(center);box.getSize(size);
+  const light=new T.HemisphereLight(0xf1f5f8,0xa7aba0,1.55),sun=new T.DirectionalLight(0xffefd9,2.32);
+  sun.position.set(-.71,.99,.61).normalize().multiplyScalar(size.length()*1.8);
+  sun.target.position.copy(center);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  const range=size.length()*.91;
+  Object.assign(sun.shadow.camera,{left:-range,right:range,top:range,bottom:-range,near:.035,far:size.length()*4.15});
+  sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00035;sun.shadow.normalBias=.0016;
+  scene.add(light,sun,sun.target);
+  const floor=new T.Mesh(new T.PlaneGeometry(180,180),new T.ShadowMaterial({opacity:.17}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-.018;floor.receiveShadow=true;scene.add(floor);
+  const direction=view==="side"?new T.Vector3(-1,.055,.035):
+    view==="face"?new T.Vector3(-1,.14,.78):new T.Vector3(-1,.17,.65);
+  direction.normalize();
+  const camera=new T.OrthographicCamera(-1,1,1,-1,.025,150),target=new T.Vector3();
+  camera.position.copy(center).addScaledVector(direction,55);camera.lookAt(center);camera.updateMatrixWorld();
+  const projected=new T.Box3().makeEmpty();
+  for(const x of [box.min.x,box.max.x]) for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){
+    projected.expandByPoint(new T.Vector3(x,y,z).applyMatrix4(camera.matrixWorldInverse));
+  }
+  const half=view==="face"?(key==="deltacrest"?2.25:1.35):Math.max((projected.max.x-projected.min.x)/aspect,
+    projected.max.y-projected.min.y)*.57;
+  camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();
+  return {key,data,model,scene,head,view,sun,camera,center,size,direction,target,half,index};
+});
+function pose(t,advance,draw=true){
+  let phase="idle",speed=0,travel=0,heading=0;
+  if(motion){
+    if(t<.65) phase="idle";
+    else if(t<2.72){phase="wander";speed=1;travel=t-.65;heading=(t-.65)*.23;}
+    else {travel=2.07;heading=2.07*.23;phase=t<3.55?"warn":t<3.99?"strike":t<5.12?"recover":"calm";}
+  } else if(film){phase="alert";}
+  for(const o of scenes){
+    if(advance){
+      const group=o.model.group;
+      group.position.set(motion?.23*travel*travel:0,0,motion?travel*.78:0);group.rotation.y=heading;
+      const action=film&&o.view==="face"?(t<.78?"warn":"strike"):phase;
+      o.model.animate(t,speed*o.data.walkSpeed,action,.55);o.scene.updateMatrixWorld(true);
+    }
+    if(!draw)continue;
+    const group=o.model.group;
+    if(o.view==="face"){
+      o.target.set(0,o.key==="deltacrest"?.02:-.14,o.key==="deltacrest"?1.21:.88);
+      o.head.localToWorld(o.target);
+    } else {
+      o.target.copy(o.center);o.target.y-=o.half*.07;o.target.add(group.position);
+    }
+    o.camera.position.copy(o.target).addScaledVector(o.direction,55);o.camera.lookAt(o.target);
+    const col=o.index%cols,row=Math.floor(o.index/cols);
+    const left=Math.round(col*aw),right=Math.round((col+1)*aw),bottom=Math.round((rows-row-1)*ah),top=Math.round((rows-row)*ah);
+    renderer.setScissor(left,bottom,right-left,top-bottom);renderer.setViewport(left,bottom,right-left,top-bottom);
+    renderer.render(o.scene,o.camera);
+  }
+}
+let current=0;
+window.artFrame=function artFrame(t) {
+  if(t<current){current=0;for(const o of scenes){o.model.setGroundSampler(()=>0);o.model.animate(0,0,"idle",.55);}}
+  // Feed every intervening simulation tick to the world-space gait even when
+  // a recording or a browser snapshot advances by more than one video frame.
+  while(current+1/60<t-.00001){current+=1/60;pose(current,true,false);}
+  current=t;pose(t,true);
+};
+window.artFrame(motion?0:film?.979:1.12);window.artReady=true;
+if(motion&&qs.has("live")){
+  const start=performance.now();
+  function next(now){window.artFrame(((now-start)/1000)%6.6);requestAnimationFrame(next);}
+  requestAnimationFrame(next);
+}
+</script>
+</html>

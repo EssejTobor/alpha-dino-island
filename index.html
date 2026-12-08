@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172c25">
+  <title>Alpha Dino Island</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="island.css">
+  <script defer src="vendor/three-r187.classic.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="creatures.js"></script>
+  <script defer src="expedition-models.js"></script>
+  <script defer src="watershed-species.js"></script>
+  <script defer src="expedition-species.js"></script>
+  <script defer src="hybrid-assets/indominus.js"></script>
+  <script defer src="hybrid-assets/distortus.js"></script>
+  <script defer src="hybrid-motion.js"></script>
+  <script defer src="hybrid-models.js"></script>
+  <script defer src="safari-models.js"></script>
+  <script defer src="safari-assets/mosasaurus.js"></script>
+  <script defer src="safari-assets/plesiosaurus.js"></script>
+  <script defer src="waterway-models.js"></script>
+  <script defer src="ocean-assets/tylosaurus.js"></script>
+  <script defer src="ocean-assets/atlantic-explorer.js"></script>
+  <script defer src="ocean-archive.js"></script>
+  <script defer src="marine-wildlife.js"></script>
+  <script defer src="archive-land.js"></script>
+  <script defer src="safari-terrain.js"></script>
+  <script defer src="park.js"></script>
+  <script defer src="aircraft-assets/as350.js"></script>
+  <script defer src="equipment.js"></script>
+  <script defer src="safari-residents.js"></script>
+  <script defer src="world-files.js"></script>
+  <script defer src="wildlife.js"></script>
+  <script defer src="interface.js"></script>
+  <script defer src="pilot.js"></script>
+  <script defer src="submarine-model.js"></script>
+  <script defer src="dive.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="boot.js"></script>
+</head>
+<body data-phase="loading">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 52 56"><path fill="currentColor" fill-rule="evenodd" d="M26 1 48 10v23c0 8-11 16-22 22C15 49 4 41 4 33V10Zm0 4L8 13v20c0 5 7 12 18 18 11-6 18-13 18-18V13Z"/><path fill="currentColor" d="M24 41c-1-5 0-8-4-10l-7-10 3 1 8 6-3-14 2-4 5 17 6-11 3-2-4 14 6-4 1 1-6 9-5 3-2 7z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zm6-2v15m8-12v15"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 21a7 7 0 0 1-7-7V9a7 7 0 1 1 14 0v5a7 7 0 0 1-7 7Zm0-18v7M5 10h14"/><path fill="currentColor" stroke="none" d="M11 3.4A6 6 0 0 0 6 9h5Z"/></symbol>
+    <symbol id="i-charm" viewBox="0 0 24 24"><path d="M12 21a7 7 0 0 1-7-7V9a7 7 0 1 1 14 0v5a7 7 0 0 1-7 7Zm0-18v7M5 10h14"/><path fill="currentColor" stroke="none" d="M13 3.4A6 6 0 0 1 18 9h-5Z"/></symbol>
+    <symbol id="i-look" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <linearGradient id="half-heart"><stop offset="50%" stop-color="#f7a659"/><stop offset="50%" stop-color="#283a2f"/></linearGradient>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path stroke-width="1.6" d="M12 20 4.1 12.2C-1.4 6.4 6.3 0.5 12 6.2c5.7-5.7 13.4.2 7.9 6Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1m-10 4h8"/></symbol>
+  </svg>
+  <canvas id="view" tabindex="-1" aria-label="First-person view of Alpha Dino Island"></canvas>
+  <div id="shade" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand"><svg class="mark"><use href="#i-mark"/></svg><span>ALPHA DINO<br><b>ISLAND</b></span></div>
+    <div id="compass" class="on-field" aria-label="Compass heading"><span id="compass-left"></span><strong id="heading">N</strong><span id="compass-right"></span></div>
+    <div class="tools">
+      <button id="field-home" class="tool" title="Return Home" aria-label="Return Home" hidden><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M6 9v12h5v-6h3v6h4V9"/></svg></button>
+      <button id="map-button" class="tool on-field" title="Park map and pause menu" aria-label="Park map"><svg><use href="#i-map"/></svg></button>
+      <button id="mute" class="tool" title="Mute sound" aria-label="Mute sound"><svg><use id="sound-icon" href="#i-sound"/></svg></button>
+      <button id="pause" class="tool on-field" title="Pause (Esc)" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="loading" class="center-panel"><div class="eyebrow">Alpha Dino Island</div><h1>Opening the park…</h1></section>
+    <section id="error" class="center-panel" hidden><div class="eyebrow">Alpha Dino Island</div><h1>The park couldn’t open</h1><p id="error-message"></p><button id="retry" class="primary">Retry</button></section>
+    <section id="title" class="title-panel" hidden>
+      <div class="eyebrow title-tag"><span class="signal"></span>Coastal expedition</div>
+      <h1>Alpha Dino<br><em>Island</em></h1>
+      <p>Walk the dinosaur trails, fly inland or board the submarine at the beach dock.</p>
+      <button id="start" class="primary large">New World <svg><use href="#i-arrow"/></svg></button>
+      <div class="world-controls"><select id="world-list" aria-label="Saved worlds" hidden></select><button id="continue-world" class="glass" hidden>Continue</button><button id="open-title" class="glass">Open World</button></div>
+      <small id="title-status" role="status"></small>
+    </section>
+    <input id="world-file" type="file" accept=".json,application/json" hidden>
+    <div id="title-foot" hidden><svg><use href="#i-pin"/></svg><span>Beach safari</span><i></i><span>Arrival Camp</span></div>
+    <section id="flight" hidden>
+      <div class="flight-caption"><div class="eyebrow"><span class="signal"></span>Helicopter arrival</div><h2 id="flight-leg">Coastal approach</h2><div class="flight-line"><i id="flight-progress"></i></div></div>
+      <button id="skip" class="glass">Skip arrival <svg><use href="#i-arrow"/></svg></button>
+    </section>
+    <div id="field" hidden>
+      <div id="reticle" aria-hidden="true"><b></b></div><div id="brackets" hidden><i></i><i></i><i></i><i></i></div>
+      <div id="target-label" hidden></div><div id="sighting-bearing" hidden></div>
+      <div class="location"><span class="eyebrow"><svg><use href="#i-pin"/></svg> Current location</span><strong id="area">Arrival Camp</strong></div>
+      <div id="instructions" class="instruction-strip"><span><svg><use href="#i-move"/></svg>Hold left to walk · Shift to run</span><span><svg><use href="#i-look"/></svg>Move to look</span><span><svg><use href="#i-charm"/></svg>Right-click to stun or heal</span></div>
+      <div id="vitals"><div id="hearts" aria-label="Health"></div><div class="score-line"><span>Score</span><b id="score">0</b></div><div id="streak" title="Five correct letters in a row"></div></div>
+    </div>
+    <button id="board" class="glass helicopter-action" hidden>Board helicopter</button>
+    <div id="sub-berth-actions" class="helicopter-action" hidden>
+      <select id="sub-hull" aria-label="Submarine model" class="glass"><option value="mini">Research mini sub</option><option value="atlantic">Atlantic Explorer</option></select>
+      <button id="board-sub" class="glass" hidden>Board submarine</button>
+    </div>
+    <section id="dive-instruments" aria-label="Submarine controls" hidden>
+      <div class="pilot-strip"><select id="dive-course" aria-label="Submarine destination"><option value="lake">Heron Lake</option><option value="dock">Beach dock</option></select><strong id="water-status">Beach berth</strong><span id="dive-depth">Surface</span><button id="dock-sub" class="glass">Dock <kbd>L</kbd></button></div>
+      <div class="pilot-guide">Hold left to cruise · Space to rise · Shift + Space to dive · Right-click to stun</div>
+    </section>
+    <section id="flight-instruments" aria-label="Helicopter controls" hidden>
+      <div class="pilot-strip"><strong id="air-status">On the pad</strong><span id="air-height">0 m</span><button id="land-aircraft" class="glass"><span id="land-label">Step out</span> <kbd>L</kbd></button></div>
+      <div class="pilot-guide">Hold left to fly · Space to climb · Shift + Space to descend</div>
+    </section>
+    <div id="toast" role="status" hidden></div>
+    <section id="encounter" class="card field-card" role="dialog" aria-label="Dinosaur encounter" tabindex="-1" hidden>
+      <div class="eyebrow"><span class="signal"></span>Dinosaur encounter</div>
+      <h2>What letter starts this dinosaur’s name?</h2>
+      <p id="hint-line" class="hint-line" aria-live="polite" hidden></p>
+      <p id="try-letter" aria-live="polite" hidden>Try another letter, or ask Dad for a hint.</p>
+      <label id="answer-label" for="answer">Type one letter on your keyboard.</label>
+      <div id="dino-answer-home"></div>
+      <div class="link-row"><button id="hint" class="plain"><svg><use href="#i-key"/></svg>Dad hint <kbd>Space</kbd></button><button id="leave-animal" class="plain" hidden>Leave animal</button></div>
+    </section>
+    <section id="result" class="card field-card" role="dialog" aria-label="Encounter result" tabindex="-1" hidden>
+      <div id="result-type" class="eyebrow"><span class="signal"></span>Encounter result</div>
+      <h2 id="result-name" class="species-name"></h2><p id="result-detail"></p>
+      <button id="retry-rescue" class="plain" hidden>Try another letter</button>
+      <button id="continue" class="primary">Continue exploring <svg><use href="#i-arrow"/></svg></button>
+    </section>
+    <section id="relay" class="card relay-card" role="dialog" aria-label="Supply relay" tabindex="-1" hidden>
+      <div class="eyebrow"><span class="signal"></span>Park equipment</div><h2>Supply relay</h2>
+      <div class="cell-task"><b id="cell-letter">A</b><p>This power cell is marked <strong id="cell-name">A</strong>. Find it on the keyboard.</p></div>
+      <div id="relay-answer-home"></div><p id="relay-feedback" aria-live="polite"></p>
+      <div class="board-label"><span>Choose a cell</span><span id="relay-count">0 / 26 lit</span></div><div id="lamps" aria-label="Choose a letter"></div>
+      <button id="leave-relay" class="plain">Return to the park <svg><use href="#i-arrow"/></svg></button>
+    </section>
+    <div id="answer-control" hidden><input id="answer" type="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Type one letter on your keyboard."><button id="ok" class="primary">OK <svg><use href="#i-arrow"/></svg></button></div>
+    <section id="menu" class="card menu-card" role="dialog" aria-label="Paused" tabindex="-1" hidden>
+      <div class="menu-top"><div><div class="eyebrow"><span class="signal"></span>Expedition paused</div><h2>Beach safari</h2></div><span id="best">Best 0</span></div>
+      <div class="menu-content"><div class="map-layout"><div id="map-frame"><canvas id="park-map" width="680" height="428" aria-label="Island trails, habitats and your position"></canvas></div>
+      <div class="preferences"><label for="sensitivity">Look sensitivity</label><input id="sensitivity" type="range" min="50" max="150" step="10" value="100">
+      <label for="pace">Travel speed</label><select id="pace"><option value="expedition">Expedition</option><option value="stroll">Stroll</option></select>
+      <label for="quality">Graphics detail</label><select id="quality"><option value="standard">Standard</option><option value="low">Low</option><option value="high">High</option></select>
+      <button id="menu-sound" class="plain">Sound on</button><small id="storage-note" hidden>Best score lasts for this session.</small></div></div>
+      <div class="world-controls"><button id="home" class="plain">Return Home</button><button id="export-world" class="plain">Save World</button><button id="open-menu" class="plain">Open World</button><button id="choose-folder" class="plain" hidden>Choose save folder</button></div><small id="world-status" role="status"></small>
+      <div id="journal">
+        <div class="journal-line"><strong>Field notebook</strong><span id="discovery-count"></span></div>
+        <div class="journal-line"><button id="open-notebook" class="plain" type="button" aria-expanded="false" aria-controls="notebook-pages">View discoveries</button><button id="track-sighting" class="plain" type="button" aria-pressed="false">Track a new sighting</button></div>
+        <div id="notebook-pages" hidden><h3>Dinosaurs</h3><p id="real-list"></p><h3>Fictional creatures</h3><p id="fiction-list"></p></div>
+      </div>
+      </div>
+      <div class="menu-actions"><button id="resume" class="primary">Resume <svg><use href="#i-arrow"/></svg></button><button id="restart" class="plain">New World</button><button id="replay" class="plain">Saved worlds</button></div>
+    </section>
+    <section id="over" class="card center-panel" role="dialog" aria-label="Game over" tabindex="-1" hidden><div class="eyebrow"><span class="signal"></span>Expedition ended</div><h2>Game over</h2><p>The rangers brought you back to camp.</p><div class="tally"><span>Final score <b id="final-score"></b></span><span>Best score <b id="final-best"></b></span><span>Stunned or healed <b id="final-charms"></b></span></div><button id="again" class="primary large">Continue at camp <svg><use href="#i-arrow"/></svg></button></section>
+  </main>
+</body>
+</html>

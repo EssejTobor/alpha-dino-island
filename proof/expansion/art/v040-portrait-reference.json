@@ -1,0 +1,111 @@
+{
+  "release": "0.4.0 procedural roster",
+  "portableFiles": {
+    "index.html": "a19b66539abd2eb79b861b4fda0787a75e6e7bf80d26b1c43d36452fd2268914",
+    "island.css": "b641f96e2c10b4cd8314091de8cf853dcca0a0c4ede357aa56478525e7462d3b",
+    "settings.js": "245235671675dcbe243c2ccb55835e9887ddbe0869995752f68ca61b6d58d9b7",
+    "creatures.js": "4e469fc179acd7c6eaeafb8311d72ea0f0c1dead3c2a967b75d5c6202436fb10",
+    "expedition-models.js": "4ff7d920bde97a9198741e5f03cb554fd6b58fbfb2fb539df20fe26478d3ab64",
+    "expedition-species.js": "23e4de859f114f3266b0bad5229f6e3c26aa2e256f20064238a124d72cd08bba",
+    "park.js": "27deea1a9ae74f25c9118d29ec3e58f6fe82e1c61559eab32820b4054e7ba1ad",
+    "equipment.js": "9216aaeffb00154519a4746145b3fb4cb9b7a8286a46d92028cd04b0fe9237f5",
+    "wildlife.js": "f00ea57aaa5fece27b727ec6970b23c4805da2f90639ff3f1a7c5323142c195d",
+    "interface.js": "18c1b016f5383ac3988885839509dc861781667eb2baf4f1702926f725dab69c",
+    "game.js": "3bdcb235a826b6306898e3e67c3f832e3b44ea529db559e7d65116efe29c8362",
+    "boot.js": "96502ca1c9e0b35e47889b39efd055eae16530904cc75b2520c5ffe4ecaf925a",
+    "vendor/three-r187.classic.js": "a0b7b0dd6199f0b88f9ed0b4fd813558e9e2877ba37a33bf68100159d5de655f",
+    "vendor/THREE-LICENSE.txt": "0af7019dfdd3acb2a05f9efbb7e0017d0ab1a83cde4b88a7dc88a2b47ebe8ca7",
+    "ASSET-CREDITS.md": "e0c3209a02b2de18c5606ebfa61720ac6e262ef421b33dfab0bb1959814b23e3"
+  },
+  "sourceRun": {
+    "seed": 72048,
+    "finish": "2026-12-04T01:01:35.901Z",
+    "images": [
+      {
+        "name": "Distortus rex",
+        "key": "deltacrest",
+        "letter": "D",
+        "fictional": true,
+        "encounter": 23,
+        "actor": "3-4-33",
+        "trustedRightClick": 23,
+        "area": "Floodplain Delta",
+        "position": {
+          "x": -47.95,
+          "z": -89.69
+        },
+        "blank": {
+          "tag": "INPUT",
+          "focused": true,
+          "value": "",
+          "placeholder": ""
+        },
+        "submit": "Enter",
+        "question": "encounters/distortus-rex-question.jpg",
+        "trail": {
+          "file": "encounters/distortus-rex-trail.jpg",
+          "time": 276.88510000003424,
+          "actor": "3-4-33",
+          "state": "feed",
+          "range": 17.5
+        },
+        "result": "encounters/distortus-rex-result.jpg",
+        "points": 100,
+        "score": 1900,
+        "simulationSeconds": 277.04
+      },
+      {
+        "name": "Indominus rex",
+        "key": "alphahybrid",
+        "letter": "I",
+        "fictional": true,
+        "encounter": 34,
+        "actor": "3-2-59",
+        "trustedRightClick": 34,
+        "area": "Fern Valley",
+        "position": {
+          "x": 30.88,
+          "z": -70.73
+        },
+        "blank": {
+          "tag": "INPUT",
+          "focused": true,
+          "value": "",
+          "placeholder": ""
+        },
+        "submit": "OK",
+        "question": "encounters/indominus-rex-question.jpg",
+        "trail": {
+          "file": "encounters/indominus-rex-trail.jpg",
+          "time": 406.29680000006647,
+          "actor": "3-2-59",
+          "state": "idle",
+          "range": 18.9
+        },
+        "result": "encounters/indominus-rex-result.jpg",
+        "points": 100,
+        "score": 2600,
+        "simulationSeconds": 406.48
+      }
+    ],
+    "rejectedIndominusA": {
+      "letter": "A",
+      "before": {
+        "score": 2300,
+        "health": 3,
+        "charms": 29,
+        "streak": 4
+      },
+      "after": {
+        "score": 2300,
+        "health": 2,
+        "charms": 29,
+        "streak": 0
+      },
+      "area": "Floodplain Delta",
+      "actor": "3-2-34",
+      "trustedRightClick": 30,
+      "result": "encounters/indominus-rex-wrong-a.jpg"
+    }
+  }
+}
