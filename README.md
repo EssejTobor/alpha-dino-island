@@ -106,8 +106,10 @@ Development history: [PLAN.md](PLAN.md) (plan and verification), [CHANGELOG.md](
 
 ---
 
-## Credits
+## License and credits
 
-3D models by other artists are used under their own licences, mostly [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each artist, source and licence is listed in [build docs/ASSET-CREDITS.md](build%20docs/ASSET-CREDITS.md). Three.js is MIT-licensed: see [vendor/THREE-LICENSE.txt](vendor/THREE-LICENSE.txt).
+3D models by other artists are used under their own licenses, mostly [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each artist, source and licence is listed in [build docs/ASSET-CREDITS.md](build%20docs/ASSET-CREDITS.md). Three.js is MIT-licensed: see [vendor/THREE-LICENSE.txt](vendor/THREE-LICENSE.txt).
 
 This is a non-commercial fan project. Indominus rex, Distortus rex, Indoraptor and Godzilla are characters owned by their respective rights holders. This project is not affiliated with or endorsed by them.
+
+The game's own code is released under the MIT License: you may use, change and share it, as long as you keep the copyright notice.
