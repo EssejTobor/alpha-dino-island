@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.13.0"
+version: "0.12.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-09 12:25 AM EST
+updated: 2026-12-09 1:09 AM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -24,39 +24,41 @@ You do **not** need a GitHub account to download it.
 
 ### Step 1 — Download
 
-[**Download Alpha Dino Island (ZIP)**](https://github.com/EssejTobor/alpha-dino-island/archive/refs/heads/main.zip)
+1. Open the [game’s GitHub page](https://github.com/EssejTobor/alpha-dino-island/tree/main). At the top of the page, look just above the list of folders. Click the green **Code** button on the right.
 
-If a **Save As** window opens, choose **Downloads** and click **Save**. That folder is already on your computer. If the download starts on its own, look there when it finishes.
+   ![The Alpha Dino Island page. The green Code button sits above the file list, just to the left of About.](agents-workshop/readme-images/github-code-button.png)
 
-<img src="agents-workshop/readme-images/save-zip-to-downloads.png" width="400" alt="Example Save As window with Downloads selected, the game ZIP as the filename and the Save button highlighted.">
+2. A menu opens underneath **Code**. Click its last item, **Download ZIP**.
 
-<details>
-<summary>Show me how to download from the GitHub page</summary>
+   ![The Code menu is open. Download ZIP is at the bottom, below Open with GitHub Desktop.](agents-workshop/readme-images/github-download-zip.png)
 
-1. Open the [game’s GitHub page](https://github.com/EssejTobor/alpha-dino-island/tree/main). Above the list of files, click the green **Code** button.
+3. If a **Save As** window opens, choose **Downloads** and click **Save**. If the file starts downloading right away, wait for it to finish. The file is called `alpha-dino-island-main.zip`.
 
-   <img src="agents-workshop/readme-images/github-code-button.png" width="400" alt="The green Code button at the right end of the toolbar is outlined in yellow.">
+   ![Windows Save As example. The first arrow points to Downloads and the second points to the Save button beside the filename.](agents-workshop/readme-images/save-zip-to-downloads.png)
 
-2. At the bottom of the menu, click **Download ZIP**.
-
-   <img src="agents-workshop/readme-images/github-download-zip.png" width="370" alt="Download ZIP is the last item in the Code menu, outlined in yellow.">
-
-</details>
+   If you can’t find the green button, this link starts the same download. [Download the game ZIP](https://github.com/EssejTobor/alpha-dino-island/archive/refs/heads/main.zip)
 
 ### Step 2 — Unzip
 
-The download is a packed file named `alpha-dino-island-main.zip`. Unpacking it creates the folder you’ll play from.
+**On Windows**
 
-- **On Windows**, open **File Explorer** (the folder icon) and choose **Downloads**. Right-click the game’s ZIP file and choose **Extract All…**. Leave the suggested folder as it is and click **Extract**.
-- **On a Mac**, open **Finder** and choose **Downloads**. Double-click the ZIP file. If you already see the unpacked game folder, you’re ready for Step 3.
+1. Hold the **Windows** key and tap **E**. A File Explorer window opens. Click **Downloads** on the left.
+2. Find **alpha-dino-island-main.zip**. Windows may hide the final **.zip**. Click the file once with the **right** mouse button, then click **Extract All…** in the menu.
 
-<img src="agents-workshop/readme-images/unzip-game-folder.png" width="540" alt="Unpacking alpha-dino-island-main.zip creates a regular folder called alpha-dino-island-main.">
+   ![A Windows right-click menu for the ZIP file. The arrow points to Extract All.](agents-workshop/readme-images/windows-extract-all-menu.png)
 
-You can leave the game in **Downloads**. If you prefer **Documents** or your Desktop, move the whole unpacked folder there before you play.
+3. In the window that opens, leave the folder name as it is and click **Extract**. When it finishes, look for the new **alpha-dino-island-main** folder in Downloads. Windows may already have opened it for you.
+
+   ![Windows extraction window. Your folder name will be different from this example. The arrow points to Extract at the bottom right.](agents-workshop/readme-images/windows-extract-game.png)
+
+**On a Mac**
+
+1. Click **Finder** (the smiling face in the Dock), then click **Downloads** on the left.
+2. Double-click **alpha-dino-island-main.zip**. A folder named **alpha-dino-island-main** appears beside it. If you already see that folder, continue to Step 3.
 
 ### Step 3 — Play
 
-1. Open the unpacked **alpha-dino-island-main** folder. If the only thing inside is another folder with the same name, open that one too.
+1. Open the new **alpha-dino-island-main** folder. If the only thing inside is another folder with the same name, open that one too. You’re in the right place when you see a **game** folder and a file called **index.html**.
 2. Double-click **`index.html`**. On some computers it shows as **index** with a browser icon.
 3. When the island’s title screen opens in your browser, click **New World**.
 

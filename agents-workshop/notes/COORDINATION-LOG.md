@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.3.3"
+version: "0.3.4"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-09 12:24 AM EST
+updated: 2026-12-09 1:14 AM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -132,3 +132,5 @@ related: []
 - 2026-12-08 11:23 PM EST · The user played the refactor, recognized the familiar places and existing flaws, and accepted 0.11.0. [The release entry](../../CHANGELOG.md#0110--2026-12-08) records the checks. The first four agreed gameplay changes are now in the [0.12.0 plan](../../plans/now.md). Future contributors can run their own local checks. The test worlds and baseline pictures remain local.
 - 2026-12-09 12:11 AM EST · The user chose [readme-images/](../readme-images/) for public illustrations of the README’s Download, Unzip and Play steps. The folder is ready for the user’s screenshots.
 - 2026-12-09 12:24 AM EST · The [family setup guide](../../README.md#how-to-get-the-game-on-your-computer) links directly to the ZIP from `main`. The two GitHub pictures highlight Code and Download ZIP. Generic examples show saving and unzipping in Downloads so families can follow along without seeing anyone’s personal folders. The New World picture came from a fresh copy of the public ZIP. That copy opened offline in Chrome and Edge on Windows, answered a letter question and flew the helicopter.
+- 2026-12-09 1:05 AM EST · The user wants readers to recognize the actual page. The download steps now show the two supplied screenshots at their original framing, each with one arrow. Windows and Mac have separate numbered unzip instructions. The README header is back at 0.12.0.
+- 2026-12-09 1:14 AM EST · The Windows pictures show the actual Save As window, Extract All menu item and Extract button. A disposable Downloads folder supplied the example. All six pictures opened beside their instructions at desktop and phone widths.
