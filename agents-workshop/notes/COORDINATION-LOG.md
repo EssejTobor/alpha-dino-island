@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.3.1"
+version: "0.3.3"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-08 11:41 PM EST
+updated: 2026-12-09 12:24 AM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -130,3 +130,5 @@ related: []
 - 2026-12-08 11:09 PM EST · The old tools, proof, playtest pictures and working documents moved into the workshop. The model guide retains its recommendations and outside sources. The [credits](../../CREDITS.md) and the model licence inventory go in the repository. The user keeps all saved worlds, local tests and their results off GitHub and out of the portable game. The old planning file’s direction now lives in the [game standards](../../game/STANDARDS.md), and its unfinished work lives in [plans](../../plans/now.md).
 - 2026-12-08 11:13 PM EST · The retired plan recorded the provenance of the original game snapshot and its MIT licence.
 - 2026-12-08 11:23 PM EST · The user played the refactor, recognized the familiar places and existing flaws, and accepted 0.11.0. [The release entry](../../CHANGELOG.md#0110--2026-12-08) records the checks. The first four agreed gameplay changes are now in the [0.12.0 plan](../../plans/now.md). Future contributors can run their own local checks. The test worlds and baseline pictures remain local.
+- 2026-12-09 12:11 AM EST · The user chose [readme-images/](../readme-images/) for public illustrations of the README’s Download, Unzip and Play steps. The folder is ready for the user’s screenshots.
+- 2026-12-09 12:24 AM EST · The [family setup guide](../../README.md#how-to-get-the-game-on-your-computer) links directly to the ZIP from `main`. The two GitHub pictures highlight Code and Download ZIP. Generic examples show saving and unzipping in Downloads so families can follow along without seeing anyone’s personal folders. The New World picture came from a fresh copy of the public ZIP. That copy opened offline in Chrome and Edge on Windows, answered a letter question and flew the helicopter.

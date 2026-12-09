@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.12.0"
+version: "0.13.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-08 11:23 PM EST
+updated: 2026-12-09 12:25 AM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -24,24 +24,43 @@ You do **not** need a GitHub account to download it.
 
 ### Step 1 — Download
 
-1. At the top of this page, click the green **`<> Code`** button.
-2. In the menu that opens, click **Download ZIP**.
-3. Your browser saves a file called something like `alpha-dino-island-main.zip`, usually in your **Downloads** folder. It's about 35 MB.
+[**Download Alpha Dino Island (ZIP)**](https://github.com/EssejTobor/alpha-dino-island/archive/refs/heads/main.zip)
+
+If a **Save As** window opens, choose **Downloads** and click **Save**. That folder is already on your computer. If the download starts on its own, look there when it finishes.
+
+<img src="agents-workshop/readme-images/save-zip-to-downloads.png" width="400" alt="Example Save As window with Downloads selected, the game ZIP as the filename and the Save button highlighted.">
+
+<details>
+<summary>Show me how to download from the GitHub page</summary>
+
+1. Open the [game’s GitHub page](https://github.com/EssejTobor/alpha-dino-island/tree/main). Above the list of files, click the green **Code** button.
+
+   <img src="agents-workshop/readme-images/github-code-button.png" width="400" alt="The green Code button at the right end of the toolbar is outlined in yellow.">
+
+2. At the bottom of the menu, click **Download ZIP**.
+
+   <img src="agents-workshop/readme-images/github-download-zip.png" width="370" alt="Download ZIP is the last item in the Code menu, outlined in yellow.">
+
+</details>
 
 ### Step 2 — Unzip
 
-A ZIP file is a packed folder. You need to unpack it first.
+The download is a packed file named `alpha-dino-island-main.zip`. Unpacking it creates the folder you’ll play from.
 
-- **Windows:** open your Downloads folder, right-click the ZIP file, choose **Extract All…**, then click **Extract**.
-- **Mac:** open your Downloads folder and double-click the ZIP file. A normal folder appears next to it.
+- **On Windows**, open **File Explorer** (the folder icon) and choose **Downloads**. Right-click the game’s ZIP file and choose **Extract All…**. Leave the suggested folder as it is and click **Extract**.
+- **On a Mac**, open **Finder** and choose **Downloads**. Double-click the ZIP file. If you already see the unpacked game folder, you’re ready for Step 3.
 
-You can move the unpacked folder anywhere you like, such as your Desktop or Documents. Keep everything inside it together.
+<img src="agents-workshop/readme-images/unzip-game-folder.png" width="540" alt="Unpacking alpha-dino-island-main.zip creates a regular folder called alpha-dino-island-main.">
+
+You can leave the game in **Downloads**. If you prefer **Documents** or your Desktop, move the whole unpacked folder there before you play.
 
 ### Step 3 — Play
 
-1. Open the unpacked folder.
-2. Double-click the file named **`index.html`**. (On some computers it shows as just **index**, with a browser icon.)
-3. The game opens in your web browser. Click **New World** to start.
+1. Open the unpacked **alpha-dino-island-main** folder. If the only thing inside is another folder with the same name, open that one too.
+2. Double-click **`index.html`**. On some computers it shows as **index** with a browser icon.
+3. When the island’s title screen opens in your browser, click **New World**.
+
+   <img src="agents-workshop/readme-images/start-new-world.png" width="560" alt="The Alpha Dino Island title screen has a New World button beneath the game title.">
 
 **If it opens in the wrong program**, right-click `index.html` and choose **Open with**, then pick **Google Chrome** or **Microsoft Edge**. The game was tested in those two browsers on Windows. Safari and Firefox have not been tested yet.
 
@@ -195,9 +214,9 @@ alpha-dino-island/
 │   └── saved-worlds/     Worlds the family keeps, to play again or carry to another computer. The family's
 │                         own worlds and worlds used by tests stay on the machine where they are kept.
 │
-└── agents-workshop/      WHERE PEOPLE AND AGENTS BUILD AND CHECK THE GAME. Never shipped. Everything
-    │                     produced while working goes here, never in game/.
+└── agents-workshop/      WHERE PEOPLE AND AGENTS BUILD, DOCUMENT AND CHECK THE GAME.
     ├── system-map/       The explainer of how the game works: what affects what.
+    ├── readme-images/    Public pictures for downloading, unzipping and opening the game.
     ├── playtests/        The user's screenshots and notes from playing, one dated folder per playtest, kept
     │                     beside later results so a fix can be compared with what prompted it.
     ├── checks/           Check results and test scripts: screenshots, recordings, results, and the saved
