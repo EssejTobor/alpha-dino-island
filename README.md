@@ -1,12 +1,22 @@
+---
+id: alpha-dino-island-readme
+version: "0.12.0"
+title: Alpha Dino Island
+type: index
+summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
+created: 2026-12-05 5:50 PM EST
+updated: 2026-12-08 11:23 PM EST
+tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
+related: [alpha-dino-island-handbook-standards]
+---
+
 # Alpha Dino Island
 
 A first-person dinosaur adventure for a parent and a young child to play together. You explore an island on foot, by helicopter and by submarine. When you meet a dinosaur, the child types the first letter of its name — **T** for *Tyrannosaurus*, **S** for *Stegosaurus* — and learns the alphabet along the way.
 
 The game runs in your web browser, but it does **not** need the internet, an account, or any installation. You download one folder and open one file.
 
-> **This is an early version (0.10.1).** It's playable, but some things may not work right yet. It needs a computer with a **mouse and keyboard**. Phones and tablets are not supported yet.
-
----
+> **This is an early version (0.11.0).** It's playable, But only kind of. There are too many dinosaurs and numerous other little issues. Need to figure out and implement better procedural generation practices. It needs a computer with a **mouse and keyboard**. Phones and tablets are not supported yet.
 
 ## How to get the game on your computer
 
@@ -36,8 +46,6 @@ You can move the unpacked folder anywhere you like, such as your Desktop or Docu
 **If it opens in the wrong program**, right-click `index.html` and choose **Open with**, then pick **Google Chrome** or **Microsoft Edge**. The game was tested in those two browsers on Windows. Safari and Firefox have not been tested yet.
 
 **Tip:** add a bookmark while the game is open, so next time you can open it from the bookmark.
-
----
 
 ## How to play
 
@@ -71,45 +79,159 @@ The game saves your progress in the browser automatically, and **Continue** on t
 
 To keep a world for good, or move it to another computer, open **Pause** and choose **Save World**. This downloads a small file ending in `.json`. Later, choose **Open World** on the title screen and pick that file.
 
----
-
 ## Is it safe?
 
 The game is plain web files: HTML, JavaScript and CSS. It runs entirely on your own computer, makes no internet connections, installs nothing, and collects nothing.
 
----
+[plans/](plans/) holds what is being built now and what comes next. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version. To work on the game, start with [AGENTS.md](AGENTS.md).
 
-## For developers
+## How the repository is organized
 
-The game is a set of classic scripts loaded by `index.html`, with a local copy of [Three.js](https://threejs.org/) in `vendor/`. There is no build step: edit a file and reload the page. `tools/playable-files.cjs` lists every file the game needs to run.
+Open the [interactive system map](agents-workshop/system-map/index.html#modules) to find the code for a change. Its crowding example follows the size of a patch of land, the animals placed there and the rule that wakes the nearest nine. The roster links each animal to its own folder. The tree describes the intended design. The [0.12.0 changes](plans/now.md) identify which parts, including pronunciation and animal spacing, still need gameplay work.
 
-| File | What it controls |
-| --- | --- |
-| `settings.js` | Health, scoring, streak length, movement, reach, population and graphics limits |
-| `creatures.js` | The original eight animals: skeletons, skin and movement |
-| `expedition-species.js`, `watershed-species.js`, `expedition-models.js` | The expanded roster, encounter settings and built-in land models |
-| `hybrid-assets/`, `hybrid-models.js`, `hybrid-motion.js` | The two supplied film-creature models and their movement |
-| `archive-land.js`, `archive-assets/`, `safari-models.js`, `safari-assets/` | The other supplied dinosaur models |
-| `wildlife.js` | Animal behavior: wandering, stalking, grazing, hunting and repopulation |
-| `park.js`, `safari-terrain.js` | Terrain, lighting, landmarks, paths, collision and line of sight |
-| `pilot.js`, `aircraft-assets/` | Helicopter controls, landing and parking |
-| `dive.js`, `submarine-model.js`, `ocean-archive.js`, `ocean-assets/`, `marine-wildlife.js`, `waterway-models.js` | Submarines and water animals |
-| `equipment.js` | Helicopter, camera, gauntlet, particles and synthesized sound |
-| `game.js` | Game state, inputs, letter checking, rewards and recovery |
-| `interface.js`, `index.html`, `island.css` | Questions, on-screen display, map and controls |
-| `world-files.js`, `safari-residents.js` | Saving, loading and resident animals |
-| `boot.js` | Starting the renderer |
+```
+alpha-dino-island/
+│
+├── index.html            The file you double-click to play, offline, with nothing to install.
+├── README.md             What the game is, how to play it, and how the repository and the game are organized.
+├── AGENTS.md             What every agent reads first: where to start reading, and when to stop and ask
+│                         the user.
+├── CLAUDE.md             One line that loads AGENTS.md for Claude Code.
+├── CHANGELOG.md          What changed in each version, newest first.
+├── CREDITS.md            Every model made by someone else: its title, author, source, licence, and what
+│                         we changed. Ships with the game, as the models' licences require.
+├── LICENSE               What others may do with the game's own code.
+│
+├── handbook/             HOW ALL WORK ON THE GAME IS DONE, for people and agents alike: the workflow from
+│   │                     idea to release, what finished looks like, how work is checked, how documents
+│   │                     and code are written. Written once for the whole repository, and updated as
+│   │                     we find better ways of working.
+│   ├── principles.md     The principles everything here follows.
+│   ├── workflow.md       How work moves from an idea to a release; working with the user and other sessions.
+│   ├── done.md           What finished looks like for each kind of work.
+│   ├── verification.md   How each kind of work is checked, and by whom.
+│   ├── documents.md      Document names, metadata, versions, root files, and how standards are written.
+│   ├── writing.md        How every document is written.
+│   └── code.md           How the game's code is written.
+│
+├── plans/                ALL WORK NOT YET FINISHED. On release, the items in now.md become the version's
+│   │                     entry in CHANGELOG.md, and now.md is rewritten for the next version.
+│   ├── now.md            The version being built: each item's what, why, done when, and evidence so far.
+│   ├── next.md           What comes after it, in order: each item's what, why and done when.
+│   ├── on-hold.md        Work the user has paused, each with the reason.
+│   └── questions.md      Questions waiting on the user, each with what it blocks.
+│
+├── game/                 EVERYTHING THAT SHIPS: the game a family copies and plays.
+│   │
+│   ├── world/            EVERYTHING THAT PHYSICALLY EXISTS. Builds itself chunk by chunk from the seed.
+│   │   │                 Holds the generator that runs each chunk through the folders below in order.
+│   │   │
+│   │   ├── terrain/      The land: shape, hills, coast, rivers, lake, water and sky. Decides the biome
+│   │   │                 at every spot (beach, meadow, forest, ridge, river, ocean) and how much life each
+│   │   │                 biome supports. Everything else in the world depends on terrain.
+│   │   │
+│   │   ├── places/       Spots with a purpose, one folder each. Each place says where it can stand,
+│   │   │   │             builds itself, and sets the character of its surroundings.
+│   │   │   ├── camp/            Where every outing starts and ends. Calm: no animals live here.
+│   │   │   ├── helipad/         The helicopter pad; the view from it through the gate stays open.
+│   │   │   ├── visitor-centre/  The visitor centre and its A–Z machine.
+│   │   │   ├── dock/            Where the submarine is boarded and returned.
+│   │   │   ├── trails/          Walking trails, signs and boardwalks.
+│   │   │   ├── tidegate-bridge/ Where walkers cross the waterway.
+│   │   │   └── heron-lake/      The lake and its clearing, with a helicopter landing spot.
+│   │   │
+│   │   ├── plants/       Trees, bushes, grass and stones. Each kind says which biomes it grows in, how
+│   │   │                 thickly, and whether animals eat it or hide in it.
+│   │   │
+│   │   ├── items/        Things lying in the world that the player can pick up, such as medical supplies.
+│   │   │
+│   │   ├── wildlife/     How animals live together: groups and herds, where groups settle, how they move
+│   │   │   │             across their biome, and habits shared by many species (grazing, fleeing,
+│   │   │   │             defending, hunting, noticing the player).
+│   │   │   │
+│   │   │   └── species/  ONE FOLDER PER SPECIES: triceratops/, tyrannosaurus-rex/, godzilla/ and so on.
+│   │   │       │         Everything about that animal lives in its folder: its name, how to say it and
+│   │   │       │         its first letter; its body, size and speed; the biomes it lives in, how common
+│   │   │       │         it is and how big its group is; which shared habits it uses and anything only
+│   │   │       │         it does (Godzilla's hug); its game-ready model and skins. The credit for a
+│   │   │       │         model made by someone else is in CREDITS.md.
+│   │   │       └── _template/  The species folder to copy when adding a new animal.
+│   │   │
+│   │   ├── vehicles/     One folder per vehicle, each with its model, controls, landing or docking, and
+│   │   │   │             where it is parked.
+│   │   │   ├── helicopter/
+│   │   │   └── submarine/
+│   │   │
+│   │   └── player/       The player's body in the world: walking, running, looking, the gauntlet they
+│   │                     carry and fire, being bitten.
+│   │
+│   ├── gameplay/         THE RULES OF PLAY. What the game is about, though you can't see it in the world.
+│   │   ├── letters/      Letter questions: when one opens, the card showing the dinosaur's name and how
+│   │   │                 to say it, checking the typed letter, and what right and wrong answers mean.
+│   │   │                 Also the A–Z machine's letter game.
+│   │   ├── health/       Hearts, protection after a bite, what a medical supply restores, running out.
+│   │   └── progress/     Streak of correct letters, score, rewards such as Godzilla's visit, and the
+│   │                     notebook of species found.
+│   │
+│   ├── ui/               WHAT IS DRAWN FLAT ON TOP OF THE SCREEN: question and result cards, hearts and
+│   │                     score, compass, map, pause menu, notebook pages, title screen, lettering and colours.
+│   │
+│   ├── engine/           THE INVISIBLE MACHINERY. Never decides how the game plays; makes it run.
+│   │   ├── core/         Starts the game, runs everything many times a second, turns the seed into the
+│   │   │                 world's random numbers, and keeps the list of files the game loads.
+│   │   ├── rendering/    Draws the world: which chunks are kept and drawn in detail, haze, near and far
+│   │   │                 versions of models, how many animals are drawn (for speed only, never to decide
+│   │   │                 how many exist).
+│   │   ├── camera/       Where the view is: walking, cockpits, framing an animal for a question.
+│   │   ├── input/        Mouse and keyboard in every mode.
+│   │   ├── audio/        Plays the sounds each thing asks for.
+│   │   ├── saving/       Reads and writes browser checkpoints and portable world files. The planned
+│   │   │                 delete action belongs here.
+│   │   ├── debug/        A view inside the game, normally off, that shows the machinery at work: chunks,
+│   │   │                 groups, calm zones, what is drawn.
+│   │   └── dependencies/ Code written by others that the game relies on, each beside its licence: the
+│   │                     Three.js 3D library.
+│   │
+│   └── saved-worlds/     Worlds the family keeps, to play again or carry to another computer. The family's
+│                         own worlds and worlds used by tests stay on the machine where they are kept.
+│
+└── agents-workshop/      WHERE PEOPLE AND AGENTS BUILD AND CHECK THE GAME. Never shipped. Everything
+    │                     produced while working goes here, never in game/.
+    ├── system-map/       The explainer of how the game works: what affects what.
+    ├── playtests/        The user's screenshots and notes from playing, one dated folder per playtest, kept
+    │                     beside later results so a fix can be compared with what prompted it.
+    ├── checks/           Check results and test scripts: screenshots, recordings, results, and the saved
+    │                     worlds tests start from. These remain local.
+    │   └── archive-update/  The public source-inventory.json records the 25 supplied models and their licences.
+    ├── tools/            Packing downloaded models into game-ready copies; copying the game to a folder.
+    ├── notes/            Written here while working: the coordination log between sessions, research.
+    └── docs/             References collected from outside, such as licence texts and legal pages.
+```
 
-The scripts in `tools/` are development checks and model converters. They need [Node.js](https://nodejs.org/) and [Playwright](https://playwright.dev/). For example, `node tools/rules-check.cjs` checks the scoring rules. Some checks expect saved test worlds and screenshots under `proof/`, which are not included in this repository.
 
-Development history: [PLAN.md](PLAN.md) (plan and verification), [CHANGELOG.md](CHANGELOG.md) (release notes) and [build docs](build%20docs/) (stage briefs, model research and work log). Links in those files to screenshots, videos and test results under `proof/` point to development records that are not included here.
+The main folders (`game/`, `game/world/`, `game/world/places/`, `game/world/wildlife/`, `game/engine/`, `plans/`, `handbook/` and `agents-workshop/`) each have a `STANDARDS.md`: the design of that part, saying what it is, how it must work, what good enough looks like, and how we check it. A folder without one follows the nearest standard above it. Original downloaded models stay outside the repository; only game-ready copies are in `game/`.
 
----
+## How the game is organized
+
+**Each thing carries its own logic.** The folder for a thing holds how it generates itself and how it behaves, as well as its numbers and models.
+
+**When one thing acts on another,** for example the player fires at an animal or an animal bites the player, the one who acts owns the action and the one affected owns its reaction. The player's gauntlet fires; the animal decides how it reacts; gameplay decides what the hit means (a letter question).
+
+**Physical things live in the world; their meaning lives in gameplay.** A medical supply lies on the ground in the world; that it restores a heart is gameplay. The A–Z machine stands at the visitor centre; its letter game is gameplay.
+
+**The world builds itself.** It is generated in chunks, squares of land worked out on demand from the world's seed. For each new chunk:
+1. Terrain decides the land's shape and its biome.
+2. The biome decides which places, plants, items and animals can be there, and how many.
+3. Each of those fills itself in by its own rules.
+
+Neighbouring chunks join up without seams because the land comes from one continuous formula, not pieces stitched together. How many chunks are kept in memory and drawn is a separate question for the engine.
+
+**Each number lives with the thing it describes.** How much wildlife a meadow supports lives with terrain. How big a Triceratops herd is lives in the Triceratops folder. The generator combines them: it fills each biome up to what it supports, using the species that live in that biome.
 
 ## License and credits
 
-3D models by other artists are used under their own licenses, mostly [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each artist, source and licence is listed in [build docs/ASSET-CREDITS.md](build%20docs/ASSET-CREDITS.md). Three.js is MIT-licensed: see [vendor/THREE-LICENSE.txt](vendor/THREE-LICENSE.txt).
+3D models by other artists are used under their own licenses, mostly [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each artist, source and licence is listed in [CREDITS.md](CREDITS.md). Three.js is MIT-licensed: see [game/engine/dependencies/THREE-LICENSE.txt](game/engine/dependencies/THREE-LICENSE.txt).
 
 This is a non-commercial fan project. Indominus rex, Distortus rex, Indoraptor and Godzilla are characters owned by their respective rights holders. This project is not affiliated with or endorsed by them.
 
-The game's own code is released under the MIT License: you may use, change and share it, as long as you keep the copyright notice.
+The game's own code is released under the [MIT License](LICENSE): you may use, change and share it, as long as you keep the copyright notice.

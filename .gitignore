@@ -13,17 +13,14 @@ reference-assets/
 *.gltf
 *.fbx
 
-# proof/ holds videos, screenshots, test results and saved worlds from
-# development. The game loads none of it (see tools/playable-files.cjs).
-# Ignore everything in it except the few files listed after it.
-proof/**
-!proof/**/
+# Family worlds and the game's exported filename anywhere in the checkout.
+game/saved-worlds/*
+!game/saved-worlds/.gitkeep
+Dino-Island-*.json
 
-# Kept: the model licence record that build docs/ASSET-CREDITS.md links to
-!proof/archive-update/source-inventory.json
-
-# Kept: the art-check scripts and the small files they read
-!proof/expansion/art/*.cjs
-!proof/expansion/art/model-study.html
-!proof/expansion/art/prior-portrait-function.txt
-!proof/expansion/art/v040-portrait-reference.json
+# Local checks, their starting saves, screenshots, recordings and playtests.
+agents-workshop/checks/**
+!agents-workshop/checks/archive-update/
+!agents-workshop/checks/archive-update/source-inventory.json
+agents-workshop/playtests/*
+!agents-workshop/playtests/.gitkeep

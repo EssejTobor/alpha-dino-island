@@ -1,0 +1,39 @@
+---
+id: alpha-dino-island-agents-workshop-standards
+version: "0.8.0"
+title: Agents workshop standards
+type: standard
+summary: The standard for where people and agents build and check the game. Never shipped.
+created: 2026-12-06 7:56 AM EST
+updated: 2026-12-08 11:22 PM EST
+tags: [standards, workshop, agents, checks, playtests, notes, docs]
+related: [alpha-dino-island-handbook-verification]
+---
+
+# Agents workshop standards
+
+`agents-workshop/` is where people and agents keep what they produce and use while building and checking the game: results, playtests, tools, notes and references. It is never shipped. How the work itself is done is in `handbook/`.
+
+## How work is done here
+
+- **`checks/`** holds check results and test scripts: screenshots, recordings, results, and the saved worlds tests start from. How each check is done is in `handbook/verification.md`.
+- **`playtests/`** holds the user's screenshots and notes from playing, one dated folder per playtest, such as `2026-12-05-beach-crowding/`, kept beside later results so a fix can be compared with what prompted it.
+- **`tools/`** holds scripts for building the game, named after what they do: packing downloaded models into game-ready copies, copying the game to a folder.
+- **`system-map/`** holds the explainer of how the game works (what affects what), its data, and the script that regenerates its roster.
+- **`notes/`** holds what is written here while working: `COORDINATION-LOG.md`, where sessions record changes others may depend on, and research notes.
+- **`docs/`** holds reference material collected from outside, such as licence texts and legal pages. The repository is public, so only material that may be shared is kept.
+
+Saved worlds, local check scripts, screenshots, recordings, measurements and family playtest notes stay on the developer’s machine. Git ignores these files, and the [portable file list](tools/playable-files.cjs) leaves the workshop out of the family’s copy. The [artist and licence inventory](checks/archive-update/source-inventory.json) is public source attribution for the models. It can be read alongside the [credits](../CREDITS.md).
+
+There is no miscellaneous folder. Anything without a place is a decision for the user (see `AGENTS.md`).
+
+## Good enough
+
+- Every file here is in the folder whose description above names its kind.
+- Every check result and playtest note shows, by its name or folder, which check or playtest produced it.
+- `notes/` holds working notes written here; `docs/` holds only outside material that may be shared publicly.
+
+## How we check
+
+- Go through each folder and confirm each file matches the folder's description above.
+- Run the documentation checks in `handbook/verification.md`.
