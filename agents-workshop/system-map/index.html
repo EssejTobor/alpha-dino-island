@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Dino Island · System map</title>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d2321;--muted:#66706b;--line:#d9dcd6;--soft:#eef0eb;--accent:#2e6b52;--pos:#2e8b57;--neg:#c0392b;--trig:#6a4fb3}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--panel:#1c211f;--ink:#e6ebe8;--muted:#9aa5a0;--line:#2f3633;--soft:#232a27;--accent:#7cc4a2;--pos:#5cc48a;--neg:#ef6b5b;--trig:#a58cf0}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:baseline;gap:18px;padding:14px 22px 0;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+header small{color:var(--muted)}
+nav{display:flex;gap:4px;padding:10px 22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;background:none;padding:8px 12px;font:inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+nav button.on{color:var(--ink);border-color:var(--accent);font-weight:600}
+section{display:none;padding:16px 22px 40px}
+section.on{display:block}
+.row{display:flex;gap:16px;align-items:flex-start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+h2{font-size:16px;margin:0 0 6px}
+h3{font-size:14px;margin:14px 0 4px}
+p{margin:4px 0 8px}
+.muted{color:var(--muted)}
+code,.src{font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+/* graph */
+#graphWrap{flex:1;overflow:auto;max-height:calc(100vh - 150px)}
+#graph{display:block}
+#graph .node rect{stroke-width:1.2;rx:7}
+#graph .node text{font-size:12px;fill:var(--ink);pointer-events:none}
+#graph .node .val{font-size:10.5px;fill:var(--muted)}
+#graph .node{cursor:pointer}
+#graph .edge{fill:none;stroke-width:1.4;opacity:.55}
+#graph .edge.pos{stroke:var(--pos)}#graph .edge.neg{stroke:var(--neg)}#graph .edge.trigger{stroke:var(--trig);stroke-dasharray:5 4}
+#graph .dim{opacity:.08!important}
+#graph .hot{opacity:1!important;stroke-width:2.4}
+#graph .colhead{font-size:11px;fill:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#side{width:320px;flex:none;position:sticky;top:10px;max-height:calc(100vh - 150px);overflow:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--line);border-radius:20px;font-size:12px;cursor:pointer;background:var(--panel);user-select:none}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.off{opacity:.35}
+.links li{margin:3px 0;cursor:pointer}
+.sign{display:inline-block;width:18px;text-align:center;font-weight:700}
+.sign.pos{color:var(--pos)}.sign.neg{color:var(--neg)}.sign.trigger{color:var(--trig)}
+/* sim */
+#simCanvas{background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:crosshair;max-width:100%}
+.ctl{display:grid;grid-template-columns:150px 1fr 70px;gap:6px 10px;align-items:center;margin-bottom:6px}
+.ctl input{width:100%}
+.ctl b{font-variant-numeric:tabular-nums;text-align:right}
+table{border-collapse:collapse;width:100%}
+td,th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--muted);font-size:12px;cursor:pointer}
+.stat{display:grid;grid-template-columns:1fr auto;gap:3px 12px}
+.stat b{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;background:var(--accent);border-radius:3px}
+.finding{border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0;background:var(--panel);border-radius:0 8px 8px 0}
+.finding h3{margin-top:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+body:not(.show-src) .src{display:none}
+.reset{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>Alpha Dino Island · how the game works</h1><small>Game rules, their effects, and the files that own them.</small><label style="margin-left:auto;font-size:12px;color:var(--muted)"><input type="checkbox" id="srcToggle"> Show code locations</label></header>
+<nav id="tabs">
+  <button data-t="why" class="on">Why it feels this way</button>
+  <button data-t="graph">Causal graph</button>
+  <button data-t="sim">Population simulator</button>
+  <button data-t="life">Life of an animal</button>
+  <button data-t="roster">Roster</button>
+  <button data-t="modules">Code structure today</button>
+</nav>
+
+<!-- ================= WHY ================= -->
+<section id="why" class="on">
+  <div style="max-width:900px">
+  <p class="muted"><b>Scale:</b> all distances are metres. A cell (48 m) is about the length of an Olympic pool. Dad walks 6.5 m every second, so 57 m is about 9 seconds of walking. Each finding names the mechanism, the numbers, and the lever that would change it. “Derived” means calculated from the code's numbers, not measured in play.</p>
+
+  <div class="finding"><h3>1 · Crowding is set by a cap that is always full, not by the place you're in</h3>
+  <p>The game wakes the <b>nearest nine</b> residents, re-checked five times a second. The loaded area is 144 m × 144 m: nine cells of 48 m × 48 m with 2 animals each, so about 18 animals compete for nine slots, and all nine are always filled, whether you are in a forest, a beach or a meadow. Each animal has a patch about <b>34 m × 34 m</b>, so the farthest of the nine is usually about <b>57 m</b> from Dad. Fog only half-fades things at <b>82 m</b>, so the whole population is usually on screen at once.</p>
+  <p><b>Levers:</b> fewer animals per cell, larger cells, a lower cap, more fog, or a cap that varies by habitat. Try them in the <a href="#" data-go="sim">population simulator</a>.</p>
+  <p class="src"><a href="../../game/world/wildlife/population-settings.js">game/world/wildlife/population-settings.js</a> · <a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a> · <a href="../../game/world/wildlife/active-residents.js">game/world/wildlife/active-residents.js</a> · <a href="../../game/world/terrain/atmosphere.js">game/world/terrain/atmosphere.js</a></p></div>
+
+  <div class="finding"><h3>2 · The world never empties out</h3>
+  <p>Every animal that leaves (stunned predator, abandoned rescue) leaves a vacancy. The next time its home cell loads, a new animal with a new species roll fills it, and appears only where Dad isn't looking. Clearing an area therefore never makes it quieter.</p>
+  <p class="src"><a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a> · <a href="../../game/world/wildlife/active-residents.js">game/world/wildlife/active-residents.js</a></p></div>
+
+  <div class="finding"><h3>3 · One number drives danger, hunting and rescues together</h3>
+  <p>43 % of residents are predators, so about four of the nine awake animals are hunters. They chase Dad within 10–17 m and hunt herbivores within 29 m; two bites fell a herbivore, which is the only way new rescue questions appear. Turning predators down to reduce danger also reduces rescue practice.</p>
+  <p class="src"><a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a> · <a href="../../game/world/wildlife/hunting.js">game/world/wildlife/hunting.js</a></p></div>
+
+  <div class="finding"><h3>4 · Dad outruns every predator at Expedition pace, but not at Stroll</h3>
+  <p>Dad walks at 6.5 m/s. Land predators run 2.5–5.9 m/s. Bites mostly land when Dad stops to aim or answer. Stroll pace (3.85 m/s) is slower than most predators.</p>
+  <p class="src"><a href="../../game/world/player/walking-settings.js">game/world/player/walking-settings.js</a></p></div>
+
+  <div class="finding"><h3>5 · Questions only happen when someone chooses to fire</h3>
+  <p>Nothing forces a letter question. Predators and fallen herbivores within 27 m are targets; healthy herbivores are not. Letter practice depends on the child aiming, on predators being present, and on hunts producing fallen herbivores.</p>
+  <p class="src"><a href="../../game/world/player/gauntlet.js">game/world/player/gauntlet.js</a> · <a href="../../game/world/player/gauntlet-target.js">game/world/player/gauntlet-target.js</a></p></div>
+
+  <div class="finding"><h3>6 · Letters are unevenly represented</h3>
+  <p>All 26 letters have at least one species, but T and A have eight each and eleven letters have only one. A randomly met animal is far more likely to start with T, A, S, C, D or P. See the <a href="#" data-go="roster">roster</a>.</p></div>
+
+  <div class="finding"><h3>7 · Rendering space: what is actually drawn</h3>
+  <p>Detailed terrain, trees and collision: a 3 × 3 block of 48 m tiles (144 m square) centred on Dad's tile, so detail ends between 48 m and 96 m away depending on where he stands. Beyond that is a low-detail horizon ring and fog. The camera draws up to 760 m. Archive animal models switch to full artwork within 34 m (Standard). Measured 57–60 fps at 1366 × 768 on a GTX 1660 Ti, with one 383 ms hitch on a first tile crossing. Lower-powered hardware is untested.</p>
+  <p class="src"><a href="../../game/engine/rendering/chunk-streaming.js">game/engine/rendering/chunk-streaming.js</a> · <a href="../../game/engine/core/boot.js">game/engine/core/boot.js</a> · <a href="../../game/world/wildlife/close-land-models.js">game/world/wildlife/close-land-models.js</a></p></div>
+
+  <div class="finding"><h3>8 · Fallen herbivores may pile up</h3>
+  <p>A herbivore felled by a predator stays down until someone attempts a rescue; only an attempted-and-abandoned rescue starts the 15 s removal timer. In a long-lived world, untouched fallen animals would remain in the save (read from code; not tested in play).</p>
+  <p class="src"><a href="../../game/world/wildlife/encounter-reactions.js">game/world/wildlife/encounter-reactions.js</a> · <a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a></p></div>
+
+  <div class="finding"><h3>9 · Where the crowding comes from</h3>
+  <p>The chunk grid sets how much land a cell covers. Resident placement chooses the animals in it. The active-resident rule wakes the nearest candidates. See <a href="#" data-go="modules">where to change each rule</a>.</p></div>
+  </div>
+</section>
+
+<!-- ================= GRAPH ================= -->
+<section id="graph-s">
+  <div class="row">
+    <div id="graphWrap" class="card" style="padding:6px">
+      <div class="legend" id="sysLegend"></div>
+      <svg id="graph"></svg>
+    </div>
+    <aside id="side" class="card">
+      <h2>How to read this</h2>
+      <p>Left: <b>knobs</b> (numbers in the code). Middle: <b>mechanisms and states</b>. Right: <b>what the family feels</b>.</p>
+      <p><span class="sign pos">+</span> more causes more · <span class="sign neg">−</span> more causes less · <span class="sign trigger">→</span> an event starts the next one.</p>
+      <p>Click a box to light up what causes it and what it affects. Click empty space to clear. Toggle systems with the chips above the graph.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= SIM ================= -->
+<section id="sim">
+  <div class="row" style="flex-wrap:wrap">
+    <canvas id="simCanvas" width="640" height="640"></canvas>
+    <div class="card" style="flex:1;min-width:330px;max-width:520px">
+      <h2>Population simulator</h2>
+      <p class="muted">Top-down view using the game's own rules: animals placed in each cell, and the nearest ones in the loaded 3 × 3 cells wake up. Click or drag to move Dad; arrow keys or WASD also work. Simplified: flat ground, no water, no movement of animals.</p>
+      <div id="ctls"></div>
+      <button class="reset" id="simReset">Reset to game values</button>
+      <h3>Result</h3>
+      <div class="stat" id="simStats"></div>
+      <h3>Key</h3>
+      <p class="muted" style="font-size:12px">● red = awake predator, ● green = awake herbivore, ○ grey = asleep (saved record only). Shaded square = loaded 3 × 3 tiles. Dashed rings around Dad = fog half-fade and fade-out. Thin red rings = predator alert range.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIFE ================= -->
+<section id="life">
+  <div class="card" style="max-width:1100px">
+    <h2>Life of one resident</h2>
+    <p class="muted">Every animal is a saved record. It is either <b>asleep</b> (data only) or <b>awake</b> (one of the nine with a 3D model). Its status changes as below.</p><p class="src"><a href="../../game/world/wildlife/encounter-reactions.js">game/world/wildlife/encounter-reactions.js</a> · <a href="../../game/world/wildlife/active-residents.js">game/world/wildlife/active-residents.js</a> · <a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a></p>
+    <svg id="lifeSvg" viewBox="0 0 1080 520" width="100%"></svg>
+  </div>
+</section>
+
+<!-- ================= ROSTER ================= -->
+<section id="roster">
+  <div class="grid2">
+    <div class="card"><h2>Species per first letter</h2><p class="muted">What a randomly met animal is likely to teach.</p><div id="letterBars"></div></div>
+    <div class="card"><h2>Species per habitat</h2><p class="muted">Land habitats map to biomes: river → delta, marsh · forest → forest, valley · ridge → pass, plaza · meadow → valley, delta, plaza · beach → marsh, delta (safari-residents.js:79-84).</p><div id="habBars"></div>
+    <h3>Interaction</h3><div id="intBars"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>All species</h2><p class="muted">Generated from the game's files by <code>extract-roster.cjs</code>. Click a header to sort.</p><table id="rosterTable"></table></div>
+</section>
+
+<!-- ================= MODULES ================= -->
+<section id="modules">
+  <div class="card" style="max-width:1100px">
+    <h2>Where to change the game</h2><p>Start with the question you want to answer. Open the file to find the rule and follow its effect into the next part of the game.</p><table id="modTable"><thead><tr><th>Question</th><th>Open these files</th><th>What connects them</th></tr></thead><tbody><tr><td>Why is the beach crowded?</td><td><a href="../../game/world/chunk-size.js">game/world/chunk-size.js</a><br><a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a><br><a href="../../game/world/wildlife/active-residents.js">game/world/wildlife/active-residents.js</a></td><td>Placement creates residents per cell. The active list ranks candidates by distance, with a preference for residents already awake. Fog affects how many of them you can see.</td></tr>
+<tr><td>Which animal can appear here?</td><td><a href="../../game/world/terrain/island-terrain.js">game/world/terrain/island-terrain.js</a><br><a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a><br><a href="../../game/world/wildlife/species/triceratops/species.js">game/world/wildlife/species/triceratops/species.js</a></td><td>Terrain supplies the biome. Placement chooses a species and may prefer a matching habitat. The species supplies its body, speed and encounter traits.</td></tr>
+<tr><td>How much of the island is drawn?</td><td><a href="../../game/engine/rendering/chunk-streaming.js">game/engine/rendering/chunk-streaming.js</a><br><a href="../../game/world/terrain/atmosphere.js">game/world/terrain/atmosphere.js</a><br><a href="../../game/world/wildlife/close-land-models.js">game/world/wildlife/close-land-models.js</a></td><td>Streaming keeps nearby tiles. Atmosphere sets visibility. Close models switch according to viewing distance and quality.</td></tr>
+<tr><td>What happens when I right-click?</td><td><a href="../../game/world/player/gauntlet.js">game/world/player/gauntlet.js</a><br><a href="../../game/world/player/gauntlet-target.js">game/world/player/gauntlet-target.js</a><br><a href="../../game/engine/camera/encounter-view.js">game/engine/camera/encounter-view.js</a><br><a href="../../game/gameplay/letters/encounters.js">game/gameplay/letters/encounters.js</a><br><a href="../../game/ui/question-card.js">game/ui/question-card.js</a></td><td>The gauntlet checks its target, the camera frames the animal, and the question card receives the answer.</td></tr>
+<tr><td>What changes after a letter?</td><td><a href="../../game/gameplay/letters/encounters.js">game/gameplay/letters/encounters.js</a><br><a href="../../game/world/wildlife/encounter-reactions.js">game/world/wildlife/encounter-reactions.js</a><br><a href="../../game/gameplay/health/hearts.js">game/gameplay/health/hearts.js</a><br><a href="../../game/gameplay/progress/score.js">game/gameplay/progress/score.js</a><br><a href="../../game/world/wildlife/species/godzilla/hug.js">game/world/wildlife/species/godzilla/hug.js</a></td><td>The answer changes the resident, hearts, points and streak. Five correct letters can start the visitor’s hug.</td></tr>
+<tr><td>What makes a hunter approach?</td><td><a href="../../game/world/wildlife/hunting.js">game/world/wildlife/hunting.js</a><br><a href="../../game/world/wildlife/habits.js">game/world/wildlife/habits.js</a><br><a href="../../game/world/wildlife/movement.js">game/world/wildlife/movement.js</a></td><td>Hunting chooses a target. Movement follows it subject to terrain and space between animals.</td></tr>
+<tr><td>Where is a vehicle kept?</td><td><a href="../../game/world/vehicles/helicopter/flight.js">game/world/vehicles/helicopter/flight.js</a><br><a href="../../game/world/vehicles/submarine/navigation.js">game/world/vehicles/submarine/navigation.js</a><br><a href="../../game/world/places/dock/berth.js">game/world/places/dock/berth.js</a><br><a href="../../game/world/places/helipad/helipad.js">game/world/places/helipad/helipad.js</a></td><td>Each vehicle owns its controls. The dock and helipad own the places it uses.</td></tr>
+<tr><td>What follows a saved world between computers?</td><td><a href="../../game/engine/saving/world-session.js">game/engine/saving/world-session.js</a><br><a href="../../game/engine/saving/world-files.js">game/engine/saving/world-files.js</a></td><td>The session takes a checkpoint of residents, player, vehicles and progress. The save-file code validates it and opens it on return.</td></tr>
+<tr><td>Where do I change a screen or model?</td><td><a href="../../game/ui/question-card.js">game/ui/question-card.js</a><br><a href="../../game/ui/island-map.js">game/ui/island-map.js</a><br><a href="../../game/world/wildlife/species/indominus-rex/species.js">game/world/wildlife/species/indominus-rex/species.js</a><br><a href="../../CREDITS.md">CREDITS.md</a></td><td>Each UI file owns a view. A species folder holds its traits and artwork. The credits identify the originals.</td></tr></tbody></table>
+  </div>
+</section>
+
+<script src="roster.js"></script>
+<script src="graph-data.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+function sourceLinks(value) {
+  return value.split(" · ").map(text => /^(game|plans)\//.test(text) ? '<a href="../../' + encodeURI(text) + '">' + text + '</a>' : text).join(" · ");
+}
+const NS="http://www.w3.org/2000/svg";
+const mk=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+$("#srcToggle").onchange=e=>document.body.classList.toggle("show-src",e.target.checked);
+/* ---------- tabs ---------- */
+const sectionFor={why:"why",graph:"graph-s",sim:"sim",life:"life",roster:"roster",modules:"modules"};
+function show(t){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===sectionFor[t]));
+  if(t==="sim")drawSim();
+  history.replaceState(null,"","#"+t);
+}
+$("#tabs").onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t);};
+document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.go);});
+
+/* ---------- causal graph ---------- */
+const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
+const edges=EDGES.map(([from,to,sign,note])=>({from,to,sign:sign==="+"?"pos":sign==="-"?"neg":"trigger",note}));
+for(const e of edges)if(!byId[e.from]||!byId[e.to])console.warn("Missing node",e);
+const hidden=new Set();
+const NW=158,NH=40,COLW=188,ROWH=50,TOP=34;
+const colNames=["Knobs","Inputs","Spawning","Live population","Events","Answer","Outcomes","Totals","Family feels"];
+function layout(){
+  const visible=NODES.filter(n=>!hidden.has(n.sys));
+  const cols={};for(const n of visible)(cols[n.col]||=[]).push(n);
+  const sysOrder=Object.keys(SYSTEMS);
+  for(const c in cols)cols[c].sort((a,b)=>sysOrder.indexOf(a.sys)-sysOrder.indexOf(b.sys));
+  const pos={};
+  const place=()=>{for(const c in cols)cols[c].forEach((n,i)=>pos[n.id]={x:10+c*COLW,y:TOP+i*ROWH});};
+  place();
+  // Barycentre sweeps reduce crossings.
+  for(let it=0;it<8;it++){
+    for(const c in cols){
+      for(const n of cols[c]){
+        const ys=edges.filter(e=>(e.to===n.id&&pos[e.from])||(e.from===n.id&&pos[e.to])).map(e=>pos[e.to===n.id?e.from:e.to].y);
+        n._b=ys.length?ys.reduce((a,b)=>a+b,0)/ys.length:pos[n.id].y;
+      }
+      cols[c].sort((a,b)=>a._b-b._b);
+    }
+    place();
+  }
+  // Centre short columns vertically.
+  const maxRows=Math.max(...Object.values(cols).map(c=>c.length));
+  for(const c in cols){const off=(maxRows-cols[c].length)*ROWH/2;for(const n of cols[c])pos[n.id].y+=off;}
+  return {pos,maxRows,visible};
+}
+let selected=null;
+function drawGraph(){
+  const svg=$("#graph");svg.innerHTML="";
+  const {pos,maxRows,visible}=layout();
+  const W=10+9*COLW,H=TOP+maxRows*ROWH+10;
+  svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  colNames.forEach((t,i)=>{const tx=mk("text",{x:10+i*COLW,y:16,class:"colhead"},svg);tx.textContent=t;});
+  const defs=mk("defs",{},svg);
+  for(const k of ["pos","neg","trigger"]){
+    const m=mk("marker",{id:"ar-"+k,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);
+    mk("path",{d:"M0,0L10,5L0,10z",fill:css(k==="pos"?"--pos":k==="neg"?"--neg":"--trig")},m);
+  }
+  const eg=mk("g",{},svg),ng=mk("g",{},svg);
+  for(const e of edges){
+    const a=pos[e.from],b=pos[e.to];if(!a||!b)continue;
+    let d;
+    if(b.x>a.x){const x1=a.x+NW,y1=a.y+NH/2,x2=b.x,y2=b.y+NH/2,dx=(x2-x1)*.5;d=`M${x1},${y1}C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`;}
+    else if(b.x===a.x){const x1=a.x+NW,y1=a.y+NH/2,y2=b.y+NH/2;d=`M${x1},${y1}C${x1+40},${y1} ${x1+40},${y2} ${x1},${y2}`;}
+    else{const x1=a.x+NW/2,y1=a.y+NH,x2=b.x+NW/2,y2=b.y+NH,lift=Math.max(y1,y2)+30+Math.abs(x1-x2)*.08;d=`M${x1},${y1}C${x1},${lift} ${x2},${lift} ${x2},${y2}`;}
+    const p=mk("path",{d,class:"edge "+e.sign,"marker-end":`url(#ar-${e.sign})`},eg);
+    p._e=e;const t=mk("title",{},p);t.textContent=`${byId[e.from].label} → ${byId[e.to].label}: ${e.note}`;
+  }
+  for(const n of visible){
+    const p=pos[n.id],g=mk("g",{class:"node",transform:`translate(${p.x},${p.y})`},ng);g._n=n;
+    const col=SYSTEMS[n.sys].color;
+    const fill=n.kind==="exp"?col:n.kind==="knob"?"var(--panel)":"var(--soft)";
+    mk("rect",{width:NW,height:NH,fill,stroke:col,"stroke-width":n.kind==="exp"?0:1.4,"stroke-dasharray":n.kind==="state"?"4 3":""},g);
+    if(n.kind!=="exp")mk("rect",{width:4,height:NH,fill:col},g);
+    const t=mk("text",{x:10,y:n.value?17:25},g);t.textContent=n.label;
+    if(n.kind==="exp"){t.setAttribute("style","fill:#fff;font-weight:600");}
+    if(n.value){const v=mk("text",{x:10,y:31,class:"val"},g);v.textContent=n.value.length>30?n.value.slice(0,29)+"…":n.value;}
+    g.onclick=ev=>{ev.stopPropagation();select(n.id);};
+  }
+  svg.onclick=()=>select(null);
+  if(selected&&byId[selected]&&!hidden.has(byId[selected].sys))select(selected);else select(null);
+}
+function walk(start,dir){
+  const seen=new Set([start]),q=[start];
+  while(q.length){const id=q.shift();for(const e of edges){const nx=dir>0?(e.from===id?e.to:null):(e.to===id?e.from:null);if(nx&&!seen.has(nx)){seen.add(nx);q.push(nx);}}}
+  return seen;
+}
+function select(id){
+  selected=id;
+  const svg=$("#graph");
+  if(!id){
+    svg.querySelectorAll(".dim,.hot").forEach(x=>x.classList.remove("dim","hot"));
+    $("#side").innerHTML=`<h2>How to read this</h2><p>Left: <b>knobs</b> (numbers in the code). Middle: <b>mechanisms</b> (solid) and <b>states</b> (dashed). Right: <b>what the family feels</b>.</p><p><span class="sign pos">+</span> more causes more · <span class="sign neg">−</span> more causes less · <span class="sign trigger">→</span> an event starts the next one. Arrows that loop back under the graph are feedback.</p><p>Click a box to light up everything that causes it and everything it affects. Click empty space to clear. Hover a line for its explanation.</p>`;
+    return;
+  }
+  const up=walk(id,-1),down=walk(id,1),keep=new Set([...up,...down]);
+  svg.querySelectorAll(".node").forEach(g=>g.classList.toggle("dim",!keep.has(g._n.id)));
+  svg.querySelectorAll(".edge").forEach(p=>{
+    const e=p._e,direct=e.from===id||e.to===id;
+    const onPath=(up.has(e.from)&&up.has(e.to))||(down.has(e.from)&&down.has(e.to));
+    p.classList.toggle("dim",!onPath);p.classList.toggle("hot",direct);
+  });
+  const n=byId[id];
+  const li=(list,dir)=>list.length?"<ul class='links'>"+list.map(e=>{const o=byId[dir>0?e.to:e.from];const s=e.sign==="pos"?"+":e.sign==="neg"?"−":"→";return `<li data-id="${o.id}"><span class="sign ${e.sign}">${s}</span><b>${o.label}</b><br><span class="muted">${e.note}</span></li>`;}).join("")+"</ul>":"<p class='muted'>None</p>";
+  $("#side").innerHTML=`<div class="muted" style="font-size:12px">${SYSTEMS[n.sys].label} · ${({knob:"knob",mech:"mechanism",state:"state",exp:"experience"})[n.kind]}</div>
+    <h2>${n.label}</h2>${n.value?`<p><b>${n.value}</b></p>`:""}<p>${n.what}</p>${n.lever?`<p><b>Why it matters:</b> ${n.lever}</p>`:""}
+    ${n.src ? `<p class="src">${sourceLinks(n.src)}</p>` : ""}
+    <h3>Caused by</h3>${li(edges.filter(e=>e.to===id),-1)}<h3>Affects</h3>${li(edges.filter(e=>e.from===id),1)}
+    <p class="muted" style="font-size:12px">${up.size-1} things upstream · ${down.size-1} downstream</p>`;
+  $("#side").querySelectorAll("[data-id]").forEach(x=>x.onclick=()=>select(x.dataset.id));
+}
+function legend(){
+  const L=$("#sysLegend");L.innerHTML="";
+  for(const [k,s] of Object.entries(SYSTEMS)){
+    const c=document.createElement("span");c.className="chip"+(hidden.has(k)?" off":"");
+    c.innerHTML=`<i style="background:${s.color}"></i>${s.label}`;
+    c.onclick=()=>{hidden.has(k)?hidden.delete(k):hidden.add(k);legend();drawGraph();};
+    L.appendChild(c);
+  }
+}
+legend();drawGraph();
+
+/* ---------- population simulator ---------- */
+const G=window.GAME_SETTINGS||{};
+const defaults={cell:48,perCell:2,cap:(G.populationLimit||10)-1,pred:43,fog:82,alert:16};
+const sim={...defaults,px:24,pz:24};
+const ctlDefs=[
+  ["cell","Cell size (m)",16,144,4,v=>v+" m"],
+  ["perCell","Animals per cell",0,6,1,v=>v],
+  ["cap","Active cap",1,30,1,v=>v],
+  ["pred","Predator share",0,100,1,v=>v+" %"],
+  ["fog","Fog half-fade distance",20,250,2,v=>v+" m"],
+  ["alert","Predator alert range",4,40,1,v=>v+" m"]
+];
+function buildCtls(){
+  const box=$("#ctls");box.innerHTML="";
+  for(const [k,label,min,max,step,fmt] of ctlDefs){
+    const d=document.createElement("div");d.className="ctl";
+    d.innerHTML=`<label>${label}</label><input type="range" min="${min}" max="${max}" step="${step}" value="${sim[k]}"><b>${fmt(sim[k])}</b>`;
+    const inp=d.querySelector("input"),out=d.querySelector("b");
+    inp.oninput=()=>{sim[k]=+inp.value;out.textContent=fmt(sim[k]);drawSim();};
+    box.appendChild(d);
+  }
+}
+$("#simReset").onclick=()=>{Object.assign(sim,defaults);buildCtls();drawSim();};
+const rand=seed=>()=>{seed=(seed+0x6D2B79F5)|0;let x=Math.imul(seed^(seed>>>15),seed|1);x^=x+Math.imul(x^(x>>>7),x|61);return((x^(x>>>14))>>>0)/4294967296;};
+function residents(cx,cz){
+  const r=rand((cx*73856093)^(cz*19349663)^42),list=[];
+  for(let i=0;i<sim.perCell;i++){
+    const x=cx*sim.cell+3+r()*(sim.cell-6),z=cz*sim.cell+3+r()*(sim.cell-6),roll=r();
+    list.push({x,z,predator:roll<sim.pred/100});
+  }
+  return list;
+}
+const cv=$("#simCanvas"),cx2=cv.getContext("2d");
+const VIEW=5; // cells shown across
+function drawSim(){
+  const W=cv.width,scale=W/(VIEW*sim.cell);
+  const pcx=Math.floor(sim.px/sim.cell),pcz=Math.floor(sim.pz/sim.cell);
+  const ox=sim.px-W/2/scale,oz=sim.pz-W/2/scale;
+  const X=x=>(x-ox)*scale,Z=z=>(z-oz)*scale;
+  cx2.clearRect(0,0,W,W);
+  // loaded area
+  cx2.fillStyle=css("--soft");cx2.fillRect(X((pcx-1)*sim.cell),Z((pcz-1)*sim.cell),3*sim.cell*scale,3*sim.cell*scale);
+  // grid
+  cx2.strokeStyle=css("--line");cx2.lineWidth=1;
+  const c0x=Math.floor(ox/sim.cell)-1,c0z=Math.floor(oz/sim.cell)-1;
+  for(let i=c0x;i<=c0x+VIEW+2;i++){cx2.beginPath();cx2.moveTo(X(i*sim.cell),0);cx2.lineTo(X(i*sim.cell),W);cx2.stroke();}
+  for(let j=c0z;j<=c0z+VIEW+2;j++){cx2.beginPath();cx2.moveTo(0,Z(j*sim.cell));cx2.lineTo(W,Z(j*sim.cell));cx2.stroke();}
+  // residents
+  const all=[],cand=[];
+  for(let i=c0x;i<=c0x+VIEW+2;i++)for(let j=c0z;j<=c0z+VIEW+2;j++){
+    for(const r of residents(i,j)){r.d=Math.hypot(r.x-sim.px,r.z-sim.pz);all.push(r);if(Math.abs(i-pcx)<=1&&Math.abs(j-pcz)<=1)cand.push(r);}
+  }
+  cand.sort((a,b)=>a.d-b.d);
+  const active=cand.slice(0,sim.cap);active.forEach(r=>r.active=true);
+  const half=sim.fog,gone=sim.fog*Math.sqrt(Math.log(50)/Math.LN2); // the game sets fog by a density; this converts it to distances
+  // fog rings
+  cx2.setLineDash([6,5]);cx2.strokeStyle=css("--muted");
+  for(const rr of [half,gone]){cx2.beginPath();cx2.arc(X(sim.px),Z(sim.pz),rr*scale,0,Math.PI*2);cx2.stroke();}
+  cx2.setLineDash([]);
+  // alert rings
+  for(const r of active)if(r.predator){cx2.strokeStyle="rgba(192,57,43,.35)";cx2.beginPath();cx2.arc(X(r.x),Z(r.z),sim.alert*scale,0,Math.PI*2);cx2.stroke();}
+  for(const r of all){
+    cx2.beginPath();cx2.arc(X(r.x),Z(r.z),r.active?6:4,0,Math.PI*2);
+    if(r.active){cx2.fillStyle=r.predator?css("--neg"):css("--pos");cx2.fill();}
+    else{cx2.strokeStyle=css("--muted");cx2.stroke();}
+  }
+  // player
+  cx2.fillStyle=css("--ink");cx2.beginPath();cx2.arc(X(sim.px),Z(sim.pz),7,0,Math.PI*2);cx2.fill();
+  cx2.fillStyle=css("--panel");cx2.font="bold 9px system-ui";cx2.textAlign="center";cx2.fillText("Dad",X(sim.px),Z(sim.pz)+3);
+  cx2.fillStyle=css("--muted");cx2.font="11px system-ui";cx2.textAlign="left";
+  cx2.fillText(`Dashed rings: fog half-fade ${half.toFixed(0)} m, fade-out ${gone.toFixed(0)} m (may be off this view)`,8,W-8);
+  // stats
+  const density=sim.perCell/(sim.cell**2);
+  const nAct=active.length,preds=active.filter(r=>r.predator).length;
+  const far=nAct?active[nAct-1].d:0;
+  const visible=active.filter(r=>r.d<half).length;
+  const inAlert=active.filter(r=>r.predator&&r.d<sim.alert).length;
+  const estR=Math.sqrt(Math.min(sim.cap,9*sim.perCell)/(Math.PI*density||1));
+  const spacing=density?0.5/Math.sqrt(density):0;
+  const rows=[
+    ["Patch per animal",density?Math.sqrt(1/density).toFixed(0)+" m × "+Math.sqrt(1/density).toFixed(0)+" m":"–"],
+    ["Loaded area",(3*sim.cell)+" m × "+(3*sim.cell)+" m"],
+    ["Animals in loaded area",9*sim.perCell+" (9 cells × "+sim.perCell+")"],
+    ["Awake",nAct+" of cap "+sim.cap+(9*sim.perCell>sim.cap?" · cap is full":" · cap not reached")],
+    ["Awake predators",preds+" here · about "+Math.round(Math.min(sim.cap,9*sim.perCell)*sim.pred/100)+" on average"],
+    ["Farthest awake animal",far.toFixed(0)+" m here · about "+(density?estR.toFixed(0):"–")+" m on average ("+(estR/6.5).toFixed(0)+" s walk)"],
+    ["Typical gap to nearest neighbour",spacing.toFixed(0)+" m"],
+    ["Fog half-fade / gone",half.toFixed(0)+" m / "+gone.toFixed(0)+" m"],
+    ["Awake animals inside half-fade",visible+" of "+nAct],
+    ["Predators already in alert range of Dad",inAlert]
+  ];
+  $("#simStats").innerHTML=rows.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join("");
+}
+function moveTo(ev){
+  const rect=cv.getBoundingClientRect(),W=cv.width,scale=W/(VIEW*sim.cell);
+  const mx=(ev.clientX-rect.left)*W/rect.width,my=(ev.clientY-rect.top)*W/rect.height;
+  sim.px+=(mx-W/2)/scale;sim.pz+=(my-W/2)/scale;drawSim();
+}
+let dragging=false;
+cv.onmousedown=e=>{dragging=true;moveTo(e);};
+window.addEventListener("mouseup",()=>dragging=false);
+cv.onmousemove=e=>{if(dragging){const r=cv.getBoundingClientRect(),W=cv.width,scale=W/(VIEW*sim.cell);sim.px+=e.movementX*W/r.width/scale;sim.pz+=e.movementY*W/r.height/scale;drawSim();}};
+window.addEventListener("keydown",e=>{
+  if(!$("#sim").classList.contains("on"))return;
+  const k=e.key.toLowerCase(),s=4;
+  const m={arrowup:[0,-s],w:[0,-s],arrowdown:[0,s],s:[0,s],arrowleft:[-s,0],a:[-s,0],arrowright:[s,0],d:[s,0]}[k];
+  if(m){sim.px+=m[0];sim.pz+=m[1];drawSim();e.preventDefault();}
+});
+buildCtls();drawSim();
+
+/* ---------- lifecycle ---------- */
+(function life(){
+  const svg=$("#lifeSvg");
+  const box=(x,y,w,h,title,sub,col)=>{const g=mk("g",{},svg);mk("rect",{x,y,width:w,height:h,rx:9,fill:"var(--soft)",stroke:col,"stroke-width":1.6},g);
+    const t=mk("text",{x:x+w/2,y:y+(sub?20:h/2+5),"text-anchor":"middle","font-weight":600,"font-size":13,fill:"var(--ink)"},g);t.textContent=title;
+    if(sub)sub.split("\n").forEach((s,i)=>{const u=mk("text",{x:x+w/2,y:y+38+i*15,"text-anchor":"middle","font-size":11.5,fill:"var(--muted)"},g);u.textContent=s;});
+    return {x,y,w,h};};
+  const defs=mk("defs",{},svg);const m=mk("marker",{id:"la",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto"},defs);mk("path",{d:"M0,0L10,5L0,10z",fill:"var(--muted)"},m);
+  const arrow=(x1,y1,x2,y2,label,lx,ly,curve=0)=>{
+    const mx=(x1+x2)/2+curve,my=(y1+y2)/2-Math.abs(curve)*.0;
+    mk("path",{d:`M${x1},${y1}Q${mx},${(y1+y2)/2+(curve?-40:0)} ${x2},${y2}`,fill:"none",stroke:"var(--muted)","stroke-width":1.4,"marker-end":"url(#la)"},svg);
+    if(label)label.split("\n").forEach((s,i)=>{const t=mk("text",{x:lx,y:ly+i*13,"font-size":11.5,fill:"var(--ink)","text-anchor":"middle"},svg);t.textContent=s;});
+  };
+  const P="#b0413e",H="#2e8b57",N="#c27c0e",Q="#6a4fb3";
+  // Shared
+  box(20,210,170,80,"New resident","rolled on first visit\nto its cell",N);
+  box(240,210,170,80,"Asleep ⇄ Awake","nearest 9 to Dad wake\n(5× per second)",N);
+  arrow(190,250,240,250);
+  // Herbivore lane
+  const t1=mk("text",{x:440,y:24,"font-weight":700,fill:H,"font-size":13},svg);t1.textContent="Herbivore";
+  box(440,40,150,70,"Alive","grazes, wanders,\nflees, braces",H);
+  box(640,40,150,70,"Fallen","after 2 predator bites\n(Brachiosaurus 4)",H);
+  box(860,40,190,70,"Healed","right letter · +½ heart\nimmune to hunts 35 s",H);
+  box(640,150,150,70,"Waiting","wrong letter, Dad\nwalks >27 m away",H);
+  arrow(410,235,440,90);
+  arrow(590,75,640,75,"hunted",615,68);
+  arrow(790,75,860,75,"right letter",825,68);
+  arrow(715,110,715,150,"wrong + leave",760,135);
+  arrow(955,110,515,110,"",0,0,0);
+  const back=mk("text",{x:735,y:128,"font-size":11,fill:"var(--muted)"},svg);
+  // Predator lane
+  const t2=mk("text",{x:440,y:346,"font-weight":700,fill:P,"font-size":13},svg);t2.textContent="Predator";
+  box(440,350,150,80,"Alive","idles, stalks, hunts,\nchases Dad on foot",P);
+  box(640,350,150,80,"Stunned","right letter · +100\nfrozen 5 s",P);
+  box(640,450,150,60,"Bites once","wrong letter · −1 heart",P);
+  box(840,400,150,70,"Retreats","shrinks away 4 s",P);
+  arrow(410,265,440,390);
+  arrow(590,380,640,380,"right",615,373);
+  arrow(590,410,640,475,"wrong",600,455);
+  arrow(790,390,840,425);arrow(790,480,840,450);
+  // Retired + replacement
+  box(880,210,170,80,"Retired","gone for good;\nleaves a vacancy",N);
+  arrow(715,220,880,245,"15 s later",770,248);
+  arrow(915,400,950,290);
+  mk("path",{d:"M965,290 C965,330 105,330 105,292",fill:"none",stroke:"var(--muted)","stroke-width":1.4,"stroke-dasharray":"5 4","marker-end":"url(#la)"},svg);
+  const rt=mk("text",{x:770,y:344,"font-size":11.5,"text-anchor":"middle",fill:"var(--ink)"},svg);rt.textContent="next time its home cell loads: new resident, new species, appears out of sight";
+})();
+
+/* ---------- roster ---------- */
+(function roster(){
+  const R=window.ROSTER||[];
+  const bars=(el,counts,color)=>{const max=Math.max(...Object.values(counts));el.innerHTML="<table>"+Object.entries(counts).map(([k,v])=>`<tr><td style="width:90px">${k}</td><td><div class="bar" style="width:${v/max*100}%;background:${color||"var(--accent)"}"></div></td><td style="width:30px">${v}</td></tr>`).join("")+"</table>";};
+  const letters={};for(const c of "ABCDEFGHIJKLMNOPQRSTUVWXYZ")letters[c]=0;for(const s of R)letters[s.letter]++;
+  bars($("#letterBars"),letters);
+  const hab={};for(const s of R)hab[s.habitat]=(hab[s.habitat]||0)+1;bars($("#habBars"),Object.fromEntries(Object.entries(hab).sort((a,b)=>b[1]-a[1])));
+  const it={};for(const s of R)it[s.interaction]=(it[s.interaction]||0)+1;bars($("#intBars"),it,"#6a4fb3");
+  const cols=[["name","Name"],["letter","Letter"],["interaction","Question"],["habitat","Habitat"],["aquatic","Swims"],["length","Length m"],["walk","Walk m/s"],["run","Run m/s"],["alert","Alert m"]];
+  let sortKey="name",dir=1;
+  const render=()=>{
+    const rows=[...R].sort((a,b)=>(a[sortKey]>b[sortKey]?1:a[sortKey]<b[sortKey]?-1:0)*dir);
+    $("#rosterTable").innerHTML="<tr>"+cols.map(([k,l])=>`<th data-k="${k}">${l}${k===sortKey?(dir>0?" ▲":" ▼"):""}</th>`).join("")+"</tr>"+
+      rows.map(s=>"<tr>"+cols.map(([k])=>`<td>${k==="aquatic"?(s[k]?"yes":""):(k==="name" ? '<a href="../../'+s.definition.replace(/species\.js$/, "SPECIES.md")+'">'+s.name+'</a>' : (s[k]??""))}</td>`).join("")+"</tr>").join("");
+    $("#rosterTable").querySelectorAll("th").forEach(th=>th.onclick=()=>{dir=th.dataset.k===sortKey?-dir:1;sortKey=th.dataset.k;render();});
+  };
+  render();
+})();
+
+
+
+const start=location.hash.slice(1);if(sectionFor[start])show(start);
+</script>
+</body>
+</html>

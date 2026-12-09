@@ -1,0 +1,4 @@
+window.DinoIsland.speciesArt.alphahybrid = "game/world/wildlife/species/indominus-rex/model.js";
+window.DinoIsland.addLandSpecies(false, "Alpha Hybrid","alpha","quilled hide","pass",true,
+    [6.12,3.23,.80,.97,3.62,3.06,4.18,3.39,1.73,.405,.454,2.07],"chalk",1.65,4.91,1.23,
+    {accent:0xc3c9b9,fingers:4,arm:.91,habit:"track",fictional:true,bands:5}, "Indominus rex");

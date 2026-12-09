@@ -1,0 +1,4 @@
+window.DinoIsland.speciesArt.giganotosaurus = "game/world/wildlife/species/giganotosaurus/model.js";
+window.DinoIsland.addLandSpecies(false, "Giganotosaurus","hunter","blade skull","delta",true,
+    [6.25,3.08,.87,.97,3.81,2.83,3.56,3.23,1.79,.38,.47,2.16],"ember",1.79,5.32,.92,
+    {accent:0xb76642,fingers:3,arm:.49,habit:"survey",bands:5});

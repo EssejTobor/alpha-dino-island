@@ -1,0 +1,44 @@
+---
+id: alpha-dino-island-species-jobaria
+version: "0.1.1"
+title: Jobaria
+type: reference
+summary: Jobaria in the playable island, including its habitat, movement, interactions and model.
+created: 2026-12-08 10:40 PM EST
+updated: 2026-12-08 11:22 PM EST
+tags: [species]
+related: [alpha-dino-island-world-wildlife-standards]
+---
+
+# Jobaria
+
+## Who it is
+
+- Display name: Jobaria.
+- Pronunciation: the current game has no pronunciation entry.
+- First letter: J.
+- Fossil-based animal.
+
+## Body
+
+- Giant. In its initial model pose it measures 16.69 m long, 7.48 m tall and 3.15 m wide. The species definition uses 16.74 m for length, 4.15 m for targeting height and 1.44 m for collision radius.
+- Movement: walks at 1.01 m/s, with a fast speed of 1.94 m/s.
+- Diet: Plants.
+
+## Where it lives
+
+- Preferred biomes: ridge. Other land biomes can draw this species from the shared roster.
+- Frequency: set by the shared resident placement rules. No per-species rarity rating exists.
+- Group size: One animal per resident slot. Species have no separate herd size.
+
+## How it behaves
+
+Grazes, flees and can be found hurt. The [species definition](species.js) supplies its individual traits.
+
+## With the player
+
+Heal it when it is hurt.
+
+## Look
+
+The island’s articulated land rig. The [species definition](species.js) selects the animal’s shape and skin. The game generates the artwork locally.

@@ -1,0 +1,30 @@
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "../..");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const scripts = Array.from(html.matchAll(/<script defer src="([^"]+)"><\/script>/g), m => m[1]);
+const stylesheet = html.match(/<link rel="stylesheet" href="([^"]+)"/)[1];
+const boot = "game/engine/core/boot.js";
+const runtimeScripts = scripts.filter(file => file !== boot);
+const speciesFiles = scripts.filter(file => file.endsWith("/species.js"));
+
+const speciesArt = {};
+for (const file of speciesFiles) {
+  const text = fs.readFileSync(path.join(root, file), "utf8");
+  const match = text.match(/speciesArt\.(\w+)\s*=\s*"([^"]+)"/);
+  if (match) speciesArt[match[1]] = match[2];
+}
+
+// Art studies can choose the procedural rigs before the detailed models are installed.
+function through(lastScript) {
+  const index = runtimeScripts.indexOf(lastScript);
+  if (index < 0) throw Error("Missing game script: " + lastScript);
+  return runtimeScripts.slice(0, index + 1);
+}
+const portableFiles = [...new Set([
+  "index.html", stylesheet, ...scripts, ...Object.values(speciesArt),
+  "game/engine/dependencies/THREE-LICENSE.txt", "CREDITS.md", "LICENSE"
+])];
+
+module.exports = {root, boot, scripts, runtimeScripts, through, speciesFiles, speciesArt, portableFiles};
