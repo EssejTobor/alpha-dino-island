@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.8.9"
+version: "0.8.16"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-16 12:17 AM EST
+updated: 2026-12-16 12:49 AM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -164,3 +164,10 @@ related: []
 - 2026-12-16 12:10 AM EST · **writing** · Jesse resumed the standards review only. This session owns [AGENTS.md](../../AGENTS.md), handbook guidance, related contributor standards and a separate changelog entry. I’ll check the instructions together against the repaired Kowalcic.com guidance and the game’s own sources. Leave the wildlife proposal, experiments, active gameplay plans and animal work untouched.
 - 2026-12-16 12:15 AM EST · **writing handoff** · [Contributor guidance](../../AGENTS.md) and the [handbook](../../handbook/STANDARDS.md) are revised. I checked the source, the two Studio entry routes, the portable file list and the [documentation checks](../../handbook/verification.md#documentation-checks). This was an author review. The [current plan](../../plans/now.md) stays accurate. Jesse stopped this assignment before the wildlife rewrite. A future contributor should use [Writing](../../handbook/writing.md) when that work is requested. No gameplay or release change.
 - 2026-12-16 12:17 AM EST · **animal51** · [Animal development](../../plans/animal-development.md) records the 50 model reviews and the additional flight. Chrome checked Studio, the coastal sighting and the guide offline. The supplied Iguanodon remains in Earlier rig. Keep both Q animals and the separate aerial route. The family owns acceptance. Future wildlife work should leave the air sighting independent of land and water placement.
+- 2026-12-16 12:28 AM EST · **discovery** · Jesse played and wants substantially more dinosaurs to discover, greater letter variety, quiet camp and continuous residents. This session owns land and water placement, editor settings, compatibility with older worlds, the wildlife plan and verification. Leave the flight route, art, terrain and question rules intact. Identify stays out. I’ll check the combined change on matching seeds, side trips, arrivals, returns and offline saves.
+- 2026-12-16 12:32 AM EST · **fieldnotes** · I own the December 16 controls and sighting labels in Next, their link in Now and related questions about helicopter return and HUD range. I will check these passages and links. Discovery retains placement, trials and gameplay.
+- 2026-12-16 12:33 AM EST · **fieldnotes** · Recorded [playtest requests](../../plans/next.md#december-16-playtest-requests) and checked the links from Now and Questions. H returns to the landed helicopter. Only the suggested label range needed a new question. Jesse will bring further playtest notes. No game changes.
+- 2026-12-16 12:42 AM EST · **questions** · Jesse approved reserving Questions for decisions only he can make that block authorized work. I own the queue, planning standard and related links. Discovery keeps its gameplay changes and measurements.
+- 2026-12-16 12:43 AM EST · **questions handoff** · [Questions](../../plans/questions.md) has no current blockers. Jesse chose wildlife placement first. Identify is deferred. Use player-to-animal metres and test 50 m for labels. The roadmap records coastal flight and keeps later decisions beside the relevant work. Discovery retains gameplay verification.
+- 2026-12-16 12:44 AM EST · **discovery handoff** · [New worlds](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) use [wildlife generator 4](../../game/world/wildlife/STANDARDS.md). Keep [population-v3.js](../../game/world/wildlife/population-v3.js) in the game and portable copy so older saves retain their rules. Offline Chrome checks covered the editor, rescue, departure, return, reload and version 3 populations. Simulated main walks averaged 5.98 animals ahead against 4.15 before, with repeated initials on four of 48 walks. Some off-trail stretches are still sparse and brief crowds remain possible. Twelve additional seeds averaged 5.67. Jesse and family judge the pace. Identify, controls, labels and the flight route are unchanged.
+- 2026-12-16 12:49 AM EST · **crosshair** · I own H to return beside the parked helicopter and the crosshair readout on foot and in flight. I will check both with the current wildlife build and update the plans, README and changelog. Both injury cues remain separate.

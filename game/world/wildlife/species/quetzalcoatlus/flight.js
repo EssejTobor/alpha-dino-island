@@ -71,7 +71,7 @@
     function step(t,p){
       const angle=t*rate+phase,x=origin.x+radius*Math.sin(angle),z=origin.z-radius*Math.cos(angle);
       const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);
-      if(p.diving||d>140){if(bird)bird.group.visible=false;return;}
+      if(p.diving||d>(p.piloting?I.settings.wildlifeAirSight:140)){if(bird)bird.group.visible=false;return;}
       if(!bird){bird=make(T);scene.add(bird.group);}
       const root=bird.group;
       root.visible=true;
@@ -84,6 +84,6 @@
         if(Math.abs(elevation-p.pitch)<.44&&park.clearSight(eye,root.position))discovered.add(key);
       }
     }
-    return {reset,step};
+    return {reset,step,get group(){return bird?.group;}};
   };
 })();

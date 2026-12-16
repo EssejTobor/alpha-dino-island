@@ -43,13 +43,13 @@ window.DinoIsland.createWorldEditorView=function(state,actions){
       <div class="we-box">
         <div class="we-line"><h2>Land wildlife</h2><button id="we-reset" title="Restore the original trial settings and name">Reset B</button></div>
         <p id="we-scope"></p>
-        <label for="we-stride">Land per possible site</label>
+        <label for="we-stride">Open land per possible site</label>
         <select id="we-stride">${[3,4,5,6,7,8,9].map(n=>'<option value="'+n+'">'+
           (2304*n).toLocaleString('en-US')+' m² · '+(n+' chunks')+'</option>').join("")}</select>
         ${bars.map(([key,label,unit,min,max])=>`
           <div class="we-line"><label for="we-${key}">${label}</label><output id="we-value-${key}"></output></div>
           <input type="range" id="we-${key}" min="${min}" max="${max}" step="1">`).join("")}
-        <p>Camp can have one distant visitor or none. A site may stay empty if the ground is unsuitable or another site is too close. Landmarks and swimmers keep their own rules.</p>
+        <p>Camp can have one distant visitor or none. A site may stay empty if the ground is unsuitable or another site is too close. Nearby animals favour different first letters. Swimmers need enough water to turn.</p>
       </div>
       <div class="we-box">
         <h2>Map layers</h2>
@@ -58,7 +58,7 @@ window.DinoIsland.createWorldEditorView=function(state,actions){
         <details><summary>How to read this map</summary>
           <p>The white frame marks detailed terrain (144 m × 144 m). Wildlife is checked beyond the frame. Land animals move within 54 m and remain visible farther out. Up to <span id="we-capacity"></span> nearby residents can be active. Select land to check a new position. Drag to pan or scroll to zoom.</p>
           <p>The yellow circle marks 27 m reach. The dashed ring estimates half contrast in haze. Lines connect likely sightings. Hollow pins are sleeping. White links join group members.</p>
-          <p>Predator chance applies first. Among herbivores, injury is rolled first, then travel for healthy animals. Remaining animals rest or graze. Changing a slider switches to B. Separation applies between ordinary site centres. Group members can stand closer. Play always starts fresh at camp. Esc pauses the test.</p>
+          <p>Predator chance applies first. Among herbivores, injury is rolled first, then travel for healthy animals. Remaining animals rest or graze. Changing a slider switches to B. More land per site spreads animals farther apart along trails and across open land. Separation applies between ordinary site centres. Group members can stand closer. Play always starts fresh at camp. Esc pauses the test.</p>
         </details>
       </div>
     </aside>

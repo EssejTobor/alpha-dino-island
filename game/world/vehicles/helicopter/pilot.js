@@ -54,10 +54,18 @@
       if(!site) return false;
       mode="landing";return true;
     }
+    function exitPose(pad){
+      return {...pad.exit,yaw:Math.atan2(pad.exit.x-pad.x,pad.exit.z-pad.z),pitch:-.065};
+    }
+    function parkedExit(){
+      if(mode!=="foot")return null;
+      const pad=park.landingSite(aircraft.x,aircraft.z);
+      return pad?.id===aircraft.siteId ? exitPose(pad) : null;
+    }
     function dismount(){
       if(!site || !park.validLanding(site)) return null;
       Object.assign(aircraft,{x:site.x,y:site.y,z:site.z,yaw:0,pitch:0,siteId:site.id});
-      const exit={...site.exit,yaw:Math.atan2(site.exit.x-site.x,site.exit.z-site.z),pitch:-.065};
+      const exit=exitPose(site);
       mode="foot";speed=0;site=null;exitRequested=false;
       park.setParkedAircraft(aircraft);paint(0);
       return exit;
@@ -124,6 +132,6 @@
       paint(Math.min(dt,.25));return null;
     }
     reset();
-    return {aircraft,reset,restore,canBoard,board,land,step,get mode(){return mode;},get site(){return site;}};
+    return {aircraft,reset,restore,parkedExit,canBoard,board,land,step,get mode(){return mode;},get site(){return site;}};
   };
 })();

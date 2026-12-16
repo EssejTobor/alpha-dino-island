@@ -75,7 +75,7 @@ window.DinoIsland.createWorldSession = function (game) {
     if(e && !game.dive.active){view.yaw=e.fromYaw;view.pitch=e.fromPitch;}
     const retaliation=e?.locked && !e.success && e.actor.spec.predator;
     const home={...game.park.start,pitch:0};
-    const data={formatVersion:5,generatorVersion:3,population:game.population,catalogueVersion:2,watershedX:game.park.watershed.anchorX,worldId: game.worldId,seed:game.r.seed,
+    const data={formatVersion:5,generatorVersion:game.generatorVersion,population:game.population,catalogueVersion:2,watershedX:game.park.watershed.anchorX,worldId: game.worldId,seed:game.r.seed,
       checkpoint:++game.sequence,time:game.r.time,player:view,lastSafeFoot:{...view},home,
       helicopter:{...game.pilot.aircraft},mode:game.travelMode(),
       submarine:{...game.dive.pose,berthId:"home",...(game.dive.hull==="atlantic"?{hull:"atlantic"}:{})},lastSafeWater:{...game.dive.lastSafe},
@@ -105,7 +105,7 @@ window.DinoIsland.createWorldSession = function (game) {
 
   function restore(data,portable=false){
     game.files.validate(data,w=>game.wildlife.validateSave(w));
-    game.reset(data.seed,data.watershedX,data.population);
+    game.reset(data.seed,data.watershedX,data.population,data.generatorVersion);
     game.worldId=portable?newWorldId():data.worldId;game.sequence=data.checkpoint;
     Object.assign(game.r,{time:data.time,health:data.healthUnits/2,score:data.score,protection:data.protection,
       streak:data.streak,charms:data.encounters,completed:new Set(data.letters)});
@@ -123,7 +123,7 @@ window.DinoIsland.createWorldSession = function (game) {
     if(data.healthUnits>0) game.dive.restore(data.submarine,data.lastSafeWater,data.mode==="submarine");
     const observer=game.dive.active?game.subObserver():game.pilot.mode==="foot"?game.player:game.airObserver();
     game.park.stream(observer.x,observer.z);
-    game.wildlife.reset(data.seed,observer,data.wildlife,data.time,data.population);
+    game.wildlife.reset(data.seed,observer,data.wildlife,data.time,data.population,data.generatorVersion);
     game.hugPending=data.hugPending;
     for(const p of game.supplies){p.used=data.supplies.includes(p.id);p.mesh.visible=!p.used;}
     game.park.relays.forEach(p=>game.park.setRelayPower?.(p.id,game.r.completed.size));

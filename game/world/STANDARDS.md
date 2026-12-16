@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-world-standards
-version: "0.3.0"
+version: "0.4.0"
 title: World standards
 type: standard
 summary: The standard for everything that physically exists in the game, and how the world builds itself from the seed.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-08 5:39 PM EST
+updated: 2026-12-16 12:41 AM EST
 tags: [standards, world, chunks, generation, terrain, biomes]
 related: [alpha-dino-island-game-standards, alpha-dino-island-world-places-standards, alpha-dino-island-world-wildlife-standards]
 ---
@@ -16,9 +16,10 @@ related: [alpha-dino-island-game-standards, alpha-dino-island-world-places-stand
 
 ## How work is done here
 
-The chunk generator lives in this folder. For each new chunk it asks, in order: terrain for the land's shape and biome, then places, plants, items and wildlife to fill in what that biome allows. Each of those carries its own generator and behaviour inside its folder.
+The chunk generator uses the terrain to place scenery and supplies. [Wildlife](wildlife/STANDARDS.md) evaluates neighbouring locations before placing individual animals. A new patch of terrain can be empty or already have a resident that moved in.
 
-- **Terrain** is the land, water and sky. It decides the biome at every spot (beach, meadow, forest, ridge, river, ocean), how much plant and animal life each biome supports, and what is solid, what can be walked on and what blocks the view. It does not decide which species live in a biome; each species says that itself.
+- **Terrain** defines the land, water, sky, biomes, solid ground and cover.
+- **Wildlife** checks footing, water and room to move. New worlds draw land species independently of the biome. Existing worlds keep their own generation rules.
 - **Plants** are trees, bushes, grass and stones, one file or folder per kind. Each kind says which biomes it grows in, how thickly, and whether animals eat it or hide in it.
 - **Items** are things lying in the world that the player can pick up, one file or folder per kind. Each says where it appears and how it looks; what picking it up does is gameplay.
 - **Vehicles** have one folder each (`helicopter/`, `submarine/`) with the model, controls, landing or docking, and where it is parked. Where a vehicle may land or dock is decided by places and terrain. Water play is set aside for now.

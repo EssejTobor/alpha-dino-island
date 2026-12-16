@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.10.0"
+version: "0.10.1"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 12:17 AM EST
+updated: 2026-12-16 12:43 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,10 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Decisions requiring Jesse’s attention — 2026-12-16
+
+[Planning standards](plans/STANDARDS.md) now reserve [Questions](plans/questions.md) for decisions only Jesse can make that block authorized work. Reviewed the queue against the playtest direction and flight handoff. Kept future choices with their roadmap items and label values as test defaults. No gameplay changes.
 
 ## Animal presentation and coastal flight — 2026-12-16
 

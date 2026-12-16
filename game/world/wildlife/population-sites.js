@@ -3,9 +3,10 @@
 (() => {
   "use strict";
   const I=window.DinoIsland, size=I.chunkSize;
-  const clearance=6; // maximum adjustment of a site to avoid vegetation, in metres
+  const adjustment=3, clearance=2*adjustment; // both neighbours can shift to avoid cover
   const minimumStart=31;
-  I.placementDefaults=Object.freeze({stride:4,gap:62,occupancy:96,opening:85,predators:24,injured:33,travelling:35,resting:28,groups:0,size:3});
+  I.generatorVersion=4;
+  I.placementDefaults=Object.freeze({stride:3,gap:56,occupancy:98,opening:85,predators:16,injured:38,travelling:35,resting:28,groups:0,size:3});
 
   I.populationLimits={stride:[3,9],gap:[40,110],opening:[0,100],occupancy:[0,100],predators:[0,100],injured:[0,100],travelling:[0,100],resting:[0,100],groups:[0,100],size:[2,3]};
   I.validPopulationSettings=values=>Object.entries(I.populationLimits).every(([key,[min,max]])=>{
@@ -24,63 +25,105 @@
   }
   I.siteRandom=noise;
   I.minimumStart=minimumStart;
+  I.siteAdjustment=adjustment;
+
+  // Anchor nearby discoveries to the geography, never to the player's route.
+  // A second, staggered pattern continues across open country in every direction.
   I.makeSites=(park,seed,rules)=>{
-    const start=park.start;
-    const landmarks=new Map();
-    for(const key of ["allosaurus","titanosaurus","pachycephalosaurus"]){
-      const p=park.watershed?.showcase[key];
-      if(p)landmarks.set(Math.floor(p.x/size)+","+Math.floor(p.z/size),{...p,landmark:key,rank:3});
+    const {start,terrain}=park, cache=new Map();
+    const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+    const dry=p=>terrain.height(p.x,p.z)>terrain.surface(p.x,p.z)+.18;
+    const ordinary=p=>distance(p,start)>=100 && Math.hypot(p.x+23,p.z-47)>=94 && dry(p);
+    const belongs=(p,cx,cz)=>Math.floor(p.x/size)===cx && Math.floor(p.z/size)===cz;
+    const step=size*Math.sqrt(rules.stride/Math.sqrt(.75));
+    const columnWidth=step*Math.sqrt(.75), phase=noise(seed,0,0,56)()*step;
+    const interval=Math.max(rules.gap+8,Math.round(step*.72));
+    const offset=109+noise(seed,0,0,52)()*10;
+    const reservations=new Map();
+    const reserve=p=>reservations.set(park.chunkAt(p.x,p.z).key,p);
+
+    const intro=noise(seed,0,0,50);
+    if(rules.occupancy && intro()*100<rules.opening){
+      const angle=(intro()-.5)*1.12, d=39+intro()*6;
+      const p={x:start.x+d*Math.sin(angle),z:start.z-d*Math.cos(angle),approach:true,rank:4};
+      if(dry(p))reserve(p);
     }
-    // The entire approach shares one chance. No retries on the first step or
-    // when looking around. The species and activity follow the normal rules.
-    const arrival=noise(seed,0,0,13);
-    const side=arrival()<.5?-1:1;
-    const beach=arrival()*100<rules.opening && rules.occupancy>0 ?
-      {x:side*(3+arrival()*5),z:6+arrival()*8,approach:true,rank:2}:null;
-    const offset=Math.floor(noise(seed,0,0,7)()*rules.stride);
-    const rowShift=Math.ceil(rules.stride/2);
+
+    // Lay out the finite lakeside walk by distance along its bends. Skip
+    // unsuitable banks or bridges. The lake gets no guaranteed residents.
+    const route=park.watershed.footRoute;
+    const total=route.slice(1).reduce((m,b,i)=>m+distance(route[i],b),0);
+    const first=115+noise(seed,1,0,52)()*5, last=total-2;
+    const stride=(last-first)/Math.max(1,Math.floor((last-first)/interval));
+    let next=first,at=0,idx=0;
+    for(let i=1;i<route.length;i++){
+      const a=route[i-1],b=route[i],length=distance(a,b);
+      while(next<=at+length){
+        const along=next-at, index=idx++,r=noise(seed,1,index,53);
+        next+=stride;
+        if(r()*100>=rules.occupancy)continue;
+        const width=(11+6*r())*(r()<.5?1:-1);
+        for(const side of [width,-width]){
+          const p={x:a.x+((b.x-a.x)*along-(b.z-a.z)*side)/length,
+            z:a.z+((b.z-a.z)*along+(b.x-a.x)*side)/length,
+            trail:1,index,rank:2+r()};
+          if(!ordinary(p) || reservations.has(park.chunkAt(p.x,p.z).key))continue;
+          reserve(p);break;
+        }
+      }
+      at+=length;
+    }
 
     function proposal(cx,cz){
       const key=cx+","+cz;
-      if(landmarks.has(key))return landmarks.get(key);
-      // Cover camp, Visitor Center and the next row revealed by leaving camp.
-      if(cx>=-2 && cx<=1 && cz>=-1 && cz<=2){
-        return cz===0 && cx===(side<0?-1:0)?beach:null;
+      if(cache.has(key))return cache.get(key);
+      let p=reservations.get(key);
+      // One possible station per interval along the inland trail. Check both
+      // sides before giving up on a patch of water. Only the home cell emits it.
+      if(!p && Math.abs(cx)<=1 && cz<0){
+        const n=Math.round((start.z-(cz+.5)*size-offset)/interval);
+        if(n>=0){
+          const r=noise(seed,0,n,53),z=start.z-offset-n*interval+(r()-.5)*2;
+          if(r()*100<rules.occupancy){
+            const width=(10+6*r())*(r()<.5?1:-1);
+            const fork=terrain.forkWidth(z), x=park.routeAt(z);
+            for(const dx of fork>0?[fork*.5,width,-width]:[width,-width]){
+              const q={x:x+dx,z,trail:2,index:n,rank:3+r()};
+              if(!ordinary(q))continue;
+              if(belongs(q,cx,cz))p=q;
+              break;
+            }
+          }
+        }
       }
-      // Stagger opportunities so a row of three tiles can host at most one.
-      if((cx+rowShift*cz+offset)%rules.stride!==0)return null;
-      const rng=noise(seed,cx,cz,1);
-      if(rng()*100>=rules.occupancy)return null;
-      let x=(cx+.25+.5*rng())*size,z=(cz+.25+.5*rng())*size;
-      // Move an existing opportunity toward the trail. Keep its owner and
-      // leave walking room on the path. The next row sits farther out.
-      const trail=cz<=-2 && (cx===-1 || cx===0);
-      if(trail){
-        const sign=cx===0?1:-1;
-        z=(cz+.38+.24*rng())*size;
-        const lateral=sign*park.routeAt(z)+8+9*rng();
-        x=sign*Math.max(5,Math.min(39,lateral));
-      }else if(cz<=-2 && (cx===1 || cx===-2)){
-        x=Math.sign(x)*(78+10*rng());
+      if(!p){
+        // The trail takes the centre column. Stagger the next columns
+        // beside it so discarding a close neighbour cannot empty a whole strip.
+        const x=(cx+.5)*size, inset=Math.sign(x)*21;
+        const col=Math.round((x-inset)/columnWidth);
+        const base=phase+(col&1)*step/2, row=Math.round(((cz+.5)*size-base)/step);
+        const r=noise(seed,col,row,57),angle=r()*2*Math.PI,jitter=10*Math.sqrt(r());
+        const q={x:inset+col*columnWidth+Math.cos(angle)*jitter,z:base+row*step+Math.sin(angle)*jitter,rank:r()};
+        if(col && belongs(q,cx,cz) && r()*100<rules.occupancy && ordinary(q))p=q;
       }
-      if(Math.hypot(x-start.x,z-start.z)<100)return null;
-      if(park.terrain && park.terrain.height(x,z)<park.terrain.surface(x,z)-1)return null;
-      return {x,z,trail,rank:rng()+(trail?1:0)};
+      cache.set(key,p||null);
+      return p;
     }
-    return function site(cx,cz){
+    // Leave breathing room beside both paths. The same neighbours take part
+    // regardless of which cells are loaded, even across a planning boundary.
+    const flank=Math.max(rules.gap+clearance,76);
+    const reach=Math.ceil(flank/size);
+    return (cx,cz)=>{
       const p=proposal(cx,cz);
-      if(!p || p.landmark || p.approach)return p;
-      const required=rules.gap+2*clearance;
-      const reach=Math.ceil(required/size);
-      for(let i=cx-reach;i<=cx+reach;i++)for(let j=cz-reach;j<=cz+reach;j++){
-        if(i===cx && j===cz)continue;
-        const q=proposal(i,j);
-        if(!q || q.rank<p.rank)continue;
-        if(q.rank===p.rank && (i>cx || i===cx && j>cz))continue;
-        if(Math.hypot(q.x-p.x,q.z-p.z)<required)return null;
+      if(!p || p.approach)return p;
+      for(let x=cx-reach;x<=cx+reach;x++)for(let z=cz-reach;z<=cz+reach;z++){
+        if(x===cx && z===cz)continue;
+        const q=proposal(x,z);
+        if(!q || q.rank<p.rank || (q.rank===p.rank && (x>cx || x===cx && z>cz)))continue;
+        const separation=!p.trail && q.trail?flank:rules.gap+clearance;
+        if(distance(q,p)<separation)return null;
       }
       return p;
     };
   };
-  I.siteAdjustment=clearance;
 })();

@@ -179,6 +179,7 @@
   <script defer src="game/engine/audio/spatial-sound.js"></script>
   <script defer src="game/engine/core/equipment.js"></script>
   <script defer src="game/world/wildlife/population-sites.js"></script>
+  <script defer src="game/world/wildlife/population-v3.js"></script>
   <script defer src="game/world/wildlife/encounter-catalogue.js"></script>
   <script defer src="game/world/wildlife/resident-placement.js"></script>
   <script defer src="game/world/wildlife/resident-book.js"></script>
@@ -190,6 +191,7 @@
   <script defer src="game/world/wildlife/habits.js"></script>
   <script defer src="game/world/wildlife/movement.js"></script>
   <script defer src="game/world/wildlife/encounter-reactions.js"></script>
+  <script defer src="game/world/player/sighting.js"></script>
   <script defer src="game/world/player/gauntlet-target.js"></script>
   <script defer src="game/world/wildlife/wildlife.js"></script>
   <script defer src="game/ui/field-hud.js"></script>
@@ -370,6 +372,10 @@
     </section>
     <div id="field" hidden>
       <div id="reticle" aria-hidden="true"><b></b></div><div id="brackets" hidden><i></i><i></i><i></i><i></i></div>
+      <div id="animal-label" hidden>
+        <strong id="sighting-name"></strong><span id="sighting-distance"></span>
+        <span id="sighting-kind"></span>
+      </div>
       <div id="target-label" hidden></div><div id="sighting-bearing" hidden></div>
       <div class="location"><span class="eyebrow"><svg><use href="#i-pin"/></svg> Current location</span><strong id="area">Arrival Camp</strong></div>
       <div id="instructions" class="instruction-strip"><span><svg><use href="#i-move"/></svg>Hold left to walk · Shift to run</span><span><svg><use href="#i-look"/></svg>Move to look</span><span><svg><use href="#i-charm"/></svg>Right-click to stun or heal</span></div>

@@ -19,6 +19,7 @@
     wildlife.actors = [];
     wildlife.discovered = new Set();
     const sky=I.createCoastalFlight(T,scene,park,wildlife.discovered);
+    const sighting=I.createSighting(wildlife,sky);
     wildlife.capacity = wildlife.S.populationLimit-1; // Reserve the tenth place for the five-letter visitor.
     let thinkAt = 0;
     wildlife.lastCell = "";
@@ -26,12 +27,12 @@
     wildlife.probeB = new T.Vector3();
     wildlife.flat = (p,x,z) => Math.hypot(p.x-x,p.z-z);
     function radius(a) {return clamp(a.spec.radius*.65,.28,1.25);}
-    function reset(seed,player,saved=null,time=0,placement=null) {
+    function reset(seed,player,saved=null,time=0,placement=null,version=I.generatorVersion) {
       if(saved && !I.validateResidents(saved)) throw Error("Invalid safari residents");
       for(const a of wildlife.actors){scene.remove(a.group);a.model.dispose();}
       wildlife.actors.length=0;wildlife.discovered.clear();
       for(const key of saved?.discovered || []) wildlife.discovered.add(key);
-      wildlife.book=I.makeResidentBook(park,seed,saved,placement);wildlife.random=I.random(seed^0xaa7219ef);thinkAt=time;
+      wildlife.book=I.makeResidentBook(park,seed,saved,placement,version);wildlife.random=I.random(seed^0xaa7219ef);thinkAt=time;
       wildlife.sync(player,time);
       sky.reset(seed);sky.step(time,player);
     }
@@ -97,7 +98,7 @@
       }
       return best;
     }
-    return {actors: wildlife.actors,discovered: wildlife.discovered,newSighting,reset,step,resolve: wildlife.resolve,target: wildlife.target,point: wildlife.point,visibleToPlayer: wildlife.visibleToPlayer,sync: wildlife.sync,depart: wildlife.depart,engage: wildlife.engage,
+    return {sighting,actors: wildlife.actors,discovered: wildlife.discovered,newSighting,reset,step,resolve: wildlife.resolve,target: wildlife.target,point: wildlife.point,visibleToPlayer: wildlife.visibleToPlayer,sync: wildlife.sync,depart: wildlife.depart,engage: wildlife.engage,
       capacity:wildlife.capacity,validateSave:I.validateResidents,
       serialize(){for(const a of wildlife.actors) wildlife.remember(a);return wildlife.book.encode(wildlife.discovered);},
       clock:()=>thinkAt,

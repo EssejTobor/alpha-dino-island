@@ -30,13 +30,13 @@
     }
     return data.discovered.every(k=>typeof k==="string" && Object.hasOwn(I.species,k));
   }
-  I.makeResidentBook=(park,seed,saved,experiment=null)=>{
+  I.makeResidentBook=(park,seed,saved,experiment=null,version=I.generatorVersion)=>{
     const regions=new Set(saved?.regions || []);
     const records=new Map();
     const cells=new Map();
     const deadlines=new Set(),attempts=new Set();
     const vacant=new Map();
-    const population=I.makePopulation(park,seed,experiment);
+    const population=I.makePopulation(park,seed,experiment,version);
     function bucket(cell){
       if(!cells.has(cell)) cells.set(cell,new Set());
       return cells.get(cell);
@@ -69,7 +69,7 @@
       if(at) deadlines.add(r);else deadlines.delete(r);
       if(!at && r.attempted && r.status==="down") attempts.add(r);else attempts.delete(r);
     }
-    const marineRegions=new Set();
+    const marineRegions=new Set(version===3?[]:regions);
     function visit(c){
       const vacancies=vacant.get(c.key);
       if(vacancies){

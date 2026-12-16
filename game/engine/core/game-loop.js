@@ -53,7 +53,13 @@ window.DinoIsland.createGameLoop = function (game) {
     if(document.body.dataset.phase==="error") return;
     if(game.r.phase==="editor"){requestAnimationFrame(loop);return;}
     if(!document.hidden && game.r.phase!=="paused" && game.r.phase!=="over") frame(Math.min(dt,.5),Math.min(dt,.12));
-    game.renderView();requestAnimationFrame(loop);
+    game.renderView();
+    // The rendered skeleton and camera matrices now match the crosshair.
+    if(game.r.phase==="explore" || game.r.phase==="piloting"){
+      const range=game.r.phase==="piloting"?game.S.wildlifeAirSight:game.S.labelRange;
+      game.ui.sighting(game.wildlife.sighting(game.camera,range));
+    }
+    requestAnimationFrame(loop);
   }
   return {loop};
 };

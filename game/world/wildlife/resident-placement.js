@@ -8,13 +8,16 @@
       x,z,homeX:x,homeZ:z,yaw,status,wounds:0,end:0,deadline:0,attempted:false,waiting:serial>0};
   }
 
-  I.makePopulation=(park,seed,trial)=>{
+  I.makePopulation=(park,seed,trial,version=I.generatorVersion)=>{
     const rules=trial||I.placementDefaults;
-    const site=I.makeSites(park,seed,rules);
-    const choose=I.makeEncounters(seed,rules);
+    const legacy=version===3;
+    const generator=legacy?I.populationV3:I;
+    const site=generator.makeSites(park,seed,rules);
+    const choose=generator.makeEncounters(seed,rules,site);
+    const swimmer=legacy?I.populationV3.marineSpawn.bind(null,park,seed):I.makeWaterPopulation(park,seed);
     function candidate(cx,cz,slot,serial){
       if(slot<3)return null;
-      const point=I.marineSpawn(park,seed,cx,cz,slot,serial);
+      const point=swimmer(cx,cz,slot,serial);
       if(!point)return null;
       const {key,x,z,swimPhase}=point;
       if(Math.hypot(x-park.start.x,z-park.start.z)<I.minimumStart+6)return null;
@@ -24,6 +27,7 @@
     function fits(c,spec,x,z){
       if(cellKey(x,z)!==c.key || park.isSafe(x,z) ||
         Math.hypot(x-park.start.x,z-park.start.z)<I.minimumStart)return false;
+      if(!legacy && park.terrain.height(x,z)<=park.terrain.surface(x,z)+.18)return false;
       const radius=Math.min(1.65,Math.max(.4,spec.radius*.65));
       if(!park.walkable(x,z,radius,park.siteSolids(c)))return false;
       const span=Math.min(2.2,spec.length*.17);
@@ -35,19 +39,19 @@
       const {cx,cz,key:origin}=c;
       const p=site(cx,cz);
       if(!p)return;
-      if(p.landmark){
+      if(legacy && p.landmark){
         const hunter=I.species[p.landmark].predator;
         const r=resident(origin,0,0,p.landmark,p.x,p.z,1.33,hunter?"alive":"down");
         r.encounter=hunter?"roaming":"injured";
         insert(r);
         return;
       }
-      const {key,encounter}=choose(cx,cz,park.biome(p.x,p.z),p.trail);
+      const {key,encounter}=legacy?choose(cx,cz,park.biome(p.x,p.z),p.trail):choose(cx,cz);
       const spec=I.species[key];
       if(!spec)return;
       const position=I.siteRandom(seed,cx,cz,3);
       for(let i=0;i<16;i++){
-        const a=position()*Math.PI*2,d=I.siteAdjustment*Math.sqrt(i/15);
+        const a=position()*Math.PI*2,d=generator.siteAdjustment*Math.sqrt(i/15);
         const x=p.x+d*Math.cos(a),z=p.z+d*Math.sin(a);
         if(!fits(c,spec,x,z))continue;
         const r=resident(origin,0,0,key,x,z,position()*Math.PI*2);
