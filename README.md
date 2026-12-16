@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.12.0"
+version: "0.19.1"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-09 1:09 AM EST
+updated: 2026-12-15 11:58 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -77,18 +77,19 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 | Move the mouse | Turn to look around. Move back toward the center of the screen to go straight. |
 | Hold the **left** mouse button | Walk forward. Let go to stop. |
 | Hold **Shift** and the left mouse button | Run. |
-| **Right-click** on a dinosaur | Opens its letter question. Meat-eaters get stunned; hurt plant-eaters get healed. |
+| **Right-click** on a predator or hurt plant-eater | See the animal’s full name and how to say it. Ask the child which letter comes first. |
 | Type a letter **A–Z** | Answers the question. Typing another letter replaces it. |
-| **Enter** or the **OK** button | Checks the answer. Press Enter again to keep exploring. |
-| **Space**, or the **Dad hint** button | Shows the dinosaur's name, so the grown-up can say it out loud. |
+| **Enter** or the **OK** button | Checks the letter and immediately returns you to the game. After a missed rescue, right-click the same animal to try again. |
 | **Esc** or **Pause** | Pauses the game and shows the map. |
-| House button | Takes you back to the beach. |
+| House button (**Return to Beach**) | Takes you back to the beach. |
 
 **Getting started:** a helicopter brings you to a beach. Choose **Skip arrival** to start right away. Look through the gate for your first dinosaur, then follow the trail inland.
 
 **Scoring:** a correct answer for a meat-eater earns 100 points and freezes it for five seconds. A wrong answer lets it take one bite before it runs away. A correct answer for a hurt plant-eater earns 50 points and gives back half a heart. Five correct letters in a row bring a surprise visitor.
 
-**The A–Z machine:** at the visitor center, right-click the **A–Z** machine for a letter-matching game.
+**Dinosaur Studio** is inside the Visitor Center. From the starting beach, turn left toward the glass building and walk through the lit doorway. Press **E** or click **Open Dinosaur Studio**. Your island pauses while the exhibit opens in another tab. Choose **Back to game** at the top left of Studio, then **Resume** to keep exploring from the same spot.
+
+**The A–Z machine** near Beach Base offers a separate letter-matching game. Right-click the machine to play.
 
 **Flying the helicopter:** walk to the red-and-white helicopter on the beach and choose **Board helicopter**. Hold **Space** to go up, **Shift + Space** to go down, and the left mouse button to fly forward. Press **L** to land.
 
@@ -96,9 +97,11 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 
 ### Saving your world
 
-The game saves your progress in the browser automatically, and **Continue** on the title screen picks up where you left off.
+Choose **Saved worlds** on the title screen. Select an outing and choose **Continue**. The pause menu shows its seed and whether the browser saved the last checkpoint. Use **New from seed** to start another outing on the same island. The short number beside the seed distinguishes separate outings.
 
-To keep a world for good, or move it to another computer, open **Pause** and choose **Save World**. This downloads a small file ending in `.json`. Later, choose **Open World** on the title screen and pick that file.
+**Delete world** asks for confirmation and removes only that outing from this browser. Your downloaded copies stay where you put them. Clearing browser data can remove local worlds. Older saves need the version that created them.
+
+To keep a world for good, or move it to another computer, open **Pause** and choose **Save World**. This downloads a small file ending in `.json`. If you chose a save folder, the game writes the copy there. Choose **Open World** and pick that file to open an independent copy.
 
 ## Is it safe?
 
@@ -106,56 +109,79 @@ The game is plain web files: HTML, JavaScript and CSS. It runs entirely on your 
 
 [plans/](plans/) holds what is being built now and what comes next. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version. To work on the game, start with [AGENTS.md](AGENTS.md).
 
+## Compare wildlife layouts for playtesting
+
+For a temporary test, double-click [the world editor](game/engine/debug/editor.html) in Chrome or Edge. Choose seed **42** and **Generate**. Switch between **A · Family** and **B · Trial**. A uses the current game. B starts with wider spacing. Both share a single chance for a sighting beyond the gate. The nearest dinosaur starts at least 31 m from camp. Seed **5** offers a rescue, **12** starts quietly and **739** has a roaming predator.
+
+Click open land to estimate what a player could spot in a full turn. The white frame shows the nine detailed terrain tiles. The map estimates sightings using distance and cover. Check the full view in play, then walk 10 m and turn again. **Play from camp** always starts the selected layout at Beach Base. Use **Back to editor** to discard the test and return to the comparison.
+
+The editor remembers the seed, selected layout and one named trial in this browser when local storage is available. **Reset B** restores the trial defaults. Test play never saves progress. Open [index.html](index.html) for family play.
+
+## Inspect animals in Dinosaur Studio
+
+The Visitor Center opens the same [Dinosaur Studio](agents-workshop/tools/dinosaur-studio.html) you can open directly offline. Choose a species, drag to orbit and scroll to zoom. Choose **Live pair** to compare two animals or two poses, or **Compare** to pin a still frame. **Capture** saves an image. Studio shows the full library, including surprises, and leaves your notebook and saved worlds alone. The [review guide](agents-workshop/notes/animal-review.md#how-to-review) explains the model controls.
+
 ## How the repository is organized
 
-Open the [interactive system map](agents-workshop/system-map/index.html#modules) to find the code for a change. Its crowding example follows the size of a patch of land, the animals placed there and the rule that wakes the nearest nine. The roster links each animal to its own folder. The tree describes the intended design. The [0.12.0 changes](plans/now.md) identify which parts, including pronunciation and animal spacing, still need gameplay work.
+For contributor work, start at [AGENTS.md](AGENTS.md). Open a new Codex session in the game folder. When entering from the ADF workspace or resuming an older session, read the game’s instructions directly. [Codex discovers instructions](https://developers.openai.com/codex/guides/agents-md/) along the path to its starting directory.
+
+Use [Game design and systems engineering](handbook/game-design.md) to develop a play idea, [Workflow](handbook/workflow.md#working-alongside-other-sessions) to share an assignment and [Plan history](archive/STANDARDS.md) to recover earlier decisions.
+
+Open the [interactive system map](agents-workshop/system-map/index.html#modules) to find the code for a change. Its crowding example follows the size of a patch of land, the animals placed there and the rule that wakes the nearest nine. The roster links each animal to its own folder. The tree describes the intended design. The [0.12.0 changes](plans/now.md) identify which parts, including animal spacing, still need gameplay work.
 
 ```
 alpha-dino-island/
 │
 ├── index.html            The file you double-click to play, offline, with nothing to install.
 ├── README.md             What the game is, how to play it, and how the repository and the game are organized.
-├── AGENTS.md             What every agent reads first: where to start reading, and when to stop and ask
-│                         the user.
-├── CLAUDE.md             One line that loads AGENTS.md for Claude Code.
-├── CHANGELOG.md          What changed in each version, newest first.
+├── AGENTS.md             Where to start, what to decide, how to coordinate work and what to hand over.
+├── CLAUDE.md             Loads AGENTS.md for Claude Code.
+├── CHANGELOG.md          Game releases and separately dated changes to how contributors work.
 ├── CREDITS.md            Every model made by someone else: its title, author, source, licence, and what
 │                         we changed. Ships with the game, as the models' licences require.
 ├── LICENSE               What others may do with the game's own code.
+│
+├── archive/              Contributor tools for coordinating shared edits and recovering plan history.
+│   ├── session.py        Check for intervening edits and preserve local drafts of the plans.
+│   ├── post-commit       Start the plan archive after a local game commit.
+│   └── plans.py          Index plan revisions and preserve retired sections.
 │
 ├── handbook/             HOW ALL WORK ON THE GAME IS DONE, for people and agents alike: the workflow from
 │   │                     idea to release, what finished looks like, how work is checked, how documents
 │   │                     and code are written. Written once for the whole repository, and updated as
 │   │                     we find better ways of working.
-│   ├── principles.md     The principles everything here follows.
+│   ├── principles.md     How to make decisions when an example doesn't cover the case.
+│   ├── game-design.md    How to turn a play goal into a recommendation and test a proposed rule.
+│   ├── knowledge.md      How to preserve decisions, evidence and shared meanings across sessions.
 │   ├── workflow.md       How work moves from an idea to a release; working with the user and other sessions.
 │   ├── done.md           What finished looks like for each kind of work.
 │   ├── verification.md   How each kind of work is checked, and by whom.
+│   ├── audit.md          When a fresh reviewer can catch an important mistake.
 │   ├── documents.md      Document names, metadata, versions, root files, and how standards are written.
 │   ├── writing.md        How every document is written.
 │   └── code.md           How the game's code is written.
 │
-├── plans/                ALL WORK NOT YET FINISHED. On release, the items in now.md become the version's
-│   │                     entry in CHANGELOG.md, and now.md is rewritten for the next version.
-│   ├── now.md            The version being built: each item's what, why, done when, and evidence so far.
-│   ├── next.md           What comes after it, in order: each item's what, why and done when.
-│   ├── on-hold.md        Work the user has paused, each with the reason.
+├── plans/                Current assignments, decisions and next steps. Accepted releases go in CHANGELOG.md.
+│   ├── animal-development.md   Animal work and the checks for each model.
+│   ├── now.md            Where to resume, what is authorized, what needs a decision and what has been checked.
+│   ├── next.md           The roadmap, including agreed work, recommended order and longer-term possibilities.
+│   ├── on-hold.md        Work the user has paused, with the reason when known.
 │   └── questions.md      Questions waiting on the user, each with what it blocks.
 │
-├── game/                 EVERYTHING THAT SHIPS: the game a family copies and plays.
+├── game/                 The playable game and its contributor guidance. The portable copy includes runtime files and credits.
 │   │
 │   ├── world/            EVERYTHING THAT PHYSICALLY EXISTS. Builds itself chunk by chunk from the seed.
 │   │   │                 Holds the generator that runs each chunk through the folders below in order.
 │   │   │
 │   │   ├── terrain/      The land: shape, hills, coast, rivers, lake, water and sky. Decides the biome
-│   │   │                 at every spot (beach, meadow, forest, ridge, river, ocean) and how much life each
-│   │   │                 biome supports. Everything else in the world depends on terrain.
+│   │   │                 at each spot (beach, meadow, forest, ridge, river, ocean). Wildlife uses the biome
+│   │   │                 to choose suitable animals.
 │   │   │
 │   │   ├── places/       Spots with a purpose, one folder each. Each place says where it can stand,
 │   │   │   │             builds itself, and sets the character of its surroundings.
 │   │   │   ├── camp/            Where every outing starts and ends. Calm: no animals live here.
 │   │   │   ├── helipad/         The helicopter pad; the view from it through the gate stays open.
-│   │   │   ├── visitor-centre/  The visitor centre and its A–Z machine.
+│   │   │   ├── visitor-centre/  Visitor Center gallery, Dinosaur Studio entrance and A–Z machines.
 │   │   │   ├── dock/            Where the submarine is boarded and returned.
 │   │   │   ├── trails/          Walking trails, signs and boardwalks.
 │   │   │   ├── tidegate-bridge/ Where walkers cross the waterway.
@@ -166,9 +192,9 @@ alpha-dino-island/
 │   │   │
 │   │   ├── items/        Things lying in the world that the player can pick up, such as medical supplies.
 │   │   │
-│   │   ├── wildlife/     How animals live together: groups and herds, where groups settle, how they move
-│   │   │   │             across their biome, and habits shared by many species (grazing, fleeing,
-│   │   │   │             defending, hunting, noticing the player).
+│   │   ├── wildlife/     Where wildlife can settle, how neighbouring sites share space, which encounter
+│   │   │   │             begins there and which individuals remain. Also handles shared habits such as
+│   │   │   │             grazing, fleeing, defending and hunting.
 │   │   │   │
 │   │   │   └── species/  ONE FOLDER PER SPECIES: triceratops/, tyrannosaurus-rex/, godzilla/ and so on.
 │   │   │       │         Everything about that animal lives in its folder: its name, how to say it and
@@ -194,7 +220,7 @@ alpha-dino-island/
 │   │   └── progress/     Streak of correct letters, score, rewards such as Godzilla's visit, and the
 │   │                     notebook of species found.
 │   │
-│   ├── ui/               WHAT IS DRAWN FLAT ON TOP OF THE SCREEN: question and result cards, hearts and
+│   ├── ui/               WHAT IS DRAWN FLAT ON TOP OF THE SCREEN: questions and feedback, hearts and
 │   │                     score, compass, map, pause menu, notebook pages, title screen, lettering and colours.
 │   │
 │   ├── engine/           THE INVISIBLE MACHINERY. Never decides how the game plays; makes it run.
@@ -206,12 +232,12 @@ alpha-dino-island/
 │   │   ├── camera/       Where the view is: walking, cockpits, framing an animal for a question.
 │   │   ├── input/        Mouse and keyboard in every mode.
 │   │   ├── audio/        Plays the sounds each thing asks for.
-│   │   ├── saving/       Reads and writes browser checkpoints and portable world files. The planned
-│   │   │                 delete action belongs here.
-│   │   ├── debug/        A view inside the game, normally off, that shows the machinery at work: chunks,
-│   │   │                 groups, calm zones, what is drawn.
+│   │   ├── saving/       Stores each outing in a SQLite database in IndexedDB. Opens and deletes saved
+│   │   │                 worlds and handles portable copies.
+│   │   ├── debug/        The offline world editor and inspection tools for comparing wildlife,
+│   │   │                 terrain, safe areas and sight lines.
 │   │   └── dependencies/ Code written by others that the game relies on, each beside its licence: the
-│   │                     Three.js 3D library.
+│   │                     Three.js 3D library and sql.js for offline SQLite.
 │   │
 │   └── saved-worlds/     Worlds the family keeps, to play again or carry to another computer. The family's
 │                         own worlds and worlds used by tests stay on the machine where they are kept.
@@ -222,15 +248,16 @@ alpha-dino-island/
     ├── playtests/        The user's screenshots and notes from playing, one dated folder per playtest, kept
     │                     beside later results so a fix can be compared with what prompted it.
     ├── checks/           Check results and test scripts: screenshots, recordings, results, and the saved
-    │                     worlds tests start from. These remain local.
+    │                     worlds tests start from. Private evidence remains local.
+    │   ├── test-plan-archive.py   Shared tests of plan history and concurrent edits.
     │   └── archive-update/  The public source-inventory.json records the 25 supplied models and their licences.
-    ├── tools/            Packing downloaded models into game-ready copies; copying the game to a folder.
+    ├── tools/            Dinosaur Studio, model preparation and portable game copies.
     ├── notes/            Written here while working: the coordination log between sessions, research.
     └── docs/             References collected from outside, such as licence texts and legal pages.
 ```
 
 
-The main folders (`game/`, `game/world/`, `game/world/places/`, `game/world/wildlife/`, `game/engine/`, `plans/`, `handbook/` and `agents-workshop/`) each have a `STANDARDS.md`: the design of that part, saying what it is, how it must work, what good enough looks like, and how we check it. A folder without one follows the nearest standard above it. Original downloaded models stay outside the repository; only game-ready copies are in `game/`.
+The main folders (`game/`, `game/world/`, `game/world/places/`, `game/world/wildlife/`, `game/engine/`, `plans/`, `archive/`, `handbook/` and `agents-workshop/`) each have a `STANDARDS.md`: the design of that part, saying what it is, how it must work, what good enough looks like, and how we check it. A folder without one follows the nearest standard above it. Original downloaded models stay outside the repository; only game-ready copies are in `game/`.
 
 ## How the game is organized
 

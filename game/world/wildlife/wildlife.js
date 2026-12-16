@@ -18,6 +18,7 @@
     wildlife.S = I.settings;
     wildlife.actors = [];
     wildlife.discovered = new Set();
+    const sky=I.createCoastalFlight(T,scene,park,wildlife.discovered);
     wildlife.capacity = wildlife.S.populationLimit-1; // Reserve the tenth place for the five-letter visitor.
     let thinkAt = 0;
     wildlife.lastCell = "";
@@ -25,17 +26,19 @@
     wildlife.probeB = new T.Vector3();
     wildlife.flat = (p,x,z) => Math.hypot(p.x-x,p.z-z);
     function radius(a) {return clamp(a.spec.radius*.65,.28,1.25);}
-    function reset(seed,player,saved=null,time=0) {
+    function reset(seed,player,saved=null,time=0,placement=null) {
       if(saved && !I.validateResidents(saved)) throw Error("Invalid safari residents");
       for(const a of wildlife.actors){scene.remove(a.group);a.model.dispose();}
       wildlife.actors.length=0;wildlife.discovered.clear();
       for(const key of saved?.discovered || []) wildlife.discovered.add(key);
-      wildlife.book=I.makeResidentBook(park,seed,saved);wildlife.random=I.random(seed^0xaa7219ef);thinkAt=time;
+      wildlife.book=I.makeResidentBook(park,seed,saved,placement);wildlife.random=I.random(seed^0xaa7219ef);thinkAt=time;
       wildlife.sync(player,time);
+      sky.reset(seed);sky.step(time,player);
     }
     wildlife.defenses = I.defenseBearings;
     function step(dt,time,player,protectedUntil) {
       const think=time>=thinkAt;
+      sky.step(time,player);
       wildlife.ageRescues(time,player);
       if(think || wildlife.lastCell!==park.chunkAt(player.x,player.z).key){
         wildlife.sync(player,time);thinkAt=time+.19;
@@ -43,6 +46,14 @@
       let attacker=null;
       for(const a of wildlife.actors){
         if(!a.active) continue;
+        if(a.distant && !a.resolved){
+          // Keep a breathing pose at a lower rate. No distant pursuits.
+          if(think){
+            a.tick+=.19;
+            a.model.animate(a.tick,0,a.state==="down"?"down":"idle",a.animPhase);
+          }
+          continue;
+        }
         if(a.spec.aquatic){
           if(I.swim(park,a,dt,time,player)==="retire")wildlife.retire(a);
           else if(think && player.diving && a.spec.interaction==="observe" && !wildlife.discovered.has(a.key)){
@@ -57,7 +68,11 @@
           if(candidate && (!attacker || wildlife.flat(a.position,player.x,player.z)<wildlife.flat(attacker.position,player.x,player.z))) attacker=a;
         }
         if(!a.active) continue;
-        if(a.record.status==="stunned") continue;
+        if(a.record.status==="stunned"){
+          // Keep the actor clock and position frozen while presenting the stun.
+          a.model.animate(a.tick,0,"stunned",a.animPhase,undefined,dt);
+          continue;
+        }
         if(a.state==="down") a.speed=0;
         else wildlife.locomote(a,dt);
         if(a.record.status==="retreat") a.group.scale.setScalar(a.scale*clamp((a.record.end-time)*2,.02,1));
@@ -83,10 +98,10 @@
       return best;
     }
     return {actors: wildlife.actors,discovered: wildlife.discovered,newSighting,reset,step,resolve: wildlife.resolve,target: wildlife.target,point: wildlife.point,visibleToPlayer: wildlife.visibleToPlayer,sync: wildlife.sync,depart: wildlife.depart,engage: wildlife.engage,
-      validateSave:I.validateResidents,
+      capacity:wildlife.capacity,validateSave:I.validateResidents,
       serialize(){for(const a of wildlife.actors) wildlife.remember(a);return wildlife.book.encode(wildlife.discovered);},
       clock:()=>thinkAt,
-      snapshot:()=>wildlife.actors.map(a=>({id:a.id,key:a.key,active:a.active,charmed:a.charmed,resolved:a.resolved,state:a.state,
+      snapshot:()=>wildlife.actors.map(a=>({id:a.id,key:a.key,active:a.active,distant:a.distant,charmed:a.charmed,resolved:a.resolved,state:a.state,
         x:a.position?.x,y:a.position?.y,z:a.position?.z,yaw:a.yaw,speed:a.speed,tick:a.tick,nextThink:a.nextThink,respawnAt:a.respawnAt,until:a.until,
         status:a.record.status,deadline:a.record.deadline,attempted:a.record.attempted,cell:a.record.cell,
         targetId:a.attack ? (a.attack.id || "player") : a.prey?.id,wounds:a.wounds}))

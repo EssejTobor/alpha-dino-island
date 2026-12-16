@@ -1,42 +1,39 @@
 ---
 id: alpha-dino-island-handbook-standards
-version: "0.1.0"
+version: "0.4.0"
 title: Handbook standards
 type: standard
-summary: The standard for the handbook, the one place that says how all work on Alpha Dino Island is done and how that changes as we learn.
+summary: "Which practice to use for a request, from interpreting a handoff to checking an offline game."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-08 6:39 PM EST
+updated: 2026-12-16 12:11 AM EST
 tags: [standards, handbook, workflow]
 related: [alpha-dino-island-agents-workshop-standards]
 ---
 
 # Handbook standards
 
-`handbook/` says how all work on Alpha Dino Island is done, for people and agents alike. It is written once, for the whole repository. When we learn a better way of working, it is written here, so every later session works the new way.
+Start at [AGENTS.md](../AGENTS.md) for scope and authority. Use the question in front of you to choose a guide. Keep a shared practice here and the behavior of a particular part with the standard for that part. The [project map](../README.md#how-the-repository-is-organized) leads to the standards for the part of the game you are working on.
 
 ## How work is done here
 
-The handbook has one document per question about how work is done:
-
-| Document | The question it answers |
-|---|---|
-| `principles.md` | What principles everything here follows? |
-| `workflow.md` | How does work move from an idea to a release, and how do the user and agents work together? |
-| `done.md` | What does finished look like for each kind of work? |
-| `verification.md` | How is each kind of work checked, and by whom? |
-| `documents.md` | How are documents named, labelled and versioned, and how are folder standards written? |
-| `writing.md` | How is every document written? |
-| `code.md` | How is the game's code written? |
-
-What a particular folder is for, and what finished work in it looks like, is in that folder's `STANDARDS.md`. The handbook says how those standards are written (`documents.md`), not what they say. Where to stop and ask the user is in `AGENTS.md`, because every agent reads it first.
+| What do you need to decide? | Guide |
+| --- | --- |
+| What should guide a choice the examples don’t cover? | [Principles](principles.md) |
+| How do I turn a play goal into a proposed rule and test the tradeoffs? | [Game design and systems engineering](game-design.md) |
+| What did Jesse settle, what does a term mean, and where does that understanding go? | [Knowledge](knowledge.md) |
+| How do I carry one request through several parts and leave work ready to resume? | [Workflow](workflow.md) |
+| Where can I recover a plan that changed while I worked? | [Plan history](../archive/STANDARDS.md) |
+| What would finish an investigation, change or release? | [Done](done.md) |
+| Which check could expose a mistake? What needs a family playtest? | [Verification](verification.md) |
+| When is independent review required and how should the reviewer investigate? | [Audit](audit.md) |
+| Where does a rule belong and how do I maintain a document? | [Documents](documents.md) |
+| How do I explain a choice so someone can apply it to another case? | [Writing](writing.md) |
+| How do I trace a change and preserve offline play? | [Code](code.md) |
 
 ## Good enough
 
-- Each question about how work is done is answered in exactly one handbook document.
-- No handbook document repeats what a folder's `STANDARDS.md` or `AGENTS.md` says; it links to it.
-- Every change to a handbook document raises its `version`.
+Each shared practice has one authoritative explanation. A contributor can find it from an ordinary request. Local examples can explain a consequence and link back to the rule. Each changed guide carries its own revision.
 
 ## How we check
 
-- Read the table above against the files in `handbook/`: one document per row, nothing extra.
-- Search the handbook for statements that also appear in a `STANDARDS.md` or `AGENTS.md`; there are none.
+Match each guide beside this index to one row and follow each link to the answer. Check revisions against [Documents](documents.md#versions). Start at the project map with a request that crosses folders. Can a contributor find who decides, how to check the result and where to preserve the reason? If two guides could give different directions after one edit, keep the decision in one and link from the other.

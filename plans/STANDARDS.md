@@ -1,68 +1,68 @@
 ---
 id: alpha-dino-island-plans-standards
-version: "0.5.0"
+version: "0.8.0"
 title: Plans standards
 type: standard
-summary: The standard for plans/, the four documents that hold all unfinished work on the game: now, next, on hold, and questions for the user. What each holds, the parts of every item, and what happens on release.
+summary: "How to resume an assignment, preserve choices and close work without losing the reasoning behind it."
 created: 2026-12-08 5:13 PM EST
-updated: 2026-12-08 9:31 PM EST
+updated: 2026-12-16 12:14 AM EST
 tags: [standards, plans, now, next, on-hold, questions, release]
-related: [alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold, alpha-dino-island-plans-questions, alpha-dino-island-handbook-workflow]
+related: [alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold, alpha-dino-island-plans-questions, alpha-dino-island-handbook-workflow, alpha-dino-island-plans-animal-development, alpha-dino-island-archive-standards]
 ---
 
 # Plans standards
 
-`plans/` holds all work on the game that is not finished: what is being built now, what comes next, what is paused, and what is waiting on the user. Finished work is in `CHANGELOG.md`.
+A contributor returning without the conversation should be able to name the current assignment, what has been agreed, the next action and anything preventing it.
 
 ## How work is done here
 
-`plans/` holds this standard and four documents:
+| File | Reader’s task |
+| --- | --- |
+| [Now](now.md) | Resume the current assignment. Open with scope, status, next action, limits and what must stay intact. Identify the target version when relevant and distinguish it from the accepted game. |
+| [Next](next.md) | See the roadmap. Distinguish the user’s priorities from a recommended sequence or a longer-term possibility. Link to current work for context. |
+| [On hold](on-hold.md) | Locate deferred work and the reason if known. Keep it paused until the user resumes it. |
+| [Questions](questions.md) | Resolve choices the user needs to make. Identify what each affects, what can proceed and when a later choice becomes relevant. |
+| [Animal development](animal-development.md) | Resume work on the selected animals and check evidence for each one. Wildlife distribution has its own decisions. |
 
-| Document | What it holds | The parts of each item |
-|---|---|---|
-| `now.md` | The version of the game being built. Its heading is `# Version <version>`, for example `# Version 0.11.0`. | What · Why · Done when · Evidence so far |
-| `next.md` | The work that comes after the version in `now.md`, in the order it will be done. The first item is done first. | What · Why · Done when |
-| `on-hold.md` | Work the user has paused. | What · Why it is paused |
-| `questions.md` | Each question for the user that the documents can't settle. | Question · What it blocks |
+### Planning with the user
 
-Each item is a heading followed by its parts, each part a bullet starting with its name in bold. Each document opens with a few sentences saying what it holds, and may explain itself further there; `now.md` also says why the version is being built.
+For discussion or a read-only review, answer in chat. When asked to maintain a plan, recover the decisions already in force and update the active proposal as the discussion develops. A direction can be settled while the first build still awaits approval. Keep related choices together while the user judges the experience. If the user also requests implementation, follow [Workflow](../handbook/workflow.md).
 
-What each part holds:
-- **What:** the change, and the folders it changes. A change the player can see is described by what the player sees or does afterwards.
-- **Why:** the reason for the change. When a cause explains why something must change, the cause is written here in full, as `handbook/writing.md` requires. If the reason has not been given, the part says "not recorded" and `questions.md` asks for it.
-- **Done when:** what is true when the item is finished, checkable by looking at the files or playing the game.
-- **Evidence so far:** what has been checked, when, and where the result is; or "none yet".
-- **Why it is paused:** the reason the user gave. If none has been given, the part says so and `questions.md` asks for it.
-- **Question:** the question in plain words, with what the user needs to know to answer it.
-- **What it blocks:** the item, by its heading and document, that can't go ahead or can't be completed until the question is answered.
+When a request develops over several turns, keep one account of the decision in the affected item. Start with the experience Jesse wants and [compare the alternatives](../handbook/game-design.md#design-the-experience) while the choice is open. Distinguish Jesse’s priorities from the order a contributor recommends. If Jesse changes the order, check whether any later task still depends on the old sequence.
 
-An item that a question blocks also has a part **Blocked by a question**, saying what is undecided and linking to `questions.md`.
+Preserve what an example establishes. A family asking for room to look around can suggest a density without fixing it. Preserve the goal and compare the options. Keep provisional numbers visibly provisional wherever they recur, including in acceptance conditions. Leave unrelated ideas at their source.
 
-How items move:
-- **New work.** When the user asks for a change, it goes where the user wants it: into `now.md` if it belongs in the version being built, otherwise into `next.md` at the position the user agrees. A small change is made directly (see below). The agent says where each change went, and the user confirms or moves it.
-- **A question.** When the documents can't settle something (**Decision needed-flag**, in `AGENTS.md`), it is written in `questions.md`. When the user answers, the answer is written into the document it affects, and the question is removed from `questions.md`. There is no separate record of decisions.
-- **Pausing.** When the user pauses an item, it moves from `now.md` or `next.md` to `on-hold.md`, with the reason. When the user takes it off hold, it moves to `next.md` at the position the user agrees.
-- **Release.** When the user accepts the version in `now.md`, its items become that version's entry in `CHANGELOG.md` (how the entry is written is in `handbook/workflow.md`). `now.md` is then rewritten for the next version, with the items the user agrees to take from the top of `next.md`; those items are removed from `next.md`.
-- **Small changes.** A fix that doesn't change what the player sees or does is made directly, with no item in these documents, and is recorded in the `CHANGELOG.md` entry of the next release.
+### Writing an item
 
-Each document covers one subject. When part of one becomes a different subject with its own headings, that part becomes its own document in `plans/`, and the original links to it. Size never causes a split.
+Give each item a descriptive heading. Use [Writing](../handbook/writing.md#choose-the-opening) to put the reader’s next decision first. Cover the relevant questions in the form that makes them easiest to answer. A short correction can fit in a sentence.
 
-Every document here carries `type: plan`. Its metadata `version` is the document's own revision, not the game's; the game's version appears only in the heading of `now.md`.
+- **What** changes for the family or contributor? Where does the work belong and what must remain intact?
+- **Why** does it matter? Retain the reason that explains the choice or would justify revisiting it. Mark a missing reason as unknown. Ask only if the answer affects a decision.
+- **Done when** describes a result someone can observe, a nearby case that must keep working and what the user needs to judge. Name suggested checks separately from agreed requirements.
+- **Evidence so far** for active work gives the date, starting conditions, result and limits. Link available checks or state what remains untested. An experiment with a separate loader cannot establish that the distributed game works.
+- **Question** and **What it blocks** explain an unresolved choice and its consequence. Link the affected work and point back from it. For an option, give the condition that would make the choice relevant.
+
+Keep the detailed account in one place. Update the opening, order and affected links together when priorities change. Identify where the user’s answer changes the work. Keep the decision and reason there, then retire the answered question. Give each plan `type: plan` and its own document revision.
+
+### Keeping plans current
+
+When a document changes, ask what a contributor starting tomorrow would do differently. Follow the answer in the same assignment.
+
+1. **Record the decision once.** Keep the date, authority, scope and reason beside the rule or proposal. Link the source when available. Keep family observations, proposed solutions, accepted decisions and verified behavior distinct. A corrected example changes only what the correction establishes.
+2. **Update the affected item.** Keep the relevant part of [Now](now.md) accurate about the assignment, evidence, limits and next action. Link detailed work from its own plan. For parallel work, preserve each session’s separate outcome. A spelling fix can leave every plan accurate.
+3. **Follow the consequences.** Check Next for changed order, Questions for decisions that have been answered, On hold for work resumed or deferred and any affected specialist plan. Update only the entries whose meaning changed. Remove obsolete directions or label them as dated evidence. Follow incoming links before retiring a heading.
+4. **Check the handoff.** Read the opening and follow its links without the chat. Would a contributor know whether to discuss, test an idea or change the game? Check that the evidence supports that next action. Use [Workflow](../handbook/workflow.md#working-alongside-other-sessions) to coordinate edits and [Plan history](../archive/STANDARDS.md) to recover earlier wording.
+
+For example, a model passing a visual review changes the animal plan. It changes the population plan only if a separate decision links the two. A new playtest that changes the next wildlife experiment belongs in the wildlife item even if no game code changed.
+
+### Closing an item
+
+Before the item leaves a plan, preserve useful decisions, reasons and checks where a future change could lose them. Carry remaining work and limits forward. Remove the closed entry and repair dependent links. A historical claim stays dated. If the plan incorporated original design material, follow the [audit criteria](../handbook/audit.md#when-to-seek-review) before declaring that work complete. Use [Workflow](../handbook/workflow.md#from-idea-to-release) for accepted releases and completed environment work. A small authorized correction can proceed directly without creating a milestone.
 
 ## Good enough
 
-- `plans/` holds `STANDARDS.md`, `now.md`, `next.md`, `on-hold.md` and `questions.md`, and no other document except one split from these under the one-subject rule above and linked from it.
-- The heading of `now.md` names a version that has no entry in `CHANGELOG.md`.
-- Every item has the parts the table above lists for its document.
-- No item appears in more than one document.
-- Every "not recorded" or "not given" reason, and every "Blocked by a question" part, has a matching question in `questions.md`, and every question there names what it blocks.
-- No answered question remains in `questions.md`.
+The plans distinguish active, later and paused work from unresolved decisions. An overview can link to an item without maintaining a second assignment. A reader knows what is authorized and what evidence would support completion.
 
 ## How we check
 
-- List the files in `plans/`: the five above, plus any split document, which the document it came from links to.
-- Compare the heading of `now.md` with the headings in `CHANGELOG.md`: the version is not among them.
-- Read each item and confirm it has every part its document requires.
-- Compare item headings across the four documents: none repeats.
-- For each "not recorded", "not given" and "Blocked by a question", find its question in `questions.md`; for each question, follow what it blocks to the item.
-- Ask the user, or read the item a question blocks: if the item already states the answer, the question should have been removed.
+Read the opening alone, then compare it with the detailed work and the user’s direction. Check that the accepted version agrees with the changelog. Follow a question to the affected choice and back. Look for answered questions, duplicate instructions and suggestions turned into obligations. Trace a completed item’s lasting lesson to its current home.

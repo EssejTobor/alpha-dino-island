@@ -22,6 +22,7 @@
     for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
     return new Type(buf.buffer);
   }
+
   function resources(T,asset){
     if(asset.resources)return asset.resources;
     const d=asset.data,g=new T.BufferGeometry();
@@ -48,21 +49,78 @@
       a.resources?.g.dispose();a.resources?.maps.forEach(m=>m.dispose());a.resources?.materials.forEach(m=>m.dispose());library.delete(key);
     }
   }
-  I.makeCreature=(T,key,variant)=>{
-    const model=previous(T,key,variant);
+  // The actor stops immediately. Settle its last visible stride into the
+  // braced pose using display time only, then leave the skeleton untouched.
+  function settle(model){
+    const pose=model.animate;
+    let transition,previous,elapsed=0,lastRig,lastGeometry;
+    model.animate=(time,speed,state,phase,terrain,frame)=>{
+      const bones=model.mesh.skeleton.bones;
+      if(state!=="stunned"||previous===undefined||time<previous||lastRig!==bones||lastGeometry!==model.mesh.geometry){
+        lastRig=bones;lastGeometry=model.mesh.geometry;
+        transition=null;previous=time;
+        return pose(time,speed,state,phase,terrain);
+      }
+      const dt=frame??time-previous;
+      previous=time;
+      if(!transition){
+        const start=bones.map(b=>[b.position.clone(),b.quaternion.clone(),b.scale.clone()]);
+        pose(time,speed,state,phase,terrain);
+        transition=bones.map((b,i)=>[b,...start[i],b.position.clone(),b.quaternion.clone(),b.scale.clone()]);
+        elapsed=0;
+      }
+      if(elapsed>=.46)return;
+      elapsed+=Math.max(0,dt);
+      const u=Math.min(elapsed/.46,1),blend=u*u*(3-2*u);
+      for(const [b,p,q,s,end,turn,size] of transition){
+        b.position.lerpVectors(p,end,blend);
+        b.quaternion.slerpQuaternions(q,turn,blend);
+        b.scale.lerpVectors(s,size,blend);
+      }
+      if(u===1)transition=[];
+    };
+  }
+  // Studio can inspect the full-resolution candidate without altering the island's asset selection.
+  I.makeLandStudy=(T,key,variant)=>previous(T,key,variant);
+  I.makeCreature=(T,key,variant)=>I.landDesigns[key]?.archiveStudy?
+    previous(T,key,variant):supplied(T,key,variant);
+  I.makeArchiveStudy=supplied;
+  function supplied(T,key,variant){
+    const model=previous(T,key,variant),spec=I.species[key];
+    const profile=I.originalBuilds[key]||I.landDesigns[key];
+    if(spec?.predator&&(profile?.display||profile?.attention)&&model?.mesh?.skeleton)settle(model);
     if(!keys.has(key))return model;
     const mesh=model.mesh,geometry=mesh.geometry,material=mesh.material,release=model.dispose;
-    let used=null,loading=false,near=false,disposed=false,failed=false;
+    // Asset loading may finish between animation and draw, or while the
+    // game is paused on a question. Repose immediately at the same tick.
+    const animate=model.animate;
+    let lastPose;
+    function refit(close){
+      model.setLandGeometry?.(close);
+      if(lastPose)animate(...lastPose.slice(0,5),0);
+    }
+    if(model.setLandGeometry)model.animate=(...args)=>{lastPose=args;animate(...args);};
+    let used=null,loading=false,near=false,disposed=false,failed=false,local;
     function uninstall(){
       if(!used)return;
+      local?.forEach(m=>m.dispose());local=null;
       mesh.geometry=geometry;mesh.material=material;delete mesh.userData.archiveSource;
+      if(!disposed)refit(false);
       used.users--;used.lastUse=performance.now();used=null;trim();
     }
     function install(asset){
       // Other residents can be waiting on this same local script.
       if(disposed||!near||used){queueMicrotask(trim);return;}
       const {g,materials}=resources(T,asset);
-      used=asset;asset.users++;mesh.geometry=g;mesh.material=materials;mesh.userData.archiveSource=asset.source;
+      if(profile?.eyeShell)local=materials.map(source=>{
+        const copy=source.clone();
+        I.finishArchiveSkin(T,copy,profile,material.userData);
+        const t=(variant??.5)-.5;
+        copy.color.multiply(new T.Color(1+t*.18,1+t*.04,1-t*.17));
+        return copy;
+      });
+      used=asset;asset.users++;mesh.geometry=g;mesh.material=local||materials;mesh.userData.archiveSource=asset.source;
+      refit(true);
     }
     model.setViewDistance=(distance,quality)=>{
       const range=quality==="low"?19:quality==="high"?46:34;

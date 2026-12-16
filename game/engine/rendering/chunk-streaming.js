@@ -19,6 +19,24 @@ window.DinoIsland.createChunkStreaming = function (world) {
     world.chunks.delete(tile.key);
   }
 
+  // A distant wildlife site needs the same permanent obstacles from either
+  // direction. Sample just its owning tile, without moving the player's window.
+  // Only obstacle records survive the query. No distant meshes are rendered.
+  const siteCache=new Map();
+  let terrain;
+  function siteSolids(c){
+    if(terrain!==world.terrain){siteCache.clear();terrain=world.terrain;}
+    if(siteCache.has(c.key))return siteCache.get(c.key);
+    const temporary=!world.chunks.has(c.key);
+    if(temporary)loadTile(c.cx,c.cz);
+    const tile=world.chunks.get(c.key);
+    const result={boxes:world.homeBoxes.concat(tile.boxes),obstacles:world.homeObstacles.concat(tile.obstacles)};
+    if(temporary)evict(tile);
+    if(siteCache.size>=32)siteCache.delete(siteCache.keys().next().value);
+    siteCache.set(c.key,result);
+    return result;
+  }
+
   function stream(x,z) {
     const {cx,cz,key}=world.terrain.chunkAt(x,z);
     if(key===world.centerKey)return;
@@ -46,5 +64,5 @@ window.DinoIsland.createChunkStreaming = function (world) {
     for (const mesh of world.detailedBatches) mesh.visible = !low;
     for (const mist of world.dynamicGroups) mist.mesh.visible = !low || mist.phase < 4;
   }
-  return {evict, stream, setQuality};
+  return {evict, stream, setQuality, siteSolids};
 };

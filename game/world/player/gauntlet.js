@@ -13,7 +13,7 @@ window.DinoIsland.createGauntlet = function (game) {
       if(actor.resolved || !actor.spec.predator) return;
       game.wildlife.engage(actor);
       game.wildlife.point(actor,game.aPoint);
-      game.r.encounter={id:++game.encounterSerial,actor,automatic:false,answer:"",hinted:false,locked:false};
+      game.r.encounter={id:++game.encounterSerial,actor,automatic:false,answer:"",locked:false};
       rayPulse(game.aPoint,"shot");game.equipment.sound("shot");
       game.showMarinePortrait(actor,game.aPoint);
       game.showQuestion();

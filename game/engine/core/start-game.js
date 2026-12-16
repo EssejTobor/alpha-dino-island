@@ -4,7 +4,8 @@
   const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
   const angle=v=>Math.atan2(Math.sin(v),Math.cos(v));
   I.start=(T,renderer,scene,camera,setResolution)=>{
-    const game = {I, clamp, angle, T, renderer, scene, camera, applyQuality, soundToggle, setPhase, reset, start, tick};
+    const game = {I, clamp, angle, T, renderer, scene, camera, applyQuality, soundToggle, setPhase, reset, start, tick,
+      editorMode:location.hash==="#editor"};
     Object.assign(game,
       window.DinoIsland.createNavigation(game),
       window.DinoIsland.createFlight(game),
@@ -81,11 +82,11 @@
     function soundToggle(){game.muted=!game.muted;game.equipment.unlockAudio();game.equipment.setMuted(game.muted);game.ui.sound(game.muted);game.save("muted",game.muted);}
     function setPhase(phase){
       game.clearInput();game.r.phase=phase;game.phaseClock=0;game.ui.phase(phase);
-      game.equipment.showArm(!game.dive.active && (["explore","frame","question","result","relay"].includes(phase) || (phase==="paused" && game.r.prior!=="arrival" && game.pilot.mode==="foot")));
+      game.equipment.showArm(!game.dive.active && (["explore","frame","question","relay"].includes(phase) || (phase==="paused" && game.r.prior!=="arrival" && game.pilot.mode==="foot")));
     }
     game.supplyMeshes = Array.from({length:game.S.pickupCount},game.makeSupply);
     game.supplies = [];
-    function reset(seed,watershedX){
+    function reset(seed,watershedX,placement){
       const next=seed===undefined?(crypto.getRandomValues(new Uint32Array(1))[0]):seed>>>0;
       game.park.reset(next,watershedX);game.dive.reset("mini");game.visitor.clear();
       game.diveCourse=[game.dive.berth,{x:game.dive.berth.x,z:game.park.watershed.route[0].z},...game.park.watershed.route];
@@ -94,18 +95,20 @@
       game.r.completed.clear();game.trackSightings=false;game.trackedId=null;game.nextBearing=0;Object.assign(game.player,game.park.start,{pitch:0});
       game.clearInput();game.toastUntil=0;game.walked=0;game.callAt=16;game.equipment.reset();game.pilot.reset();
       game.park.stream(game.player.x,game.player.z);
-      game.wildlife.reset(next,game.player);game.resetSupplies(next);
+      game.population=placement||I.placementDefaults;
+      game.wildlife.reset(next,game.player,null,0,game.population);game.resetSupplies(next);
       game.sequence=0;game.nextCheckpoint=8;game.hugPending=false;game.portableStatus="";
       game.park.relays.forEach(p=>game.park.setRelayPower?.(p.id,0));
       game.ui.stats(game.r);game.$("toast").hidden=true;
     }
     game.files = I.worldFiles;
     function start(flight,seed){
+      if(game.editorMode) return game.editor.play();
       if(game.worldId) game.checkpoint();
       game.equipment.unlockAudio();game.equipment.suspend(false);reset(seed);
-      game.worldId=game.r.seed.toString(36)+"-"+crypto.getRandomValues(new Uint32Array(2)).join("-");
+      game.worldId=game.newWorldId();
       if(flight){setPhase("arrival");game.equipment.arrival(0);}else game.land();
-      game.checkpoint();game.notice("Use Save World for a portable copy.");
+      game.checkpoint();
     }
     game.subEmitter = new T.Vector3();
     function tick(dt){
@@ -127,7 +130,8 @@
     // between the animal's own limbs. Ordinary exploration uses the normal scene.
     game.portraitLayer = 1;
     scene.traverse(object=>{if(object.isLight) object.layers.enable(game.portraitLayer);});
-    game.titleView();
+    if(game.editorMode) game.editor=I.openWorldEditor(game);
+    else game.titleView();
     game.last = performance.now();
     requestAnimationFrame(game.loop);
     game.installInspection();

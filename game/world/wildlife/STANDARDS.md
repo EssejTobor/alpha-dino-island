@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-world-wildlife-standards
-version: "0.3.0"
+version: "0.4.1"
 title: Wildlife standards
 type: standard
 summary: The standard for how animals live together, and the standard every species folder meets.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-08 5:39 PM EST
+updated: 2026-12-15 11:30 PM EST
 tags: [standards, wildlife, species, habits, herds]
 related: [alpha-dino-island-world-standards]
 ---
@@ -16,7 +16,9 @@ related: [alpha-dino-island-world-standards]
 
 ## How work is done here
 
-Placing animal groups in each new chunk happens here, up to what the chunk's biome supports. Shared habits live here, and species use them by name. Anything true of only one animal lives in that animal's folder.
+The design below describes what wildlife should support. In 0.11.0, [placement](resident-placement.js) uses individual slots and habitat preferences. Species-specific groups and [spacing changes](../../../plans/now.md#animals-no-longer-crowd-the-player) remain planned. The [question card](../../ui/question-card.js) shows the full name and pronunciation when it opens. Include each real animal’s field guide in the entry page. Fictional residents supply a pronunciation in their species definition.
+
+Wildlife owns placement up to what each biome supports. Shared habits live here, and species use them by name. Anything true of only one animal lives in that animal's folder.
 
 Every species folder is named after the animal, for example `triceratops/`, `tyrannosaurus-rex/`, `godzilla/`, and holds:
 - its name as shown to the player, how to say it, and its first letter;
@@ -33,12 +35,12 @@ Every species folder is named after the animal, for example `triceratops/`, `tyr
 - Every species folder has each item listed in `_template/SPECIES.md` filled in.
 - Nothing about a species is kept outside its folder, except the shared habits it names and its model's credit in `CREDITS.md`.
 - Each species appears only in the biomes its folder lists, in groups of the size its folder states.
-- Each species' question card shows its name and how to say it.
+- Each available animal question shows the name and how to say it. The [game rules](../../STANDARDS.md#what-the-family-plays) determine when a question is available.
 - Changing how many animals are drawn does not change which animals exist or where they are.
 
 ## How we check
 
 - Compare each species folder with `_template/SPECIES.md`, item by item.
-- In a new world, visit each biome and note which species appear there and in what group sizes; compare with their folders.
-- Open a letter question for each species met; the card shows its name and pronunciation.
+- Visit each biome and compare species and group sizes with their folders. Distinguish a preferred habitat from a hard restriction. Record unmet design conditions separately from unexpected changes to the tested version.
+- For each eligible encounter, check the card against the species definition and report any gap. Try an observation-only animal such as [Plesiosaurus](species/plesiosaurus/SPECIES.md) and verify that watching it opens no question. [Identification of healthy animals](../../../plans/questions.md#letters-for-healthy-animals) remains undecided.
 - Change the drawing setting, start the same seed again, and confirm the same animals stand in the same places.

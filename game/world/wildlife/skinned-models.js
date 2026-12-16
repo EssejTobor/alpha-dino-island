@@ -47,6 +47,8 @@
         "diffuseColor.rgb /= mix("+lowReflectance+", 1.0, pigment);"].join("\n"));
     };
     material.customProgramCacheKey=()=>"safari-hide-"+key;
+    const profile=I.landDesigns[key];
+    if(profile?.eyeShell)I.finishArchiveSkin(T,material,profile);
     return material;
     }
     const material=!data.texture?new T.MeshStandardMaterial({vertexColors:true,roughness:.83}):data.groups?[data.texture,...data.extraTextures].map(makeMaterial):makeMaterial(data.texture);

@@ -76,23 +76,23 @@ body:not(.show-src) .src{display:none}
 <!-- ================= WHY ================= -->
 <section id="why" class="on">
   <div style="max-width:900px">
-  <p class="muted"><b>Scale:</b> all distances are metres. A cell (48 m) is about the length of an Olympic pool. Dad walks 6.5 m every second, so 57 m is about 9 seconds of walking. Each finding names the mechanism, the numbers, and the lever that would change it. “Derived” means calculated from the code's numbers, not measured in play.</p>
+  <p class="muted"><b>Scale:</b> all distances are metres. A cell (48 m) is about the length of an Olympic pool. The player walks 6.5 m every second, so 57 m is about 9 seconds of walking. Each finding names the mechanism, the numbers, and the lever that would change it. “Derived” means calculated from the code's numbers, not measured in play.</p>
 
   <div class="finding"><h3>1 · Crowding is set by a cap that is always full, not by the place you're in</h3>
-  <p>The game wakes the <b>nearest nine</b> residents, re-checked five times a second. The loaded area is 144 m × 144 m: nine cells of 48 m × 48 m with 2 animals each, so about 18 animals compete for nine slots, and all nine are always filled, whether you are in a forest, a beach or a meadow. Each animal has a patch about <b>34 m × 34 m</b>, so the farthest of the nine is usually about <b>57 m</b> from Dad. Fog only half-fades things at <b>82 m</b>, so the whole population is usually on screen at once.</p>
+  <p>The game wakes the <b>nearest nine</b> residents, re-checked five times a second. The loaded area is 144 m × 144 m: nine cells of 48 m × 48 m with 2 animals each, so about 18 animals compete for nine slots, and all nine are always filled, whether you are in a forest, a beach or a meadow. Each animal has a patch about <b>34 m × 34 m</b>, so the farthest of the nine is usually about <b>57 m</b> from the player. Fog only half-fades things at <b>82 m</b>, so the whole population is usually on screen at once.</p>
   <p><b>Levers:</b> fewer animals per cell, larger cells, a lower cap, more fog, or a cap that varies by habitat. Try them in the <a href="#" data-go="sim">population simulator</a>.</p>
   <p class="src"><a href="../../game/world/wildlife/population-settings.js">game/world/wildlife/population-settings.js</a> · <a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a> · <a href="../../game/world/wildlife/active-residents.js">game/world/wildlife/active-residents.js</a> · <a href="../../game/world/terrain/atmosphere.js">game/world/terrain/atmosphere.js</a></p></div>
 
   <div class="finding"><h3>2 · The world never empties out</h3>
-  <p>Every animal that leaves (stunned predator, abandoned rescue) leaves a vacancy. The next time its home cell loads, a new animal with a new species roll fills it, and appears only where Dad isn't looking. Clearing an area therefore never makes it quieter.</p>
+  <p>Every animal that leaves (stunned predator, abandoned rescue) leaves a vacancy. The next time its home cell loads, a new animal with a new species roll fills it, and appears only where the player isn't looking. Clearing an area therefore never makes it quieter.</p>
   <p class="src"><a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a> · <a href="../../game/world/wildlife/active-residents.js">game/world/wildlife/active-residents.js</a></p></div>
 
   <div class="finding"><h3>3 · One number drives danger, hunting and rescues together</h3>
-  <p>43 % of residents are predators, so about four of the nine awake animals are hunters. They chase Dad within 10–17 m and hunt herbivores within 29 m; two bites fell a herbivore, which is the only way new rescue questions appear. Turning predators down to reduce danger also reduces rescue practice.</p>
+  <p>43 % of residents are predators, so about four of the nine awake animals are hunters. They chase the player within 10–17 m and hunt herbivores within 29 m; two bites fell a herbivore, which is the only way new rescue questions appear. Turning predators down to reduce danger also reduces rescue practice.</p>
   <p class="src"><a href="../../game/world/wildlife/resident-placement.js">game/world/wildlife/resident-placement.js</a> · <a href="../../game/world/wildlife/hunting.js">game/world/wildlife/hunting.js</a></p></div>
 
-  <div class="finding"><h3>4 · Dad outruns every predator at Expedition pace, but not at Stroll</h3>
-  <p>Dad walks at 6.5 m/s. Land predators run 2.5–5.9 m/s. Bites mostly land when Dad stops to aim or answer. Stroll pace (3.85 m/s) is slower than most predators.</p>
+  <div class="finding"><h3>4 · The player outruns every predator at Expedition pace, but not at Stroll</h3>
+  <p>The player walks at 6.5 m/s. Land predators run 2.5–5.9 m/s. Bites mostly land when the player stops to aim or answer. Stroll pace (3.85 m/s) is slower than most predators.</p>
   <p class="src"><a href="../../game/world/player/walking-settings.js">game/world/player/walking-settings.js</a></p></div>
 
   <div class="finding"><h3>5 · Questions only happen when someone chooses to fire</h3>
@@ -103,7 +103,7 @@ body:not(.show-src) .src{display:none}
   <p>All 26 letters have at least one species, but T and A have eight each and eleven letters have only one. A randomly met animal is far more likely to start with T, A, S, C, D or P. See the <a href="#" data-go="roster">roster</a>.</p></div>
 
   <div class="finding"><h3>7 · Rendering space: what is actually drawn</h3>
-  <p>Detailed terrain, trees and collision: a 3 × 3 block of 48 m tiles (144 m square) centred on Dad's tile, so detail ends between 48 m and 96 m away depending on where he stands. Beyond that is a low-detail horizon ring and fog. The camera draws up to 760 m. Archive animal models switch to full artwork within 34 m (Standard). Measured 57–60 fps at 1366 × 768 on a GTX 1660 Ti, with one 383 ms hitch on a first tile crossing. Lower-powered hardware is untested.</p>
+  <p>Detailed terrain, trees and collision: a 3 × 3 block of 48 m tiles (144 m square) centred on the player's tile, so detail ends between 48 m and 96 m away depending on where they stand. Beyond that is a low-detail horizon ring and fog. The camera draws up to 760 m. Archive animal models switch to full artwork within 34 m (Standard). Measured 57–60 fps at 1366 × 768 on a GTX 1660 Ti, with one 383 ms hitch on a first tile crossing. Lower-powered hardware is untested.</p>
   <p class="src"><a href="../../game/engine/rendering/chunk-streaming.js">game/engine/rendering/chunk-streaming.js</a> · <a href="../../game/engine/core/boot.js">game/engine/core/boot.js</a> · <a href="../../game/world/wildlife/close-land-models.js">game/world/wildlife/close-land-models.js</a></p></div>
 
   <div class="finding"><h3>8 · Fallen herbivores may pile up</h3>
@@ -137,13 +137,13 @@ body:not(.show-src) .src{display:none}
     <canvas id="simCanvas" width="640" height="640"></canvas>
     <div class="card" style="flex:1;min-width:330px;max-width:520px">
       <h2>Population simulator</h2>
-      <p class="muted">Top-down view using the game's own rules: animals placed in each cell, and the nearest ones in the loaded 3 × 3 cells wake up. Click or drag to move Dad; arrow keys or WASD also work. Simplified: flat ground, no water, no movement of animals.</p>
+      <p class="muted">Top-down view using the game's own rules: animals placed in each cell, and the nearest ones in the loaded 3 × 3 cells wake up. Click or drag to move the player; arrow keys or WASD also work. Simplified: flat ground, no water, no movement of animals.</p>
       <div id="ctls"></div>
       <button class="reset" id="simReset">Reset to game values</button>
       <h3>Result</h3>
       <div class="stat" id="simStats"></div>
       <h3>Key</h3>
-      <p class="muted" style="font-size:12px">● red = awake predator, ● green = awake herbivore, ○ grey = asleep (saved record only). Shaded square = loaded 3 × 3 tiles. Dashed rings around Dad = fog half-fade and fade-out. Thin red rings = predator alert range.</p>
+      <p class="muted" style="font-size:12px">● red = awake predator, ● green = awake herbivore, ○ grey = asleep (saved record only). Shaded square = loaded 3 × 3 tiles. Dashed rings around the player = fog half-fade and fade-out. Thin red rings = predator alert range.</p>
     </div>
   </div>
 </section>
@@ -381,7 +381,7 @@ function drawSim(){
   }
   // player
   cx2.fillStyle=css("--ink");cx2.beginPath();cx2.arc(X(sim.px),Z(sim.pz),7,0,Math.PI*2);cx2.fill();
-  cx2.fillStyle=css("--panel");cx2.font="bold 9px system-ui";cx2.textAlign="center";cx2.fillText("Dad",X(sim.px),Z(sim.pz)+3);
+  cx2.fillStyle=css("--panel");cx2.font="bold 9px system-ui";cx2.textAlign="center";cx2.fillText("Player",X(sim.px),Z(sim.pz)+3);
   cx2.fillStyle=css("--muted");cx2.font="11px system-ui";cx2.textAlign="left";
   cx2.fillText(`Dashed rings: fog half-fade ${half.toFixed(0)} m, fade-out ${gone.toFixed(0)} m (may be off this view)`,8,W-8);
   // stats
@@ -402,7 +402,7 @@ function drawSim(){
     ["Typical gap to nearest neighbour",spacing.toFixed(0)+" m"],
     ["Fog half-fade / gone",half.toFixed(0)+" m / "+gone.toFixed(0)+" m"],
     ["Awake animals inside half-fade",visible+" of "+nAct],
-    ["Predators already in alert range of Dad",inAlert]
+    ["Predators already in alert range of the player",inAlert]
   ];
   $("#simStats").innerHTML=rows.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join("");
 }
@@ -439,14 +439,14 @@ buildCtls();drawSim();
   const P="#b0413e",H="#2e8b57",N="#c27c0e",Q="#6a4fb3";
   // Shared
   box(20,210,170,80,"New resident","rolled on first visit\nto its cell",N);
-  box(240,210,170,80,"Asleep ⇄ Awake","nearest 9 to Dad wake\n(5× per second)",N);
+  box(240,210,170,80,"Asleep ⇄ Awake","nearest 9 to the player wake\n(5× per second)",N);
   arrow(190,250,240,250);
   // Herbivore lane
   const t1=mk("text",{x:440,y:24,"font-weight":700,fill:H,"font-size":13},svg);t1.textContent="Herbivore";
   box(440,40,150,70,"Alive","grazes, wanders,\nflees, braces",H);
   box(640,40,150,70,"Fallen","after 2 predator bites\n(Brachiosaurus 4)",H);
   box(860,40,190,70,"Healed","right letter · +½ heart\nimmune to hunts 35 s",H);
-  box(640,150,150,70,"Waiting","wrong letter, Dad\nwalks >27 m away",H);
+  box(640,150,150,70,"Waiting","wrong letter, the player\nwalks >27 m away",H);
   arrow(410,235,440,90);
   arrow(590,75,640,75,"hunted",615,68);
   arrow(790,75,860,75,"right letter",825,68);
@@ -455,7 +455,7 @@ buildCtls();drawSim();
   const back=mk("text",{x:735,y:128,"font-size":11,fill:"var(--muted)"},svg);
   // Predator lane
   const t2=mk("text",{x:440,y:346,"font-weight":700,fill:P,"font-size":13},svg);t2.textContent="Predator";
-  box(440,350,150,80,"Alive","idles, stalks, hunts,\nchases Dad on foot",P);
+  box(440,350,150,80,"Alive","idles, stalks, hunts,\nchases the player on foot",P);
   box(640,350,150,80,"Stunned","right letter · +100\nfrozen 5 s",P);
   box(640,450,150,60,"Bites once","wrong letter · −1 heart",P);
   box(840,400,150,70,"Retreats","shrinks away 4 s",P);

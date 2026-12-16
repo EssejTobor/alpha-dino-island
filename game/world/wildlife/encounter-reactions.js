@@ -20,7 +20,7 @@ window.DinoIsland.createEncounterReactions = function (wildlife) {
     const r=a.record;
     a.goal=null;a.prey=null;a.attack=null;a.facing=null;a.turnSpeed=0;a.speed=0;
     if(a.spec.predator){
-      a.resolved=true;a.tutorial=false;r.tutorial=false;
+      a.resolved=true;
       r.status=success?"stunned":"retreat";a.state=success?"stunned":"bite";r.end=time+(success?5:4);
       if(!success) a.bitePoseUntil=time+wildlife.S.strikeSeconds;
     }else if(r.status==="down" || a.state==="down"){

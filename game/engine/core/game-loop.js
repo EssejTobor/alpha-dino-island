@@ -23,6 +23,7 @@ window.DinoIsland.createGameLoop = function (game) {
       if(game.r.phase==="explore"){
         const hit=game.wildlife.target(game.camera);
         game.$("board").hidden=!game.pilot.canBoard(game.player);
+        game.$("open-studio").hidden=!game.park.inStudioGallery(game.player);
         const atBerth=game.dive.canBoard(game.player);
         game.$("board-sub").hidden=game.$("sub-berth-actions").hidden=!atBerth;
         if(atBerth && game.$("sub-hull").value!==game.dive.hull)game.$("sub-hull").value=game.dive.hull;
@@ -42,9 +43,6 @@ window.DinoIsland.createGameLoop = function (game) {
       game.camera.position.set(x,game.park.ground(x,z)+game.S.eye,z);game.camera.updateMatrixWorld();
       game.equipment.update(visualDt,game.r.time,{walking:false,aimed:true,phase:"frame"});
       if(t>=1) game.showQuestion();
-    }else if(game.r.phase==="result"){
-      const e=game.r.encounter;
-      game.equipment.update(visualDt,game.r.time+game.phaseClock,{walking:false,aimed:false,phase:"result"});
     }else if(game.r.phase==="question" || game.r.phase==="relay"){
       game.equipment.update(visualDt,game.r.time,{walking:false,aimed:false,phase:game.r.phase});
     }
@@ -53,6 +51,7 @@ window.DinoIsland.createGameLoop = function (game) {
   function loop(now){
     const dt=Math.max(0,(now-game.last)/1000);game.last=now;game.rafCount++;
     if(document.body.dataset.phase==="error") return;
+    if(game.r.phase==="editor"){requestAnimationFrame(loop);return;}
     if(!document.hidden && game.r.phase!=="paused" && game.r.phase!=="over") frame(Math.min(dt,.5),Math.min(dt,.12));
     game.renderView();requestAnimationFrame(loop);
   }

@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.2.0"
+version: "0.10.0"
 title: Alpha Dino Island changelog
 type: changelog
-summary: Released versions of the game and their recorded checks.
+summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-08 11:23 PM EST
+updated: 2026-12-16 12:17 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,68 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Animal presentation and coastal flight — 2026-12-16
+
+The [50 selected animals](plans/animal-development.md) received work on appearance, movement or both. The island now uses the articulated Iguanodon. Its supplied mesh remains available in Dinosaur Studio under **Earlier rig**. Quetzalcoatlus circles Beach Base and appears in Studio under **Air**. Qianzhousaurus remains on land.
+
+Offline Chrome checks covered all 50 Studio models, 11 swimming routes, the wild flight and guide discovery. The [development review](plans/animal-development.md#december-16-review) separates measured movement from visual judgments. This work has not been released.
+
+## Contributor decisions, writing and review — 2026-12-16
+
+[AGENTS.md](AGENTS.md) and the [handbook](handbook/STANDARDS.md) now follow the repaired Kowalcic.com guidance where the same decisions arise here. The [writing guide](handbook/writing.md) shows how to explain one feature to a family, a decision maker and a contributor investigating a fault. The [workflow](handbook/workflow.md#follow-the-change-through-play) gives one contributor responsibility for the combined result. [Audit](handbook/audit.md) distinguishes a protected reference from a fresh reviewer and explains how to check a handoff against its original.
+
+Checked the instructions against a discussion with a proposed fix, an authorized change that crosses folders and a request to incorporate a design. Checked document revisions, identifiers, links and the handbook index. The earlier coordination entry for an unavailable workbook retains its dated correction. Corrected the [workshop standard](agents-workshop/STANDARDS.md) after comparing Studio’s two entry routes and file references with the five files in the portable list. These were source checks by the author. The game version is unchanged.
+
+## Coordinating sessions and recovering plans — 2026-12-15
+
+[AGENTS.md](AGENTS.md) separates discussion, design, analysis, review, planning and implementation. The [design guide](handbook/game-design.md) makes contributors responsible for comparing approaches and checking their assumptions. [Shared editing](handbook/workflow.md#working-alongside-other-sessions) connects each handoff to an affected plan. The [archive](archive/STANDARDS.md) preserves local checkpoints and indexes committed changes to all five plans.
+
+Twelve tests passed, including overlapping edits, stale copies, recovery and repeat runs. Replay located seven earlier plan revisions. A second run left the log hashes unchanged. Checked the local hook’s syntax and ran the archive launcher separately to avoid triggering publication. A source walkthrough covered eight requests, including a discussion without edits, a numerical suggestion and an authorized implementation. These checks cover the instructions and tools. A new contributor’s interpretation still needs independent observation. The game version is unchanged.
+
+## Single animal roster — 2026-12-15
+
+The [CSV](agents-workshop/docs/Animal%20Model%20Ratings.csv) ranks 83 models on appearance, movement and behavior. Checked the five subtotals, overall percentage, ties and written pronunciations for every row. The brief offline Chrome movement samples support comparison only. No animal or gameplay changes.
+
+## Animal quality audit — 2026-12-15
+
+The earlier `Animal Quality Audit.xlsx` ranked all 83 entries and recorded evidence across 20 dimensions. The workbook is unavailable in this checkout. See the [later ratings CSV](agents-workshop/docs/Animal%20Model%20Ratings.csv) for the surviving scores. The 41 core entries and nine proposed additions are for review. Checked the saved scores, ranks, filters, alphabet, completion rules and species lookups. Studio samples and prior motion tests leave full outings and some individual animation checks open. Gameplay, spawning, art and the release version are unchanged.
+
+## Wildlife planning workbook — 2026-12-15
+
+The [walk comparison](plans/now.md#what-the-walk-could-feel-like) records sightings, repeated letters and crowding across 30 seeds. The local workbook lets the family test its animal list before changing the game. Recalculation checks covered a full list, missing letters and a change in the number of animals per walk. Gameplay and the accepted version are unchanged.
+
+## Visitor Center exhibit — 2026-12-15
+
+Walk into the Visitor Center to [open Dinosaur Studio](README.md#inspect-animals-in-dinosaur-studio) by click or **E**. The island pauses and the full standalone exhibit opens in another tab. Offline Chrome and Edge passed the walk, exhibit, resume and letter checks from the checkout and a fresh portable copy. The gallery was accessible on seeds 5, 42 and 739. The accepted release remains 0.11.0.
+
+## Wildlife and saved worlds playtest — 2026-12-15
+
+The [six-stage working build](plans/now.md#first-milestone--tune-a-world-and-play-it) replaces the three fixed opening animals with one optional sighting. The game and editor share seeded spacing and encounter rules. The helicopter shows existing wildlife farther away as it climbs. The new **Saved worlds** menu supports separate outings on one seed, deletion with confirmation and portable copies. Previous saves stay untouched and need the game version that created them.
+
+Checks covered 30 walking routes, full turns on two detail settings, flight, diving, rescue and full offline browser restarts in Chrome and Edge. Family review is pending. The accepted game version is unchanged.
+
+## Animal review checkpoint — 2026-12-15
+
+The working copy adds a [proposed 50-animal review group](agents-workshop/notes/animal-review.md), clay and ground inspection, 23 original portrait studies in play, motion corrections on supplied rigs, swimming refinements and shared notebook guides. Edge opened 83 Studio entries. Chrome and Edge each opened all 79 real guides in offline copies. The user paused further development. No species added or release accepted.
+
+## Dinosaur Studio — 2026-12-15
+
+Contributors can [inspect the live animal models](README.md#inspect-animals-in-dinosaur-studio), compare poses, step through motion, switch viewing distance and capture images offline. The workshop reads the species records separately from family worlds. The 79 real animals have sourced field guides and written pronunciations. The four experimental land sculpts remain available as candidates beside the supplied close artwork.
+
+Offline Edge opened all 83 Studio entries, exercised all four model comparisons and captured paired views. A fresh portable game passed encounter and flight checks in Edge and Chrome. The [movement findings and limits](agents-workshop/notes/dinosaur-studio.md#findings-and-limits) remain open in the working copy. The user requested review of the revised assignment before further animal development. The accepted game remains 0.11.0.
+
+## World generation editor — 2026-12-15
+
+Contributors can [compare wildlife layouts](README.md#compare-wildlife-layouts-for-playtesting) offline and play either from camp. The editor uses the game’s generator, camp boundary and resident selection. It remembers the comparison separately from family worlds. Both layouts keep the original opening encounters for the first review. The accepted game remains 0.11.0.
+
+Offline Chrome and Edge opened a portable copy. The [starting population checks](plans/now.md#world-generation-editor-first) matched both layouts before motion. Resetting and replaying left an existing test world and family settings intact. In ordinary play, both browsers answered a letter and returned to exploration. Residents matched the seed 42 reference at camp, the helipad and Heron Lake. Edge screenshots matched exactly. Chrome differed by up to 7 levels per colour channel on at most 195 of 518,400 pixels per image. Movement and family pacing still need the outing playtest.
+
+## Contributor guidance — 2026-12-15
+
+A contributor resuming work now starts with the request and [current assignment](plans/now.md). The [handbook](handbook/STANDARDS.md) explains how to carry decisions and their reasons through a change, keep experiments separate from requirements and choose checks that can expose a misleading success. Paused work retains unknown reasons without making them immediate questions.
+
+Two fresh contributors tried eight requests. Their findings led to clearer instructions for wording corrections, required templates, observation-only animals and the open movement choice for Quetzalcoatlus. They rechecked those cases. Local evidence is in `agents-workshop/checks/2026-12-15-contributor-guidance.md`. Offline Chrome and Edge opened the existing game, accepted a letter and resumed exploration. The game remains at 0.11.0. The proposed first outing still awaits approval.
 
 ## 0.11.0 — 2026-12-08
 

@@ -8,7 +8,7 @@ window.DinoIsland.createDrawFrame = function (game) {
     game.renderer.render(game.scene,game.camera);
     const encounter=game.r.encounter;
     const phase=game.r.phase==="paused"?game.r.prior:game.r.phase;
-    if(!encounter?.foregroundPortrait || (phase!=="question" && phase!=="result")) return;
+    if(!encounter?.foregroundPortrait || phase!=="question") return;
     const mesh=encounter.actor.model.mesh,mask=game.camera.layers.mask,meshMask=mesh.layers.mask;
     const background=game.scene.background,autoClear=game.renderer.autoClear,shadowUpdate=game.renderer.shadowMap.autoUpdate;
     try{

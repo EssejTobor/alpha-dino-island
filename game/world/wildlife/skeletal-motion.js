@@ -1,4 +1,4 @@
-/* Locomotion for the two imported, clipless skeletons. All stride distances
+/* Locomotion for the imported, clipless skeletons. All stride distances
    below are normalized park metres; incoming joint axes stay in their bind frame. */
 (() => {
   "use strict";
@@ -12,6 +12,7 @@
 
   I.makeHybridMotion=function makeHybridMotion(T,key,group,modelRoot) {
     const four=key==="deltacrest";
+    const attention=I.landDesigns[key]?.attention;
     const vec=()=>new T.Vector3(),quat=()=>new T.Quaternion();
     const bones=new Map(),skins=[];
     group.updateWorldMatrix(true,true);
@@ -165,7 +166,7 @@
       if(l.lower) worldRotation(l.lower,q2.copy(l.floorQ).multiply(l.lower.rotation));
       worldRotation(l.foot,q2.copy(l.floorQ).multiply(l.foot.rotation));
     }
-    const pace=hipHeight*(four?.62:.84);
+    const pace=hipHeight*(four?.62:key==="giganotosaurus"?.76:.84);
     const pivot=Math.max(pace*.5,...limbs.map(l=>Math.hypot(l.sole.x,l.sole.z)));
     let ground=null,lastTime=NaN,lastX=NaN,lastZ=0,lastYaw=0,phaseKey=0;
     let gait=0,turn=0,load=0,lower=0,reach=0,opening=0,guard=0,bow=0,prevState="",since=0;
@@ -176,6 +177,8 @@
       const dt=Number.isFinite(lastTime)?clamp(time-lastTime,0,.12):0;
       const dx=x-lastX,dz=z-lastZ;
       const reset=!Number.isFinite(lastX)||time<lastTime||phase!==phaseKey||Math.hypot(dx,dz)>pace*scale*1.6;
+      const stunned=state==="stunned";
+      if(stunned&&prevState===state&&!reset)return;
       const vx=reset||!dt?0:dx/dt,vz=reset||!dt?0:dz/dt,spin=reset||!dt?0:clamp(angle(yaw-lastYaw)/dt,-4,4);
       if(reset){gait=(phase/tau+.11)%1;turn=load=reach=opening=lower=guard=bow=0;}
       if(state!==prevState||reset){prevState=state;since=time;}
@@ -202,6 +205,14 @@
       reach=mix(reach,pulse,1-Math.exp(-dt*19));
       const gape=attack?.53*(1-ease(age/.29)):.035+(warning?.31:feeding?.11+.14*(1+Math.sin(time*4)):0);
       opening=mix(opening,gape,1-Math.exp(-dt*15));
+      // A successful answer freezes the simulation clock for this hunter.
+      // Set the braced feet and slack jaw even when the frame has zero dt.
+      if(stunned){
+        load=guard=reach=turn=0;
+        lower=four?.075:.12;
+        bow=four?.11:.21;
+        opening=.165;
+      }
       const drop=hipHeight*(lower+load*.035);
       let centerY=-drop+hipHeight*(breath*.004+cycle*cycle*.014*load);
       const centerX=cycle*hipHeight*load*(four?.014:.024);
@@ -210,13 +221,22 @@
       pose(root,-Math.atan(riseZ)*.78+(four?.048:.012)+reach*.045,0,
         Math.atan(riseX)*.72+load*cycle*.026-turn*.032+(down?.16:0));
       pose(spine,breath*.011+guard*.035,turn*.03+cycle*load*.013,0);
-      const scan=Math.sin(time*(four?.62:.88)+phase*.9);
+      const glance=time*(attention?.rate??(four?.62:.88))+phase*.9;
+      const search=attention&&!stunned&&!attentive&&!attack&&!feeding?
+        (1-load)*ease((Math.sin(glance*.74)-.39)/.53):0;
+      const scan=Math.sin(glance+search*.38);
       const bowTarget=down?.29:feeding?.32+.09*Math.sin(time*2.4):stalking?.11:warning?-.075:state==="calm"?.14:0;
-      bow=mix(bow,bowTarget,alpha);
+      if(!stunned)bow=mix(bow,bowTarget,alpha);
       pose(neck,bow+reach*(four?.24:.14)-recovering*.05,turn*.16+scan*(attentive?.09:.04),0);
       if(neckTip)pose(neckTip,bow*.38+breath*.013,turn*.045,0);
-      pose(head,breath*.015+reach*.095+bow*.24,scan*(attentive?.11:.045)+turn*.09,-turn*.035);
-      pose(jaw,opening,0,0);
+      pose(head,breath*.015+reach*.095+bow*.24-.072*search,
+        scan*(attentive?.11:.045)+turn*.09+search*.16*Math.sin(glance*1.7),
+        -turn*.035+bow*(stunned?.97:0)+search*(attention?.tilt??0)*Math.sin(glance));
+      // A slow inhale, then a short head check and jaw release.
+      const scent=attention&&!attentive&&!attack&&!feeding&&!stunned?
+        (1-load)*ease((Math.cos(glance+.63)-.17)/.81):0;
+      if(scent)head.bone.rotateX(-.051*scent);
+      pose(jaw,opening+search*.086*(.5+.5*Math.sin(glance*3.6))+.112*scent,0,0);
       tail.forEach((j,i)=>{
         const travel=i/Math.max(1,tail.length-1);
         pose(j,breath*.008+lower*.045,Math.sin(gait*tau-i*.52)*load*(.029+.038*travel)
@@ -225,7 +245,7 @@
       arms.forEach((arm,i)=>{
         const side=i?-1:1,wave=Math.sin(gait*tau+i*Math.PI);
         const tw=wave*load*(four?.13:.24),grip=guard*.70+reach*.91+.16*(1+Math.sin(time*1.19+i));
-        pose(arm.upper,-tw-reach*(four?.22:.53),side*(reach*.13+guard*.07),side*reach*.08);
+        pose(arm.upper,-tw-reach*(four?.22:.53)-(attention?.armLift??0),side*(reach*.13+guard*.07),side*reach*.08);
         pose(arm.elbow,tw*.56+reach*.12+(four?.03:.09)*breath,0,side*.03*wave);
         pose(arm.wrist,-grip*.105,side*(grip*.10+Math.sin(time*.97+i)*.055),side*tw*.25);
         arm.digits.forEach((digit,j)=>pose(digit,.18*grip+(j*.014)*breath,side*.03*grip,0));
@@ -237,7 +257,7 @@
       for(const l of limbs){
         const f=(gait+l.phase)%1,duty=four?.65:.60,stance=f<duty,sole=l.sole;
         const homeX=x+scale*(cos*sole.x+sin*sole.z),homeZ=z+scale*(cos*sole.z-sin*sole.x);
-        if(reset){l.print.set(homeX,0,homeZ);l.heading=yaw;l.swing=1;l.stance=stance;}
+        if(reset||stunned){l.print.set(homeX,0,homeZ);l.heading=yaw;l.swing=1;l.stance=stance;}
         const drift=Math.hypot(l.print.x-homeX,l.print.z-homeZ)/scale;
         const settle=footSpeed<.02&&drift>pace*.16&&limbs.every(b=>b.swing>=1);
         // Indominus carries its weight on only two legs. During a rapid pivot
@@ -269,7 +289,7 @@
           lift=Math.sin(Math.PI*swing)*size*(four?.075:.103);
           l.heading=yaw;
         }
-        if(reset||swinging||!sample){
+        if(reset||stunned||swinging||!sample){
           const s=Math.sin(l.heading),c=Math.cos(l.heading),r=size*.13;
           l.print.y=floor(l.print.x,l.print.z);
           const dz=(floor(l.print.x+s*r,l.print.z+c*r)-l.print.y)/r;
@@ -285,7 +305,7 @@
               W.copy(p).applyQuaternion(l.floorQ).multiplyScalar(scale);
               supportY=Math.max(supportY,floor(l.print.x+W.x,l.print.z+W.z)-W.y);
             }
-            l.print.y=supportY;
+            l.print.y=supportY+(attention?.sole??0)*scale;
           }
         }
         l.endWorld.copy(l.offset).applyQuaternion(l.floorQ).multiplyScalar(scale).add(l.print);l.endWorld.y+=lift;

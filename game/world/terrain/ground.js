@@ -78,8 +78,8 @@ window.DinoIsland.createGround = function (world) {
     }
   }
 
-  function hitsSolid(x, z, radius) {
-    const items = world.solidCells && radius <= 3 ? world.solidCells.get(world.cellKey(Math.floor(x / 12), Math.floor(z / 12))) || world.emptyCell : world.allSolids;
+  function hitsSolid(x, z, radius, fixed) {
+    const items = fixed || (world.solidCells && radius <= 3 ? world.solidCells.get(world.cellKey(Math.floor(x / 12), Math.floor(z / 12))) || world.emptyCell : world.allSolids);
     for (const ob of items.boxes) {
       const dx = x - ob.x, dz = z - ob.z;
       if (ob.walk === false || Math.abs(dx) > ob.bound + radius || Math.abs(dz) > ob.bound + radius) continue;
@@ -93,13 +93,13 @@ window.DinoIsland.createGround = function (world) {
     return false;
   }
 
-  function walkable(x, z, radius = .38) {
+  function walkable(x, z, radius = .38, fixed) {
     const y = ground(x, z);
-    if(world.parkedAircraft){
+    if(!fixed && world.parkedAircraft){
       const p=world.parkedAircraft,dx=x-p.x,dz=z-p.z,c=Math.cos(p.yaw),s=Math.sin(p.yaw);
       if(Math.abs(dx*c-dz*s)<1.37+radius && Math.abs(dx*s+dz*c)<2.65+radius) return false;
     }
-    if (y < world.terrain.surface(x,z) + .22 || hitsSolid(x, z, radius)) return false;
+    if (y < world.terrain.surface(x,z) + .22 || hitsSolid(x, z, radius, fixed)) return false;
     for (const [dx, dz] of [[radius, 0], [-radius, 0], [0, radius], [0, -radius]]) {
       const h = ground(x + dx, z + dz);
       if (h < world.terrain.surface(x+dx,z+dz) + .14 || Math.abs(h - y) > radius * .86 + .18) return false;

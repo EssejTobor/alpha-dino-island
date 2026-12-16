@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-species-plesiosaurus
-version: "0.1.1"
+version: "0.3.0"
 title: Plesiosaurus
 type: reference
 summary: Plesiosaurus in the playable island, including its habitat, movement, interactions and model.
 created: 2026-12-08 10:40 PM EST
-updated: 2026-12-08 11:22 PM EST
+updated: 2026-12-15 8:36 PM EST
 tags: [species]
 related: [alpha-dino-island-world-wildlife-standards]
 ---
@@ -15,13 +15,13 @@ related: [alpha-dino-island-world-wildlife-standards]
 ## Who it is
 
 - Display name: Plesiosaurus.
-- Pronunciation: the current game has no pronunciation entry.
+- The [field guide](field-guide.js) gives a pronunciation, facts to read aloud and sources. Dinosaur Studio shows this guide separately from the game measurements below.
 - First letter: P.
 - Fossil-based animal.
 
 ## Body
 
-- Large. In its initial model pose it measures 5.7 m long, 2.62 m tall and 2.4 m wide. The species definition uses 5.7 m for length, 0.35 m for targeting height and 0.85 m for collision radius.
+- Large. In its initial pose the game model measures 5.7 m long, 1.25 m tall and 3.11 m wide. The species definition uses 5.7 m for length, 0.35 m for targeting height and 0.85 m for collision radius.
 - Movement: swims at 0.95 m/s, with a fast speed of 4.4 m/s.
 - Diet: Meat.
 
@@ -33,7 +33,7 @@ related: [alpha-dino-island-world-wildlife-standards]
 
 ## How it behaves
 
-Swims a route and reacts to encounters. The [species definition](species.js) supplies its individual traits.
+The four flippers sweep in pairs, each tip flexing behind its shoulder. The neck bends at four points. The island’s teal and cream colour pattern is an artistic choice.
 
 ## With the player
 
@@ -41,4 +41,4 @@ Watch.
 
 ## Look
 
-The local [model](model.js). The model’s colours and materials travel with it. Artist, original and licence are in the [credits](../../../../../CREDITS.md).
+The game uses an original [island rig](../../waterway-models.js) built from the [species profile](species.js). Dinosaur Studio can also load the earlier [Gobkit model](model.js) for comparison. See the [credits](../../../../../CREDITS.md).

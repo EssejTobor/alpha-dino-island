@@ -1,6 +1,13 @@
 window.DinoIsland.createFlight = function (game) {
   "use strict";
-  function airObserver(){return {...game.pilot.aircraft,piloting:true};}
+  function airObserver(){
+    const h=game.pilot.aircraft;
+    const altitude=h.y-game.park.ground(h.x,h.z);
+    // Ease back to walking range as the skids approach the ground.
+    const height=game.clamp((altitude-4)/20,0,1);
+    const extraSight=(game.S.wildlifeAirSight-game.S.wildlifeSight)*height;
+    return {...h,piloting:true,extraSight};
+  }
 
   function board(){
     if(game.r.phase!=="explore" || !game.pilot.board(game.player)) return;

@@ -114,7 +114,7 @@ window.DinoIsland.createEncounterView = function (game) {
       }
     }
     // If a bend or a tree stops the camera slide, cut to a clear eye-level view.
-    // The shot has already landed. Dad stays at the firing position throughout.
+    // The shot has already landed. The player stays at the firing position throughout.
     if(bestScore<12){
       for(const scale of [1,.80,1.14]){
         for(const offset of [1.16,-1.16,1.50,-1.50,.86,-.86,1.80,-1.80]){
@@ -136,7 +136,7 @@ window.DinoIsland.createEncounterView = function (game) {
     const pitch=game.clamp(Math.atan2(dy,Math.hypot(focus.x-frameX,focus.z-frameZ)),-game.S.maxPitch,game.S.maxPitch);
     const turn=game.angle(targetYaw-game.player.yaw);
     const frameTime=cutToView ? .34 : Math.max(.34,Math.abs(turn)*.28,Math.min(.75,Math.abs(distance-desired)*.10));
-    game.r.encounter={id:++game.encounterSerial,actor,automatic:false,answer:"",hinted:false,locked:false,fromYaw:game.player.yaw,fromPitch:game.player.pitch,turn,pitch,frameX,frameZ,cutToView,foregroundPortrait,frameTime};
+    game.r.encounter={id:++game.encounterSerial,actor,automatic:false,answer:"",locked:false,fromYaw:game.player.yaw,fromPitch:game.player.pitch,turn,pitch,frameX,frameZ,cutToView,foregroundPortrait,frameTime};
     game.setPhase("frame");
     game.rayPulse(game.aPoint,"shot");game.equipment.sound("shot");
   }

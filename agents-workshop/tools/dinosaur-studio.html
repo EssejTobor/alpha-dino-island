@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Dinosaur Studio · Alpha Dino Island</title>
+<link rel="stylesheet" href="agents-workshop/tools/dinosaur-studio.css">
+<script defer src="agents-workshop/tools/studio-roster.js"></script>
+<script defer src="agents-workshop/tools/studio-stage.js"></script>
+<script defer src="agents-workshop/tools/dinosaur-studio.js"></script>
+</head>
+<body>
+<header>
+  <button id="back-to-game" class="accent" title="Close Studio and choose Resume on the island" hidden><i data-icon="back"></i>Back to game</button>
+  <svg id="logo" viewBox="0 0 44 44" aria-hidden="true">
+    <path fill="currentColor" d="M4 32 9 18 7 8l4-1 8 10 2-14h4l2 14 9-10 4 2-8 14-2 12-9 5-9-4 3-5Z"/>
+    <path d="M13 24q10 4 18-3M20 24l1 8m3-9 1 9" fill="none" stroke="#202624" stroke-width="2.2"/>
+  </svg>
+  <h1>Dinosaur Studio</h1><span class="brand">Alpha Dino Island</span>
+  <div class="spacer"></div>
+  <button id="pair" title="Pin this model on the left. Choose any other model or pose for the right." aria-pressed="false"><i data-icon="pair"></i><span>Live pair</span></button>
+  <button id="compare" title="Keep this frame and drag the divider across the live animal" aria-pressed="false"><i data-icon="split"></i><span>Compare</span></button>
+  <button id="capture" class="accent" title="Save the current view as a PNG"><i data-icon="camera"></i>Capture</button>
+</header>
+<main>
+  <aside id="library" aria-label="Animal library">
+    <div class="filters">
+      <div class="row"><h2>Animal library</h2><output id="total"></output><button id="showcase" title="Show only the 28 alphabet picks" aria-label="Showcase animals" aria-pressed="false"><i data-icon="star"></i></button></div>
+      <label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="Search animals" aria-label="Search animals"><kbd>/</kbd></label>
+      <div id="habitat" class="segments">
+        <button data-kind="all" aria-pressed="true">All</button>
+        <button data-kind="land" aria-pressed="false">Land</button>
+        <button data-kind="water" aria-pressed="false">Water</button>
+        <button data-kind="air" aria-pressed="false">Air</button>
+      </div>
+      <select id="scope" aria-label="Review group">
+        <option value="">Entire library</option><option value="priority">Priority · 50 real animals</option>
+        <option value="archive">Supplied artwork · 22</option>
+      </select>
+      <div class="row">
+        <select id="letter" aria-label="Initial letter"><option value="">A – Z</option></select>
+        <select id="art" aria-label="Model type">
+          <option value="">All models</option><option>Original</option><option>Supplied</option><option>Visitor</option>
+        </select>
+      </div>
+      <button id="clear-filters" hidden>Clear filters</button>
+    </div>
+    <nav id="animals" aria-label="Select an animal"></nav>
+    <div class="foot" id="found"></div>
+  </aside>
+  <section id="work" aria-label="Animated model viewer">
+    <div class="toolbar">
+      <label><i data-icon="sun"></i><select id="light" aria-label="Lighting">
+        <option value="day">Soft daylight</option><option value="warm">Golden hour</option><option value="island">Island light</option><option value="rim">Night study</option>
+      </select></label>
+      <div class="spacer"></div>
+      <button id="clay" title="Unpainted clay study" aria-label="Unpainted clay" aria-pressed="false"><i data-icon="clay"></i></button>
+      <button id="contact" title="Show contact with level ground" aria-label="Ground contact" aria-pressed="false"><i data-icon="contact"></i></button>
+      <button id="grid" title="Metre grid" aria-label="Metre grid" aria-pressed="false"><i data-icon="grid"></i></button>
+      <button id="person" title="1.70 m human for scale" aria-label="Show person for scale" aria-pressed="false"><i data-icon="person"></i></button>
+      <button id="wire" title="Wireframe" aria-label="Wireframe" aria-pressed="false"><i data-icon="wire"></i></button>
+      <button id="bones" title="Skeleton" aria-label="Skeleton" aria-pressed="false"><i data-icon="bone"></i></button>
+      <button id="expand" title="Toggle wide view (F)" aria-label="Toggle wide view" aria-pressed="false"><i data-icon="expand"></i></button>
+    </div>
+    <div id="viewport">
+      <canvas id="partner" hidden></canvas>
+      <div id="partnerName" hidden></div>
+      <canvas id="scene" aria-label="Orbit with drag. Shift-drag to move the camera. Scroll to zoom." tabindex="0"></canvas>
+      <div id="still" hidden><canvas id="reference"></canvas><span id="refName"></span></div>
+      <button id="divider" aria-label="Comparison divider" title="Drag or use arrow keys" hidden>↔</button>
+      <div class="caption"><div id="className"></div><h2 id="name">Loading the library…</h2><div id="say"></div></div>
+      <div class="tools">
+        <button id="closer" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+        <button id="farther" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+        <button id="fit" aria-label="Frame animal" title="Frame animal (R)"><i data-icon="fit"></i></button>
+      </div>
+      <div class="views" id="views">
+        <button data-view="front">Front</button><button data-view="angle" aria-pressed="true">¾</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="face">Face</button>
+      </div>
+      <button id="scaleLock" aria-pressed="false" title="Display both animals at the same distance" hidden>Match scale</button>
+      <output id="notice" role="status">Preparing models…</output>
+      <output id="clearance" hidden></output>
+    </div>
+    <footer>
+      <div class="timeline"><input id="seek" type="range" min="0" max="8" step=".01" value="0" aria-label="Animation time in seconds"><output id="elapsed">0.00 s</output></div>
+      <div class="player row">
+        <button id="rewind" title="Restart animation" aria-label="Restart animation"><i data-icon="restart"></i></button>
+        <button id="play" class="accent" title="Play or pause (Space)" aria-label="Pause"><i data-icon="pause"></i></button>
+        <button id="step" title="Step forward one frame" aria-label="Step forward"><i data-icon="step"></i></button>
+        <select id="state" aria-label="Animation state"></select>
+        <select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+        <div class="spacer"></div>
+        <select id="detail" aria-label="Model detail"><option value="near">Close-up</option><option value="far">Distant</option><option value="candidate" hidden>Candidate</option><option value="study" hidden>Earlier rig</option></select>
+      </div>
+    </footer>
+    <div class="foot stats"><span id="performance"></span><span id="meshInfo"></span><span id="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</span></div>
+  </section>
+  <aside id="info" aria-label="Animal information">
+    <div class="tabs">
+      <button data-panel="guide" aria-pressed="true">Field guide</button>
+      <button data-panel="model" aria-pressed="false">Model</button>
+    </div>
+    <article id="guide"></article>
+    <article id="model" hidden>
+      <h3>Visual review</h3><p id="review"></p>
+      <h3>In the game</h3><dl id="gameData"></dl>
+      <h3>Individual</h3>
+      <label for="variant">Colour and size <output id="individual"></output></label>
+      <input id="variant" type="range" min="0" max="100" step="1" value="50">
+      <p>Rebuild this animal using the same variation input as the island. Some models have a fixed skin.</p>
+      <h3>Inspection</h3><dl id="measure"></dl>
+      <dl id="resources"></dl>
+      <p>Dimensions enclose the model in its starting pose. The island uses separate distances for targeting and movement.</p>
+      <p id="lodNote"></p><p>Use Compare to pin the current frame. Then change the pose, model or lighting and drag the divider. Capture saves both sides. Live pair keeps a second animal moving on the same clock. Pick another animal or pose on the right. Match scale uses the same camera distance for both animals.</p>
+    </article>
+  </aside>
+</main>
+</body></html>

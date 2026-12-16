@@ -1,3 +1,14 @@
+window.DinoIsland.nearestResidents = function (choices,capacity) {
+  choices.sort((a,b)=>a.distance-b.distance || a.r.id.localeCompare(b.r.id));
+  return new Set(choices.slice(0,capacity).map(c=>c.r));
+};
+window.DinoIsland.residentRange=function(r,player,awake=false){
+  const settings=window.DinoIsland.settings;
+  const distance=Math.hypot(r.x-player.x,r.z-player.z);
+  const extra=player.extraSight && r.slot<3 ? player.extraSight : 0;
+  return {r,distance,within:distance<=(awake?settings.wildlifeSleep:settings.wildlifeSight)+extra,
+    moving:distance<=settings.wildlifeMotion};
+};
 window.DinoIsland.createActiveResidents = function (wildlife) {
   "use strict";
   function visibleToPlayer(x,z,player,height=2) {
@@ -10,7 +21,7 @@ window.DinoIsland.createActiveResidents = function (wildlife) {
     return wildlife.park.clearSight(wildlife.probeA,wildlife.probeB);
   }
 
-  function wake(r,time){
+  function wake(r,time,player){
     const spec=wildlife.I.species[r.key];
     const variant=wildlife.I.random(r.homeX*101+r.homeZ*73+r.slot*31)();
     const model=wildlife.I.makeCreature(wildlife.T,r.key,variant);
@@ -20,15 +31,17 @@ window.DinoIsland.createActiveResidents = function (wildlife) {
     group.rotation.y=r.yaw;
     const scale=.97+variant*.06;
     group.scale.setScalar(scale);
-    const state=r.status==="down"?"down":r.status==="stunned"?"stunned":r.status==="retreat"?"retreat":r.tutorial?"alert":spec.predator?"idle":"graze";
+    const state=r.status==="down"?"down":r.status==="stunned"?"stunned":r.status==="retreat"?"retreat":spec.predator?"idle":"graze";
     const a={record:r,id:r.id,key:r.key,slot:r.slot,active:true,group,model,position:group.position,spec,
       state,home:{x:r.homeX,z:r.homeZ},yaw:r.yaw,scale,temper:.93+variant*.17,
-      resolved:r.status==="stunned" || r.status==="retreat",charmed:false,tutorial:r.tutorial,
+      resolved:r.status==="stunned" || r.status==="retreat",charmed:false,
       speed:0,tick:0,nextThink:time+1+variant*2,until:0,goal:null,prey:null,wounds:r.wounds,
       animPhase:variant*6.28,attack:null,facing:null,retreatFrom:null,turnSpeed:0,meal:false,detourTime:0,
       braceUntil:0,nextBrace:0};
     if(spec.aquatic)wildlife.I.wakeSwimmer(wildlife.park,a);
-    model.animate(0,0,state,a.animPhase);
+    a.distant=!spec.aquatic && !wildlife.I.residentRange(r,player).moving;
+    if(!spec.aquatic && !a.distant)wildlife.I.beginEncounter(wildlife,a,time);
+    model.animate(0,0,a.state,a.animPhase);
     if(state==="down"){a.tick=2;model.animate(a.tick,0,state,a.animPhase);}
     wildlife.scene.add(group);wildlife.actors.push(a);r.waiting=false;
   }
@@ -37,7 +50,7 @@ window.DinoIsland.createActiveResidents = function (wildlife) {
     const r=a.record;
     if(r.status==="retired") return;
     wildlife.book.move(r,a.position.x,a.position.z,a.yaw);
-    r.tutorial=a.tutorial;r.wounds=a.wounds;
+    r.wounds=a.wounds;
     if(a.state==="down") r.status="down";
   }
 
@@ -53,29 +66,32 @@ window.DinoIsland.createActiveResidents = function (wildlife) {
   }
 
   function sync(player,time=0){
-    const cells=wildlife.park.activeChunks();
-    for(const a of wildlife.actors) remember(a);
-    const activeIDs=new Set(wildlife.actors.filter(a=>a.active).map(a=>a.id));
+    const awake=new Set();
+    for(const a of wildlife.actors)if(a.active){remember(a);awake.add(a.record);}
+    const candidates=new Set(wildlife.book.around(player.x,player.z,wildlife.S.wildlifeSight+(player.extraSight||0)));
+    for(const r of awake)candidates.add(r);
     const choices=[];
-    for(const c of cells){
-      wildlife.book.visit(c);
-      for(const r of wildlife.book.list(c.key)){
-        if(r.waiting && (visibleToPlayer(r.x,r.z,player,wildlife.I.species[r.key].reachHeight) ||
-          wildlife.actors.some(a=>a.active && wildlife.flat(a.position,r.x,r.z)<wildlife.radius(a)+1.5))) continue;
-        // Hysteresis keeps distant animals from repeatedly sleeping and waking
-        // when Dad paces near the boundary of their active neighborhood.
-        const distance=Math.hypot(r.x-player.x,r.z-player.z)-(activeIDs.has(r.id)?7:0);
-        choices.push({r,distance});
-      }
+    for(const r of candidates){
+      const range=wildlife.I.residentRange(r,player,awake.has(r));
+      if(!range.within)continue;
+      if(r.waiting && (visibleToPlayer(r.x,r.z,player,wildlife.I.species[r.key].reachHeight) ||
+        wildlife.actors.some(a=>a.active && wildlife.flat(a.position,r.x,r.z)<wildlife.radius(a)+1.5)))continue;
+      choices.push({r,distance:range.distance-(awake.has(r)?7:0)});
     }
-    choices.sort((a,b)=>a.distance-b.distance || a.r.id.localeCompare(b.r.id));
-    const wanted=new Set(choices.slice(0,wildlife.capacity).map(c=>c.r));
+    const wanted=wildlife.I.nearestResidents(choices,wildlife.capacity);
     for(let i=wildlife.actors.length-1;i>=0;i--){
       const a=wildlife.actors[i];
-      if(a.active && wanted.delete(a.record)) continue;
+      if(a.active && wanted.delete(a.record)){
+        if(!a.spec.aquatic){
+          const distant=!wildlife.I.residentRange(a.record,player).moving;
+          if(a.distant && !distant)wildlife.I.beginEncounter(wildlife,a,time);
+          a.distant=distant;
+        }
+        continue;
+      }
       sleep(a);wildlife.actors.splice(i,1);
     }
-    for(const r of wanted) wake(r,time);
+    for(const r of wanted) wake(r,time,player);
     wildlife.lastCell=wildlife.park.chunkAt(player.x,player.z).key;
   }
 

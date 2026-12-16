@@ -6,6 +6,7 @@
   I.defenseBearings = Object.create(null);
   I.originalBuilds = Object.create(null);
   I.waterwayBuilds = Object.create(null);
+  I.swimmerEyes = Object.create(null);
   I.speciesArt = Object.create(null);
   I.originalSpecies = (key, name, letter, predator, habitat, walkSpeed, runSpeed, alertRange, turnRate, reachHeight, radius, length, model) => {
     catalogue[key] = Object.freeze({name, letter, predator, habitat, walkSpeed, runSpeed, alertRange, turnRate, reachHeight, radius, length, model, enabled: true, classification: "land dinosaur", diet: predator ? "carnivore" : "herbivore", interaction: predator ? "stun" : "rescue"});
@@ -35,7 +36,7 @@
     designs[key]=Object.freeze(design);
     const entry={name:displayName,letter:displayName[0],predator,habitat,walkSpeed:walk,runSpeed:run,alertRange:extra.alertRange||(predator?16:11),
       turnRate:turn,reachHeight:hip,radius:Math.max(width*1.06,.20),length:tail+headZ+headLength,model:key,enabled:true};
-    if(extra.fictional) entry.fictional=true;
+    if(extra.fictional){entry.fictional=true;entry.pronunciation=extra.pronunciation;}
     entry.classification="land dinosaur";
     entry.diet=extra.diet || (predator?"carnivore":"herbivore");
     entry.interaction=predator?"stun":"rescue";
@@ -52,7 +53,12 @@
     const extra={habit:hunter?"trail":d.habit,accent:palettes[palette][4],bands:Math.max(3,d.bands+Math.round(scale)),
       arm:options.arm ?? d.arm,fingers:d.fingers};
     const family=hunter?"hunter":d.family;
+    if(options.face)extra.face=options.face;
+    if(options.display)extra.display=options.display;
+    if(options.eyeShell)extra.eyeShell=options.eyeShell;
+    if(options.hideStyle)extra.hideStyle=options.hideStyle;
     if(d.feathers && !hunter && options.inheritFeathers !== false)extra.feathers=d.feathers;
+    if(options.supports)extra.supports=options.supports;
     addLand(true,name,family,landmark,habitat,hunter || s.predator,shape,palette,s.walkSpeed/Math.pow(scale,.15),
       s.runSpeed/Math.pow(scale,.18),s.turnRate/Math.sqrt(scale),extra);
   };
