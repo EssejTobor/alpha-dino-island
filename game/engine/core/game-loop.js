@@ -40,8 +40,8 @@ window.DinoIsland.createGameLoop = function (game) {
       const u=e.cutToView?Number(t>=1):t*t*(3-2*t);
       game.player.yaw=e.fromYaw+e.turn*u;game.player.pitch=e.fromPitch+(e.pitch-e.fromPitch)*u;game.placeCamera();
       const x=game.player.x+(e.frameX-game.player.x)*u,z=game.player.z+(e.frameZ-game.player.z)*u;
-      const lift=game.footHeight()-game.park.ground(game.player.x,game.player.z);
-      game.camera.position.set(x,game.park.ground(x,z)+game.S.eye+lift*(1-u),z);game.camera.updateMatrixWorld();
+      const lift=game.footHeight()-game.park.playerGround(game.player.x,game.player.z);
+      game.camera.position.set(x,game.park.playerGround(x,z)+game.S.eye+lift*(1-u),z);game.camera.updateMatrixWorld();
       game.equipment.update(visualDt,game.r.time,{walking:false,aimed:true,phase:"frame"});
       if(t>=1) game.showQuestion();
     }else if(game.r.phase==="question" || game.r.phase==="relay"){

@@ -83,7 +83,7 @@ window.DinoIsland.createEncounterView = function (game) {
     const skull=actor.model.mesh.skeleton.getBoneByName("skull");
     const head=skull?skull.getWorldPosition(new game.T.Vector3()):game.aPoint;
     const scoreView=portraitVisibility(actor,head,game.aPoint,radius);
-    game.testPoint.set(frameX,game.park.ground(frameX,frameZ)+game.S.eye,frameZ);
+    game.testPoint.set(frameX,game.park.playerGround(frameX,frameZ)+game.S.eye,frameZ);
     let cutToView=false;
     const profile=v=>Math.abs(Math.sin(v-actor.yaw))>=.65 && Math.cos(v-actor.yaw)>-.48;
     let bestScore=profile(radial)?scoreView(game.testPoint):-1;
@@ -131,7 +131,7 @@ window.DinoIsland.createEncounterView = function (game) {
     }
     const foregroundPortrait=bestScore<10;
     const focus=game.lookPoint.copy(game.aPoint).lerp(head,.20);
-    const dy=focus.y-game.park.ground(frameX,frameZ)-game.S.eye;
+    const dy=focus.y-game.park.playerGround(frameX,frameZ)-game.S.eye;
     const targetYaw=Math.atan2(frameX-focus.x,frameZ-focus.z)+.085;
     const pitch=game.clamp(Math.atan2(dy,Math.hypot(focus.x-frameX,focus.z-frameZ)),-game.S.maxPitch,game.S.maxPitch);
     const turn=game.angle(targetYaw-game.player.yaw);
@@ -173,7 +173,7 @@ window.DinoIsland.createEncounterView = function (game) {
   }
 
   function facePoint(target){
-    const dx=target.x-game.player.x,dz=target.z-game.player.z,dy=target.y-game.park.ground(game.player.x,game.player.z)-game.S.eye;
+    const dx=target.x-game.player.x,dz=target.z-game.player.z,dy=target.y-game.footHeight()-game.S.eye;
     game.player.yaw=Math.atan2(-dx,-dz);game.player.pitch=game.clamp(Math.atan2(dy,Math.hypot(dx,dz)),-game.S.maxPitch,game.S.maxPitch);placeCamera();
   }
   return {placeCamera, beginAnimal, showMarinePortrait, positionForActor, facePoint};

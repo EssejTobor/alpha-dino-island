@@ -83,7 +83,7 @@ window.DinoIsland.createWorldSession = function (game) {
       streak:data.streak,charms:data.encounters,completed:new Set(data.letters)});
     Object.assign(game.player,data.mode==="foot"?data.player:data.lastSafeFoot);
     game.park.stream(game.player.x,game.player.z);
-    if(!game.r.health || !game.park.walkable(game.player.x,game.player.z,game.S.playerRadius)){
+    if(!game.r.health || game.park.walkingSurface(game.player.x,game.player.z,game.S.playerRadius,-Infinity)===null){
       Object.assign(game.player,game.park.start,{pitch:-.048});game.park.stream(game.player.x,game.player.z);
       if(!game.r.health) game.r.health=game.S.health;
     }

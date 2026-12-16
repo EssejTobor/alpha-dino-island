@@ -16,7 +16,7 @@ window.DinoIsland.createActiveResidents = function (wildlife) {
     if(distance < 13) return true;
     const inFront=(-Math.sin(player.yaw)*dx-Math.cos(player.yaw)*dz)/distance>.38;
     if(!inFront || distance>190) return false;
-    wildlife.probeA.set(player.x,player.piloting?player.y+1.4:wildlife.park.ground(player.x,player.z)+wildlife.S.eye,player.z);
+    wildlife.probeA.set(player.x,player.piloting?player.y+1.4:wildlife.park.playerGround(player.x,player.z)+wildlife.S.eye,player.z);
     wildlife.probeB.set(x,wildlife.park.ground(x,z)+height,z);
     return wildlife.park.clearSight(wildlife.probeA,wildlife.probeB);
   }

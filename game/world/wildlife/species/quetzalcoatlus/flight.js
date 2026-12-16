@@ -79,7 +79,7 @@
       root.rotation.set(-Math.atan(4*Math.cos(2*angle)/radius),Math.PI/2-angle,Math.atan(rate*rate*radius/9.81),"YXZ");
       bird.animate(t,10,"soar",phase);
       if(!discovered.has(key)&&d<62&&d>10&&-dx*Math.sin(p.yaw)-dz*Math.cos(p.yaw)>.86*d){
-        const eye={x:p.x,y:park.ground(p.x,p.z)+1.6,z:p.z};
+        const eye={x:p.x,y:park.playerGround(p.x,p.z)+1.6,z:p.z};
         const elevation=Math.atan2(root.position.y-eye.y,d);
         if(Math.abs(elevation-p.pitch)<.44&&park.clearSight(eye,root.position))discovered.add(key);
       }

@@ -1,16 +1,18 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.21.0"
+version: "0.22.0"
 title: Now
 type: plan
 summary: Jesse likes the current density. New worlds keep that spacing and give land predators a 16% chance.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-16 2:08 AM EST
+updated: 2026-12-16 2:16 AM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
 
 # Version 0.12.0
+
+**Try [crossing a river](#crossing-a-river).** Pick an open bank away from a bridge. Walk or run through the water and up the other side. Try a steep bank and judge how the change in camera height feels.
 
 **December 16 distant calls.** Jesse wanted occasional signs of life in the distance. On foot, listen for the deeper alligator and elephant mix or the synthesized Parasaurolophus call after 23–37 seconds, then roughly every 45–90 seconds. These calls can play anywhere and give no clue to a nearby animal’s location. Offline Chrome playback, mute, pause and resume passed. Try a normal walk to judge how well the calls carry over the wind. The local mix recipe and condensed preview are in `agents-workshop/checks/animal-recordings/`.
 
@@ -140,6 +142,14 @@ These settings describe the December 15 experiment. See the [meadow walk](#more-
 - **Why:** Filling local slots ignores neighbouring animals. An animal just across a boundary can affect the same view.
 - **Done when:** Test seeds 1–30 at camp and on the trail. Suggested sample of ten stops per seed at 30 m intervals from 90 to 360 m inland. Compare actual turns at Beach Base, the Visitor Center and on the walk. Repeat in reverse and at Low and Standard detail. Report gaps where the child cannot answer.
 - **Evidence so far:** The December 15 original had 7.08 estimated sightings on average at those 300 inland stops. After tuning, the same 300 estimates gave 18 empty, 171 singles, 89 pairs and 22 triples. Twenty of 30 seeds had one estimated sighting at camp. None had more than one at camp or after 10 m. Nearest measured start was 34.56 m. Reversing the visits produced identical records. In rendered full turns on Standard and Low, seed 42 showed one dinosaur at camp, 10 m forward and the Visitor Center. Seed 12 showed none there. See stage6.json. These are sample results. A moving animal can change the count.
+
+## Crossing a river
+
+**December 16 playtest.** Jesse wanted to keep exploring without a detour to a bridge. Walkers can now cross inland water, including Heron Lake. The player’s feet stay within 55 cm of the surface even over a deep channel. Beyond the coastline, walking requires a shallow bottom or a deck. The actual riverbed, dry footing for land animals and helicopter exits stay unchanged. [Water play](on-hold.md#water-play) remains on hold.
+
+**Offline Chrome check.** On seed 42, a player crossed Fern River, Willow Channel, Tidegate Estuary and Heron Lake in both directions, jumped and resumed a save in Willow Channel, and used the bridge near camp. Walking and jumping stopped at the ocean off camp and at the channel mouth. The check exposed a tile edge where the camera lost its height. The terrain sampler now uses the last valid cell there.
+
+**Terrain check.** All 120 sampled paths across Fern River on seeds 1–8 allowed passage with scenery and animals excluded. In play, rocks, trees and dinosaurs can still get in the way.
 
 ## Jumping and dinosaur contact
 

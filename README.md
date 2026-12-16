@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.24.1"
+version: "0.25.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-16 2:02 AM EST
+updated: 2026-12-16 2:16 AM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -85,6 +85,8 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 | **Enter** or the **OK** button | Checks the letter and immediately returns you to the game. After a missed rescue, right-click the same animal to try again. |
 | **Esc** or **Pause** | Pauses the game and shows the map. |
 | House button (**Return to Beach**) | Takes you back to the beach. |
+
+To cross a river, keep walking or running toward the opposite bank. You can also wade across Heron Lake and into the shallows along the beach. Deep ocean water stops you.
 
 Walk around dinosaurs. You stop if you run straight into one and slide along its side if you approach at an angle. When **Right-click to heal** appears, you can start a rescue.
 

@@ -6,7 +6,7 @@ window.DinoIsland.createWalking = function (game) {
     feet=null;verticalSpeed=0;airborne=false;safeFoot=null;
   }
   function footHeight(){
-    return feet??game.park.ground(game.player.x,game.player.z);
+    return feet??game.park.playerGround(game.player.x,game.player.z);
   }
   function jump(){
     if(game.r.phase!=="explore" || airborne)return;
@@ -65,7 +65,7 @@ window.DinoIsland.createWalking = function (game) {
     }
     if(feet!==null){
       const {x,z}=game.player;
-      const ground=game.park.ground(x,z);
+      const ground=game.park.playerGround(x,z);
       floor??=game.park.walkingSurface(x,z,game.S.playerRadius,feet)??ground;
       if(floor===ground)safeFoot={x,z};
       feet+=verticalSpeed*dt-.5*game.S.gravity*dt*dt;
