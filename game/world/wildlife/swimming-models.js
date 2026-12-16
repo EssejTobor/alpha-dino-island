@@ -1,16 +1,53 @@
-/* Swimming rigs and shelf routes for the two supplied marine reptiles. */
+/* The world steers the parent. Only its child rig banks, pitches and floats. */
 (() => {
   "use strict";
-  const I=window.DinoIsland;
-  const previous=I.makeCreature;
-  I.makeCreature=function(T,key,variant){
-    if(!I.species[key]?.aquatic)return previous(T,key,variant);
-    if(key==="tylosaurus")return I.makeTylosaurus(T);
-    const native=I.makeWaterwayAnimal?.(T,key);
-    if(native)return native;
+  const I=window.DinoIsland,previous=I.makeCreature;
+  const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
+
+  // Keep the stroke continuous when speed changes. Reset on a timeline seek.
+  function swimCycle(T,model,key,frequency){
+    const spec=I.species[key],{group}=model,stroke=model.animate;
+    const pose=new T.Group();
+    pose.name="Swim posture";
+    pose.add(...group.children.slice());
+    group.add(pose);
+    let last,heading,height,phase,effort,stun,bite,bank,pitch;
+    const motion={};
+    model.animate=function(t,speed,state,offset=0){
+      const dt=t-last,reset=last===undefined || dt<0 || dt>.35;
+      const yaw=group.rotation.y,y=group.position.y;
+      const still=state==="stunned",snap=state==="bite";
+      const effortGoal=still?0:snap?.12:state==="idle"?.32:
+        .32+.68*clamp(speed/spec.walkSpeed,0,1)+.38*clamp((speed-spec.walkSpeed)/(spec.runSpeed-spec.walkSpeed),0,1);
+      if(reset){
+        effort=effortGoal;stun=Number(still);bite=Number(snap);bank=0;pitch=0;
+        phase=offset+t*frequency*(.22+.78*effort)*(1-stun);
+      }else if(dt>0){
+        const follow=1-Math.exp(-dt*5);
+        effort+=(effortGoal-effort)*follow;
+        stun+=(Number(still)-stun)*follow;
+        bite+=(Number(snap)-bite)*(1-Math.exp(-dt*16));
+        phase+=dt*frequency*(.22+.78*effort)*(1-stun);
+        const turn=Math.atan2(Math.sin(yaw-heading),Math.cos(yaw-heading))/dt;
+        bank+=(clamp(-turn*.37,-.22,.22)-bank)*follow;
+        pitch+=(clamp((height-y)/dt*.32,-.065,.065)-pitch)*follow;
+      }
+      heading=yaw;height=y;last=t;
+      const swell=t*1.15+offset;
+      pose.position.y=spec.length*(.004*Math.sin(swell)-.009*stun);
+      pose.rotation.z=bank+.027*Math.sin(phase)*effort+.54*stun;
+      pose.rotation.x=pitch+.017*Math.sin(swell+.5)+.096*stun-.058*bite;
+      motion.phase=phase;motion.effort=effort;motion.stun=stun;motion.bite=bite;motion.bank=bank;
+      stroke(t,speed,state,offset,motion);
+    };
+    const dispose=model.dispose;
+    model.dispose=()=>{group.remove(pose);dispose();};
+    return model;
+  }
+
+  function safariSwimmer(T,key){
     const group=new T.Group(),skin=I.makeSafariSkin(T,key,group);
     group.name=I.species[key].name;
-    const joints=[];
     const moss=key==="mosasaurus";
     // HUD prediction follows the main moving bones. Actual shots test the
     // complete skinned mesh once per trigger press, including eyes and fins.
@@ -32,35 +69,56 @@
       }
       return distance;
     }
-    // Axes are expressed in swim space. Adapt them to each artist's bind frame once.
+    // Rotate about swim-space axes transformed once into each joint's bind frame.
+    const joints=[],rotation=new T.Quaternion();
+    function track(bone,axis,angle){
+      const unit=new T.Vector3(Number(axis==="x"),Number(axis==="y"),Number(axis==="z"));
+      unit.applyQuaternion(bone.getWorldQuaternion(new T.Quaternion()).invert()).normalize();
+      joints.push({bone,unit,angle,rest:bone.quaternion.clone()});
+    }
+    let tail=0;
     for(const bone of skin.bones){
       const n=bone.name;
-      let axis, amplitude, delay=0;
-      if(moss && /^bip_tail/.test(n)){
-        const i=joints.filter(j=>j.tail).length;
-        axis="y";amplitude=.12+i*.013;delay=-i*.51;
-      }else if(moss && /bip_spine/.test(n)){axis="y";amplitude=.028;delay=.7;}
-      else if(moss && /bip_(upperarm|hip)_/.test(n)){
-        axis="z";amplitude=n.includes("_l_")?.095:-.095;delay=n.includes("hip")?-1.4:0;
-      }else if(moss && /bip_jaw/.test(n)){axis="x";amplitude=.045;delay=1.6;}
-      else if(!moss && /Leg|Hand/.test(n)){
-        axis="z";amplitude=n.startsWith("Left")?.30:-.30;delay=n.endsWith("B")?-1.65:0;
-      }else if(!moss && /Tail|Head|Spine/.test(n)){
-        axis="y";amplitude=n==="Tail"?.16:n==="Head"?.07:.045;delay=n==="Tail"?-.9:.4;
-      }else continue;
-      const localAxis=new T.Vector3(Number(axis==="x"),Number(axis==="y"),Number(axis==="z"));
-      localAxis.applyQuaternion(bone.getWorldQuaternion(new T.Quaternion()).invert()).normalize();
-      joints.push({bone,axis:localAxis,rest:bone.quaternion.clone(),amplitude,delay,tail:/bip_tail/.test(n)});
+      if(!moss){
+        // Original Gobkit model, available for comparison in Dinosaur Studio.
+        if(/Leg|Hand/.test(n))track(bone,"z",p=>(n.startsWith("Left")?.30:-.30)*Math.sin(p+(n.endsWith("B")?-1.65:0)));
+        else if(/Tail|Head|Spine/.test(n))track(bone,"y",p=>(n==="Tail"?.16:n==="Head"?.07:.045)*Math.sin(p+(n==="Tail"?-.9:.4)));
+      }else if(/^bip_tail/.test(n)){
+        const i=tail++;
+        track(bone,"y",(p,m)=>(.071+i*.027)*Math.sin(p-i*.66)*m.effort-m.bank*.18);
+      }else if(/bip_spine/.test(n)){
+        track(bone,"y",(p,m)=>.018*Math.sin(p+.65)*m.effort-m.bank*.13);
+      }else if(/bip_neck/.test(n)){
+        track(bone,"y",(p,m)=>-.042*Math.sin(p+.65)*m.effort-m.bank*.2);
+      }else if(/bip_head/.test(n)){
+        track(bone,"x",(p,m)=>.016*Math.sin(p*.62)-m.bite*.095);
+      }else if(/bip_(upperarm|hip|lowerarm|knee)_/.test(n)){
+        const side=n.includes("_l_")?1:-1,distal=/lowerarm|knee/.test(n);
+        const delay=(/hip|knee/.test(n)?1.27:0)+(distal?.5:0);
+        track(bone,"z",(p,m)=>side*((distal?.073:.15)*Math.sin(p-delay)*m.effort+.078-.17*m.stun)+m.bank*.38);
+      }else if(/bip_jaw/.test(n)){
+        // Supplied bind pose has an open mouth. Cruise with the lower jaw raised.
+        track(bone,"x",(p,m)=>-.435+.029*Math.sin(p*.58)+.48*m.bite+.11*m.stun);
+      }
     }
-    const rotation=new T.Quaternion();
-    function animate(t,speed,state,offset){
-      const phase=t*(moss?1.9:2.5)+offset;
+    function animate(t,speed,state,offset=0,motion){
+      const phase=motion?.phase??t*2.5+offset;
       for(const j of joints){
-        const angle=Math.sin(phase+j.delay)*j.amplitude*(state==="retreat"?1.6:1);
-        j.bone.quaternion.copy(j.rest).multiply(rotation.setFromAxisAngle(j.axis,angle));
+        j.bone.quaternion.copy(j.rest).multiply(rotation.setFromAxisAngle(j.unit,j.angle(phase,motion)));
       }
     }
     return {group,mesh:skin.mesh,animate,previewHit,dispose:skin.dispose};
-  };
+  }
 
+  I.makeReferencePlesiosaurus=T=>safariSwimmer(T,"plesiosaurus");
+  I.makeCreature=function(T,key,variant){
+    if(!I.species[key]?.aquatic)return previous(T,key,variant);
+    if(key==="tylosaurus"){
+      const model=I.makeTylosaurus(T),clip=model.animate;
+      model.animate=(t,speed,state,offset,motion)=>clip(motion.phase,speed,"swim",0);
+      return swimCycle(T,model,key,1);
+    }
+    const native=I.makeWaterwayAnimal(T,key,variant);
+    return native?swimCycle(T,native,key,I.waterwayBuilds[key].beat):swimCycle(T,safariSwimmer(T,key),key,2.13);
+  };
 })();

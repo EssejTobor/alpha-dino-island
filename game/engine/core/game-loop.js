@@ -53,6 +53,7 @@ window.DinoIsland.createGameLoop = function (game) {
   function loop(now){
     const dt=Math.max(0,(now-game.last)/1000);game.last=now;game.rafCount++;
     if(document.body.dataset.phase==="error") return;
+    if(game.r.phase==="editor"){requestAnimationFrame(loop);return;}
     if(!document.hidden && game.r.phase!=="paused" && game.r.phase!=="over") frame(Math.min(dt,.5),Math.min(dt,.12));
     game.renderView();requestAnimationFrame(loop);
   }

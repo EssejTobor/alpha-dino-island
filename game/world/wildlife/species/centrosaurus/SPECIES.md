@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-species-centrosaurus
-version: "0.1.1"
+version: "0.2.0"
 title: Centrosaurus
 type: reference
 summary: Centrosaurus in the playable island, including its habitat, movement, interactions and model.
 created: 2026-12-08 10:40 PM EST
-updated: 2026-12-08 11:22 PM EST
+updated: 2026-12-15 8:34 PM EST
 tags: [species]
 related: [alpha-dino-island-world-wildlife-standards]
 ---
@@ -15,7 +15,7 @@ related: [alpha-dino-island-world-wildlife-standards]
 ## Who it is
 
 - Display name: Centrosaurus.
-- Pronunciation: the current game has no pronunciation entry.
+- The [field guide](field-guide.js) gives a pronunciation, facts to read aloud and sources. Dinosaur Studio shows this guide separately from the game measurements below.
 - First letter: C.
 - Fossil-based animal.
 

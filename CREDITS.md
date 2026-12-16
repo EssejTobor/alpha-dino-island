@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-credits
-version: "0.1.1"
+version: "0.2.0"
 title: Alpha Dino Island asset credits
 type: credits
 summary: The artists, source models, licences and adaptations used by the game.
 created: 2026-12-08 10:35 PM EST
-updated: 2026-12-08 11:22 PM EST
+updated: 2026-12-15 8:53 PM EST
 tags: [credits, models, licences]
 related: [alpha-dino-island-readme]
 ---
@@ -14,9 +14,11 @@ related: [alpha-dino-island-readme]
 
 The rigs, mesh shapes and skin patterns of the 28 fossil-based dinosaurs were made for this game. The park architecture, climate and vegetation, helicopter, gauntlet, sound synthesis, interface and reserve insignia are original procedural work. The font stack uses fonts already installed on the player's computer.
 
-The creature shapes use the Natural History Museum’s reconstructions as proportion and silhouette references. The models have game-specific coloration and animation. The Velociraptor is feathered, the Spinosaurus has a long snout and deep tail, and the Brachiosaurus has high forequarters. [Natural History Museum Dino Directory](https://www.nhm.ac.uk/discover/dino-directory.html)
+The creature shapes use the Natural History Museum’s reconstructions as proportion and silhouette references. The models have game-specific coloration and animation. The original island Velociraptor study is feathered, the Spinosaurus has a long snout and deep tail, and the Brachiosaurus has high forequarters. [Natural History Museum Dino Directory](https://www.nhm.ac.uk/discover/dino-directory.html)
 
 The expansion adds 20 fossil-based animals and two fictional creatures from the Jurassic World films. The crests, frills, skulls, tail shapes and armor of the real dinosaurs reference the institutions cited below. Color, soft tissue and specific movements are reconstructions for this park. Xenoceratops has diagnostic fossil frill material. Its complete body is reconstructed.
+
+The December 15 working studies add original procedural skin and feather shading, detail levels and movement for island rigs. Supplied close models for Tyrannosaurus rex, Velociraptor, Brachiosaurus and Triceratops keep the artwork credited below. Their island animation and distant shapes can differ from the supplied files. Each real animal’s field guide lists its educational sources.
 
 ## Supplied Jurassic World models
 
@@ -44,7 +46,7 @@ The close Allosaurus uses **Allosaurus RIGGED** by Noa Seller under CC BY 4.0. T
 
 **Mosasaurus** uses the supplied 22,964-triangle skinned model by lukiethewesly13. The island repacks the mesh and texture and animates the original joints for swimming. [Original model](https://sketchfab.com/3d-models/mosasaurus-fe0c25c4ed4e4d4aa05312121e2f68df) · [Creator](https://sketchfab.com/lukiethewesly) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-**Plesiosaurus** uses Gobkit’s supplied 644-triangle model by Alsomind. The island reorients and scales its 16-joint skeleton and adds a flipper stroke. [Source GLB](https://gobkit.com/freebies/dino/Plesiosaurus.glb) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+**Plesiosaurus** in the working copy uses an original island mesh, neck, flippers and swimming motion. Dinosaur Studio retains Gobkit’s supplied 644-triangle model by Alsomind for comparison, with its 16-joint skeleton reoriented and scaled and a flipper stroke added. [Source GLB](https://gobkit.com/freebies/dino/Plesiosaurus.glb) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## Submarine
 

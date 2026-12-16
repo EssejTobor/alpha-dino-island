@@ -64,6 +64,10 @@
     }
     // Rows contain a centre, two cross-section radii and the binding joint.
     tube(rows, paint, sides=14, divisions=3, exponent=1, axial=false) {
+      if(this.distant){
+        sides=Math.max(5,Math.round(sides*.63));
+        divisions=Math.max(1,Math.floor(divisions*.6));
+      }
       const rings=(rows.length-1)*divisions, start=this.positions.length/3;
       const centers=[];
       for (let k=0;k<=rings;k++) {
@@ -96,7 +100,13 @@
           this.vertex(x,y,z,col,p[5],distance*texels,side/sides*Math.max(1,Math.round(Math.PI*(p[3]+p[4])*texels)));
         }
         this.seams.push([start+k*(sides+1),start+k*(sides+1)+sides]);
-        if (k===rings) break;
+        if (k===rings) {
+          const rim=start+k*(sides+1),first=centers[0];
+          const center=this.vertex(...p.slice(0,3),this.colors.slice(rim*3,rim*3+3),p[5],0,0);
+          const base=this.vertex(...first.slice(0,3),this.colors.slice(start*3,start*3+3),first[5],0,0);
+          for(let i=0;i<sides;i++)this.indices.push(center,rim+i,rim+i+1,base,start+i+1,start+i);
+          break;
+        }
         for (let j=0;j<sides;j++) {
           const a=start+k*(sides+1)+j,b=a+sides+1;
           this.indices.push(a,a+1,b, a+1,b+1,b);
@@ -104,6 +114,7 @@
       }
     }
     oval(x,y,z,rx,ry,rz,bone,paint,tilt=0,sides=12,rings=8) {
+      if(this.distant){sides=Math.max(6,Math.round(sides*.57));rings=Math.max(4,Math.round(rings*.6));}
       const start=this.positions.length/3, ca=Math.cos(tilt),sa=Math.sin(tilt);
       for (let j=0;j<=rings;j++) {
         const lat=(j/rings-.5)*Math.PI, h=Math.sin(lat),r=Math.max(.0001,Math.cos(lat));
@@ -149,6 +160,7 @@
         }
       }
       g.computeBoundingBox(); g.computeBoundingSphere();
+      island.addEyelids(this,g);
       return g;
     }
   }
@@ -175,12 +187,7 @@
   function horn(s,bone,coords,tone=0xd5c19a,tip=0x746858,sides=10) {
     s.tube(rowsWithBone(coords,bone),t=>tint(tone,tip,smooth(.45,1,t)*.9),sides,2);
   }
-  function eye(s,bone,side,x,y,z,rx,ry,rz,pal) {
-    s.oval(side*x,y,z,rx,ry*1.18,rz*1.23,bone,tint(pal[3],0x302c25,.60),-.13,14,7);
-    s.oval(side*(x+rx*.64),y+.02*ry,z,rx*.67,ry*.83,rz*.78,bone,0xcf9a40,0,14,7);
-    s.oval(side*(x+rx*1.11),y,z+.05*rz,rx*.36,ry*.62,rz*.38,bone,0x262723,0,12,7);
-    s.oval(side*(x+rx*1.41),y+.24*ry,z+.17*rz,rx*.08,ry*.145,rz*.105,bone,0xfff1bc,0,8,5);
-  }
+  const eye=island.sculptEye;
 
   function makeLeg(s,d,rig,side,front) {
     const predator=d.biped || d.family==="delta" && !front, pillar=d.family==="sauropod", agile=d.sickle;
@@ -210,7 +217,8 @@
       [mix(kneeX,hockX,.46),mix(kneeY,hockY,.42),mix(kneeZ,hockZ,.40),thick*.62,thick*.71,knee],
       [hockX,hockY,hockZ,thick*(predator?.33:.49),thick*(predator?.37:.58),hock],
       [mix(hockX,ballX,.58),mix(hockY,ballY,.53),mix(hockZ,ballZ,.50),thick*(predator?.25:.49),thick*(predator?.28:.48),hock],
-      [ballX,ballY,ballZ,thick*(predator?.37:.58),thick*(predator?.42:.64),ball]
+      ...(predator||outerArm ? [[ballX,ballY,ballZ,thick*(predator?.37:.58),thick*(predator?.42:.64),ball]] :
+        island.footSections(ballX,ballY,ballZ,thick,ball,pillar,front))
     ],legPaint,16,3);
     s.haunches.push({start,end:s.positions.length/3,h,d});
     s.hide=0;
@@ -239,12 +247,10 @@
         [hockX,h*.123,mix(hockZ,ballZ,.54)-h*.060,.001,.001]],c[2],0x5a4c38,8);
     } else {
       const wide=thick*(pillar?.64:.67),toeDepth=wide*(pillar?1.05:1.17);
-      s.oval(ballX,ballY*.64,ballZ+wide*.17,wide,ballY*.65,toeDepth,ball,tint(c[1],c[3],.32),0,14,8);
-      const knuckle=d.family==="delta"&&front;
-      const count=knuckle?4:pillar?(front?1:3):3;
-      for (let n=0;n<count;n++) {
-        const toe=count===1 ? -side*.50 : n-(count-1)/2;
-        if(knuckle){
+      if(outerArm){
+        s.oval(ballX,ballY*.64,ballZ+wide*.17,wide,ballY*.65,toeDepth,ball,tint(c[1],c[3],.32),0,14,8);
+        for (let n=0;n<4;n++) {
+          const toe=n-1.5;
           const ex=ballX+toe*wide*.63,ez=ballZ+toeDepth*(1.71-.25*Math.abs(toe));
           s.tube(rowsWithBone([[ballX+toe*wide*.36,ballY*.85,ballZ+wide*.23,wide*.28,wide*.33],
             [mix(ballX,ex,.75),ballY*.80,mix(ballZ,ez,.65),wide*.26,wide*.28],
@@ -253,8 +259,10 @@
           horn(s,ball,[[ex,ballY*.23,ez-wide*.10,wide*.13,wide*.12],
             [ex+toe*wide*.02,ballY*.235,ez-wide*.29,wide*.073,wide*.076],
             [ex+toe*wide*.03,ballY*.43,ez-wide*.39,.001,.001]],0x9d9377,0x544f44,8);
-        } else s.oval(ballX+toe*wide*.53,ballY*.43,ballZ+toeDepth*(.88-.14*Math.abs(toe)),
-          wide*(pillar?.20:.25),ballY*.31,toeDepth*.35,ball,0xab9c79,.24,9,6);
+        }
+      }else{
+        const count=front&&d.family==="duckbill"?0:pillar&&front?1:d.family==="frill"&&!front?4:3;
+        island.footNails(s,ballX,ballY,ballZ,thick,ball,pillar,front,side,count);
       }
       if(front && d.landmark==="thumb spike") {
         const bx=ballX-side*wide*.58,by=ballY*.83,bz=ballZ+wide*.48;
@@ -267,14 +275,7 @@
     return {hip,knee,hock,ball,h,x,z,ballX,ballY,ballZ,front,side};
   }
 
-  function plume(s,bone,base,tip,width,flat,tones) {
-    const rows=[];
-    for (const [t,size] of [[0,.04],[.20,.67],[.45,1],[.69,.85],[.88,.48],[1,.018]]) {
-      rows.push([mix(base[0],tip[0],t),mix(base[1],tip[1],t)+width*.16*Math.sin(t*Math.PI),
-        mix(base[2],tip[2],t),width*flat[0]*size,width*flat[1]*size,bone]);
-    }
-    s.tube(rows,(t,u,v)=>tint(tint(tones[0],tones[1],smooth(.3,1,t)),tones[2],smooth(.79,.99,Math.abs(u))*.46),8,1);
-  }
+  const plume=island.featherBuilder(tint);
   function forearm(s,d,r,side){
     const p=d.pigments,delta=d.family==="delta",wing=d.feathers==="wing",small=d.family==="smallbeak";
     const length=d.hipHeight*d.arm, h=d.shoulder, z=d.trunk*(delta?.505:.33);
@@ -315,7 +316,7 @@
         const t=j/(count-1),b=[mix(elbow[0],palm[0],t),mix(elbow[1],palm[1],t),mix(elbow[2],palm[2],t)];
         const end=[b[0]+side*length*(.055+.13*t),b[1]-length*(.07+.11*t),
           b[2]-length*(.29+.49*t)];
-        plume(s,t<.5?lower:hand,b,end,length*.069,[.16,1],tones);
+        plume(s,t<.5?lower:hand,b,end,length*.058,[.16,1],tones);
         if(j<10) plume(s,t<.5?lower:hand,[b[0]+side*length*.012,b[1]+length*.023,b[2]+length*.014],
           [mix(b[0],end[0],.66)+side*length*.02,mix(b[1],end[1],.64),mix(b[2],end[2],.68)],
           length*.051,[.21,1],[p[1],p[2],p[4]]);
@@ -328,36 +329,6 @@
         [bx+side*(thick*.53+len*.67),by+len*.68,bz-len,.001,.001]],0x9caa9d,0x767d72,7);
     }
     return {upper,lower,hand,side};
-  }
-  function makeSkinTexture(T) {
-    // Tiled cellular height field gives the surface shallow, irregular pebbles.
-    const n=128,cells=14,features=[],albedo=new Uint8Array(n*n*4),height=new Uint8Array(n*n*4);
-    const rand=(x,y)=>{const v=Math.sin(x*91.23+y*37.11+4.7)*19493.13;return v-Math.floor(v);};
-    for (let j=0;j<cells;j++) for (let i=0;i<cells;i++)
-      features.push([.18+.64*rand(i,j),.17+.66*rand(i+41,j-29)]);
-    for (let y=0;y<n;y++) for (let x=0;x<n;x++) {
-      const fx=x/n*cells,fy=y/n*cells, ix=Math.floor(fx),iy=Math.floor(fy);
-      let nearest=4,next=5;
-      for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++) {
-        const xx=ix+dx,yy=iy+dy,point=features[((yy+cells)%cells)*cells+(xx+cells)%cells];
-        const distance=(xx+point[0]-fx)**2+(yy+point[1]-fy)**2;
-        if (distance<nearest) {next=nearest;nearest=distance;} else if(distance<next) next=distance;
-      }
-      const edge=smooth(.025,.38,Math.sqrt(next)-Math.sqrt(nearest));
-      const p=(x+y*n)*4;
-      const mottling=6*Math.sin(tau*x/n*2+.6*Math.sin(tau*y/n*3))+4*Math.sin(tau*(x+y)/n*3);
-      const m=207+35*edge+9*rand(x,y)+mottling,b=67+120*edge+32*rand(y+12,x);
-      for (let k=0;k<3;k++) {albedo[p+k]=m;height[p+k]=b;}
-      albedo[p+3]=height[p+3]=255;
-    }
-    function texture(bytes) {
-      const t=new T.DataTexture(bytes,n,n,T.RGBAFormat);
-      t.wrapS=t.wrapT=T.RepeatWrapping; t.magFilter=T.LinearFilter;
-      t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;
-      return t;
-    }
-    const color=texture(albedo); color.colorSpace=T.SRGBColorSpace;
-    return {color,bump:texture(height)};
   }
   const angleOf=a=>Math.atan2(Math.sin(a),Math.cos(a));
   function groundContacts(T,bones,rig) {
@@ -373,7 +344,7 @@
       soleRot.setFromEuler(angles.set(pitch,yaw,roll,"YXZ"));
       ankle.copy(bones[l.ball].position).applyQuaternion(soleRot).multiplyScalar(-1);
       ankle.x+=x;ankle.y+=y;ankle.z+=z;
-      const max=(a+b)*.997,flat=(ankle.x-l.x)**2+(ankle.z-l.z)**2;
+      const max=(a+b)*.997,flat=(ankle.x-hip.position.x)**2+(ankle.z-hip.position.z)**2;
       hip.position.y=Math.min(hipY,ankle.y+Math.sqrt(Math.max(0,max*max-flat)));
       axis.subVectors(ankle,hip.position);
       const dist=clamp(axis.length(),Math.abs(a-b)+.00001,max);axis.normalize();
@@ -387,32 +358,6 @@
     }
     return {feet,solve};
   }
-  function fieldMarks(material,d,tone) {
-    // Shader-space detail follows unposed skin coordinates through each joint.
-    material.onBeforeCompile=shader=>{
-      shader.uniforms.markSettings={value:{x:d.width,y:d.bands,z:tone*2.7,
-        w:d.family==="armor"||d.family==="sauropod"||d.family==="frill"?.75:.20}};
-      shader.uniforms.markStrength={value:d.family==="alpha"?.27:d.family==="delta"?.51:1};
-      shader.vertexShader=shader.vertexShader.replace("#include <common>",
-        "#include <common>\nattribute float hideWeight; varying float pigmentMask; varying vec3 pigmentPoint;")
-        .replace("#include <begin_vertex>","#include <begin_vertex>\npigmentMask=hideWeight; pigmentPoint=position;");
-      shader.fragmentShader=shader.fragmentShader.replace("#include <common>",
-        "#include <common>\nuniform vec4 markSettings; uniform float markStrength; varying float pigmentMask; varying vec3 pigmentPoint;")
-        .replace("#include <color_fragment>",[
-          "#include <color_fragment>",
-          "vec3 pt=pigmentPoint/markSettings.x;",
-          "float phase=pt.z*(2.1+.39*markSettings.y)+pt.y*1.36+1.28*sin(pt.y*1.98+pt.z*.72+markSettings.z);",
-          "float bars=sin(phase+.38*sin(phase*1.74));",
-          "float spots=sin(pt.z*3.72+.84*cos(pt.y*2.89))*cos(pt.y*2.84+.87*sin(pt.z*2.23));",
-          "float field=mix(bars,spots,markSettings.w);",
-          "float torn=.39+.61*smoothstep(-.71,.67,cos(pt.y*2.19-pt.z*1.29+.38*sin(pt.z*3.0)));",
-          "float mask=pigmentMask*torn*markStrength;",
-          "diffuseColor.rgb*=mix(vec3(1.),vec3(.37,.44,.40),mask*smoothstep(.18,.70,field)*.83);",
-          "diffuseColor.rgb+=vec3(.048,.044,.030)*mask*smoothstep(-.31,-.04,field)*(1.-smoothstep(.01,.25,field));"
-        ].join("\n"));
-    };
-    material.customProgramCacheKey=()=>"expedition-dermis";
-  }
   function skeletonProfile(spec) {
     const d={...spec};
     const {tail:t,hipHeight:h,width:w,depth:r,trunk:b,shoulder:c,headZ:z,headY:y,tipY}=d;
@@ -421,7 +366,7 @@
     d.hip=[-b*.21,h,w*.70];d.fore=[b*.33,c,w*(low?.72:.67)];
     d.neck=neck; d.skull=[z,y,d.headLength,d.headWidth,d.headDepth];
     d.tailLength=t;d.tail=[-b*.48,-t*.56,-t*.79];
-    const neckMid=mix(neck,z,.53),neckArch=longNeck?(d.landmark==="arched neck"?.27:.11):d.family==="duckbill"?-.09:0;
+    const neckMid=mix(neck,z,.53),neckArch=longNeck?(d.neckCurve??(d.landmark==="arched neck"?.27:.11)):d.family==="duckbill"?-.09:0;
     const neckMidY=mix(c,y,d.family==="bird"?.36:.49)+neckArch*r;
     const rump=-b*.50;
     d.outline=[
@@ -490,12 +435,15 @@
       s.oval(side*w*.64,y-h*.23,z+l*.638,w*.031,h*.079,l*.037,rig.skull,0x493c31,-.12,9,5);
     }
     if(d.landmark==="swept crest") {
-      crest([[0,.67,.39,.48,.53],[0,.99,.33,.55,.54],[0,1.34,.17,.47,.49],
+      s.hide=.42;
+      crest([[0,.13,.32,.53,.42],[0,.64,.338,.59,.55],[0,.99,.30,.55,.54],[0,1.34,.17,.47,.49],
         [0,1.66,-.10,.36,.39],[0,1.92,-.44,.31,.31],[0,2.06,-.76,.28,.27],
         [0,2.06,-.98,.22,.22],[0,2.01,-1.05,.04,.05]],d.accent,pal[2],20);
-      for (const side of [-1,1]) crest([[side*.28,.94,.32,.12,.10],[side*.32,1.36,.12,.096,.10],
-        [side*.23,1.72,-.17,.07,.073],[side*.18,1.94,-.48,.066,.063],[side*.12,2.06,-.83,.025,.03]],
-        0xdec58c,d.accent,8);
+      s.hide=.06;
+      for (const side of [-1,1]) crest([[side*.32,.61,.34,.095,.12],[side*.47,.94,.31,.12,.10],[side*.431,1.36,.12,.096,.10],
+        [side*.337,1.72,-.17,.08,.081],[side*.30,1.94,-.48,.066,.063],[side*.243,2.06,-.83,.025,.03]],
+        0xf8cc73,d.accent,10);
+      s.hide=0;
     } else if(d.landmark==="hatchet crest") {
       // A tall, thin blade projects forward. A separate caudal prong gives
       // Lambeosaurus a broken profile next to the tubular Parasaurolophus.
@@ -689,11 +637,20 @@
     if(!frill) return;
     const frillWidth=w*(curl?1.46:1.62),frillHeight=h*(curl?2.18:2.22),tilt=curl?-.64:-.55,
       fz=z-l*.105,fy=y+h*.83,ca=Math.cos(tilt),sa=Math.sin(tilt);
+    s.hide=.41;
     s.oval(0,fy,fz,frillWidth,frillHeight,l*.116,r.skull,
-      (t,c,v,x,yy,zz)=>{
-        const mottling=.5+.5*Math.sin(x/frillWidth*8.5+yy/h*2.4);
-        return tint(tint(p[2],d.accent,.53+.29*mottling),p[4],smooth(.50,.93,t)*.22);
-      },tilt,28,15);
+      (t,c,shade,x,yy,zz)=>{
+        const u=Math.abs(x/frillWidth),v=((yy-fy)*ca+(zz-fz)*sa)/frillHeight;
+        const radius=Math.hypot(u,v),angle=Math.atan2(u,v+.29);
+        const rib=.5+.5*Math.sin(angle*26+1.72*Math.sin(radius*7.4));
+        const disc=Math.hypot((u-.45)/.29,(v-.47)/.30);
+        const border=smooth(.775,.96,radius+.032*rib);
+        let col=tint(p[2],d.accent,(.43+.49*rib)*smooth(.21,.74,radius+.29));
+        col=tint(col,p[4],smooth(1.10,.83,disc));
+        col=tint(col,d.frillEye||p[3],smooth(.82,.36,disc));
+        return tint(col,d.frillEdge||p[3],border);
+      },tilt,52,30);
+    s.hide=.21;
     for(let i=0;i<=10;i++){
       const angle=mix(-1.47,1.47,i/10),sx=Math.sin(angle),up=Math.cos(angle);
       const x=frillWidth*sx,yy=fy+frillHeight*up*ca,zz=fz+frillHeight*up*sa;
@@ -705,28 +662,30 @@
         [x+sx*reach*(curl?.42:.61),yy+up*reach*(curl?.79:1),zz+(curl?.66:-.65)*reach,.001,.001]],
         tint(d.accent,p[4],.34),0xd3c19b,11);
     }
-    crest([[0,.47,.61,.43,.42],[0,.85,.63,.40,.39],[0,1.31,.67,.30,.31],
+    crest([[0,.37,.61,.43,.42],[0,.85,.63,.40,.39],[0,1.31,.67,.30,.31],
       [0,curl?1.88:1.57,.67,.16,.14],[0,curl?2.14:1.76,.66,.016,.022]],
-      d.accent,0xd9c29a,14);
+      tint(p[2],d.accent,.43),0xe4c28a,16);
     for(const side of [-1,1]) crest([[side*.73,.53,.34,.26,.25],[side*.91,.78,.36,.21,.20],
       [side*1.03,.96,.40,.13,.13],[side*1.10,1.09,.435,.018,.018]],p[2],p[4],11);
   }
   function backArmor(s,d,r) {
+    s.hide=.36;
     const p=d.pigments,steg=d.family==="spike";
     if(steg){
       // Blades transition from flatter dorsal plates to the long paired
       // defensive spines of the hindquarters and tail.
       for(let n=0;n<11;n++){
-        const u=n/10,z=mix(d.trunk*.55,-d.tailLength*.94,u),[y,w,h]=outlineAt(d,z),bone=r.spine(z);
+        const u=n/10,z=mix(d.trunk*.55,-d.tailLength*.94,u),[y,w,h]=outlineAt(d,z),bone=island.spineWeight(d,r,z);
         for(const side of [-1,1]){
-          const spike=n>=4,baseX=side*w*(spike?.30:.18),baseY=y+h*(spike?.86:.96);
-          const length=d.depth*(spike?1.27+.43*Math.sin(u*Math.PI):.71+.46*u);
+          const spike=n>=4,baseX=side*w*(spike?.29:.18),baseY=y+h*(spike?.73:.83);
+          const length=d.depth*(spike?.95+.39*Math.sin(u*Math.PI):.59+.46*u);
+          const lean=smooth(.38,1,u);
           const root=d.width*(spike?.123:.075),deep=d.width*(spike?.20:.31)*(1.2-.29*u);
           horn(s,bone,[[baseX,baseY,z,root,deep],
             [baseX+side*length*.077,baseY+length*.24,z-length*.068,root*1.09,deep*(spike?.80:1.17)],
-            [baseX+side*length*(spike?.28:.14),baseY+length*.64,z-length*(spike?.34:.15),root*.55,deep*.61],
-            [baseX+side*length*(spike?.48:.23),baseY+length*(spike?.83:.97),z-length*(spike?.78:.40),.001,.001]],
-            tint(p[2],d.accent,.45),0xd1ad76,11);
+            [baseX+side*length*(spike?.26:.14),baseY+length*(.64-.27*lean),z-length*(spike?.34+.24*lean:.15),root*.55,deep*.61],
+            [baseX+side*length*(spike?.43+.15*lean:.23),baseY+length*(spike?.92-.55*lean:.93),z-length*(spike?.54+.54*lean:.40),.001,.001]],
+            tint(p[2],d.accent,spike?.54:.91),spike?0xf0ce8b:0x452a29,15);
         }
       }
       for(const side of [-1,1]){
@@ -739,22 +698,32 @@
       return;
     }
     for(let n=0;n<14;n++){
-      const u=n/13,z=mix(d.trunk*.59,-d.tailLength*.78,u),[y,w,h]=outlineAt(d,z),bone=r.spine(z);
+      const u=n/13,z=mix(d.trunk*.59,-d.tailLength*.78,u),[y,w,h]=outlineAt(d,z),bone=island.spineWeight(d,r,z);
       for(const side of [-1,1]) for(const row of [0,1,2]){
-        const theta=.24+row*.51,x=side*w*Math.sin(theta),yy=y+h*Math.cos(theta),radius=d.width*(.151-.024*u);
-        const lateral=row===2,tail=u>.60,size=(lateral&&tail?2.4:lateral?1.59:1)*(1-.31*u);
-        horn(s,bone,[[x*.98,yy,z,radius*1.05,radius*1.23],
-          [x+side*radius*size*(lateral?.46:.13),yy+radius*size*.54,z-radius*.12,radius*.85,radius*1.04],
-          [x+side*radius*size*(lateral?1.48:.31),yy+radius*size*.99,z-radius*size*.96,.001,.001]],
-          tint(d.accent,p[2],.46),tint(p[4],0xd6c3a2,.38),9);
+        if(row===2&&u>.85)continue;
+        const theta=.22+row*.535,x=side*w*Math.sin(theta),yy=y+h*Math.cos(theta);
+        const lateral=row===2,tail=u>.58;
+        const radius=Math.min(w*.41,d.width*.18)*(1+.12*Math.cos(n*5.2+row*2));
+        const size=lateral?(tail?2.15:1.94):1.04;
+        const tone=tint(p[2],d.accent,.23+.15*Math.sin(n*.9+row));
+        // Embed each basal plate into its supporting segment. The keel tapers
+        // towards the tail, with longer, outward-directed spines on the flanks.
+        s.oval(x*.94,yy-.36*radius,z,radius*1.22,radius*.89,radius*1.55,bone,
+          (t,c,v)=>tint(tone,p[3],.57*smooth(.36,-.63,v)),0,11,7);
+        horn(s,bone,[[x*.93,yy-radius*.41,z,radius*1.09,radius*1.29],
+          [x+side*radius*size*(lateral?.39:.10),yy+radius*size*.42,z-radius*.23,radius*.75,radius*.89],
+          [x+side*radius*size*(lateral?1.23:.21),yy+radius*size*.81,z-radius*size*1.2,.001,.001]],
+          tone,tint(p[4],0xf8cf91,.64),10);
       }
     }
     const z=-d.tailLength*.933,[y]=outlineAt(d,z),bone=r.tail[2];
     for(const side of [-1,1]) s.oval(side*d.width*.173,y,z,d.width*.318,d.depth*.235,d.tailLength*.110,
-      bone,tint(d.accent,p[2],side===1?.48:.59),.05,16,9);
+      bone,(t,c,v)=>tint(p[3],d.accent,.37+.23*v+.12*c),.05,24,14);
+    s.hide=0;
   }
   function filamentCoat(s,d,r) {
-    const heavy=d.feathers==="coat",rows=heavy?100:41,around=heavy?23:11,p=d.pigments;
+    const heavy=d.feathers==="coat",rows=s.distant?(heavy?42:22):heavy?135:62,
+      around=s.distant?(heavy?12:7):heavy?30:15,p=d.pigments;
     // Small overlapping tufts follow the skin's local normal. Staggering
     // their roots and angles prevents the long rows from reading as armor.
     const hash=(x,y)=>{const n=Math.sin(x*89.42+y*163.13)*19783.5;return n-Math.floor(n);};
@@ -762,10 +731,13 @@
     for(let i=0;i<rows;i++) for(let j=0;j<around;j++){
       const n=hash(i+1,j+2),m=hash(i+72,j+21),u=(i+.080+.74*n)/rows,z=mix(tail,end,u);
       const theta=mix(heavy?-1.91:-1.27,heavy?1.91:1.27,(j+.13+.74*m)/around);
-      const sn=Math.sin(theta),cs=Math.cos(theta),[cy,w,h]=outlineAt(d,z),bone=r.spine(z);
-      const width=Math.min(w,d.width)*(heavy?.052:.073)*(.63+.52*n),length=d.width*(heavy?.33:.21)*(.59+.62*m);
+      const sn=Math.sin(theta),cs=Math.cos(theta),[cy,w,h]=outlineAt(d,z),bone=island.spineWeight(d,r,z);
+      const width=Math.min(w,d.width)*(heavy?.084:.107)*(.68+.62*n),
+        length=d.width*(heavy?.37:.24)*(.67+.66*m);
       const x=w*sn*.982,y=cy+h*cs*.984,raise=length*(.19+.26*n),drift=(m-.5)*length*.36;
-      const root=tint(p[2],p[1],.18+.26*n),tip=tint(root,n>.67?p[4]:p[3],.12+.14*m);
+      const shoulder=Math.cos(z*5.7/d.width+.91*cs+Math.sin(u*8));
+      const root=tint(p[2],p[1],.16+.23*n+.24*(1-cs));
+      const tip=tint(root,shoulder>.54?p[4]:p[3],.22+.36*m);
       const a=s.vertex(x-cs*width,y+sn*width,z,root,bone,0,0);
       const b=s.vertex(x+cs*width,y-sn*width,z,root,bone,1,0);
       const ridge=s.vertex(x+sn*raise*.75+cs*drift*.28,y+cs*raise*.75-sn*drift*.28,z-length*.38,
@@ -777,10 +749,20 @@
   function plumage(s,d,r){
     const p=d.pigments,tex=[p[2],p[3],d.accent||p[4]];
     filamentCoat(s,d,r);
+    if(d.feathers==="coat"){
+      // Shorter overlapping vanes at the nape change the profile in motion.
+      for(const side of [-1,1])for(let i=0;i<(s.distant?6:15);i++){
+        const u=i/(s.distant?6:15),z=mix(d.neck,d.headZ,u),[y,w,h]=outlineAt(d,z);
+        const len=d.width*(.38+.12*Math.cos(15*u));
+        const bone=island.spineWeight(d,r,z);
+        plume(s,bone,[side*w*.53,y+h*.61,z],
+          [side*(w+.054),y+h*.89+len*.41,z-len],d.width*.119,[.32,1],tex);
+      }
+    }
     if(d.feathers==="wing"){
       for (const side of [-1,1]) for(let j=0;j<10;j++){
         const t=j/9,z=mix(-d.tailLength*.66,-d.tailLength*.985,t),[y,w]=outlineAt(d,z),l=d.width*(.48+.50*t);
-        plume(s,r.spine(z),[side*w*.54,y,z],[side*(w*.65+l*(.41+.43*t)),y+l*.09,z-l*1.95],
+        plume(s,island.spineWeight(d,r,z),[side*w*.54,y,z],[side*(w*.65+l*(.41+.43*t)),y+l*.09,z-l*1.95],
           l*.23,[1,.31],tex);
       }
     }
@@ -796,7 +778,8 @@
     for (let i=0;i<20;i++) {
       const z=mix(-d.tailLength*.53,d.trunk*.54,i/19),[cy,w,h]=outlineAt(d,z);
       const r=d.width*(.034+.018*Math.sin(i*.7+.5));
-      s.oval(0,cy+h*.995,z,r*1.13,r*.62,r*1.85,rig.spine(z),tint(d.pigments[2],d.pigments[4],.23),0,8,4);
+      if(z<d.neck*.78 && z>d.tail[0])
+        s.oval(0,cy+h*.968,z,r*1.17,r*.96,r*1.94,rig.spine(z),tint(d.pigments[2],d.pigments[4],.23),0,9,6);
     }
   }
   function watershedMarks(s,d,r){
@@ -852,10 +835,12 @@
     return {templates:all.length,active:all.length-cold.length,idle:cold.length,
       idleBytes:cold.reduce((sum,m)=>sum+m.bytes,0),idleLimit:coldTemplates,byteLimit:coldBytes};
   };
-  function template(T,key,data,cache) {
+  function template(T,key,data,cache,distant=false) {
+    if(distant)key+="-far";
     const shared=cache.models.get(key);
     if(shared){cache.models.delete(key);cache.models.set(key,shared);return shared;}
     const d=skeletonProfile(data),s=new Sculpt(T),rig={legs:[],arms:[]};
+    s.distant=distant;
     s.textureScale=clamp(.62/d.width,.84,5.0);
     trunk(s,d,rig);
     if(d.family==="duckbill") duckHead(s,d,rig);
@@ -896,16 +881,16 @@
   };
   island.makeExpeditionCreature=function makeExpeditionCreature(T,key,entry,data,variant=.5) {
     let cache=cacheByRenderer.get(T);
-    if(!cache){cache={models:new Map(),textures:makeSkinTexture(T)};cacheByRenderer.set(T,cache);}
-    const model=template(T,key,data,cache),{d,rig:r}=model;
+    if(!cache){cache={models:new Map()};cacheByRenderer.set(T,cache);}
+    const adaptive=!island.speciesArt[key]&&!entry.fictional;
+    let model=template(T,key,data,cache,adaptive);
+    const {d,rig:r}=model;
     model.users++;
     let disposed=false;
     const group=new T.Group();group.name=entry.name;
-    const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.83,metalness:0,map:cache.textures.color,
-      bumpMap:cache.textures.bump,bumpScale:Math.min(.012,d.width*.018)});
     const tone=Number.isFinite(variant)?clamp(variant,0,1):.5;
+    const material=island.animalSkin(T,d,tone);
     material.color.setRGB(.93+tone*.13,.99,1.04-tone*.11);
-    fieldMarks(material,d,tone);
     const mesh=new T.SkinnedMesh(model.geometry,material);
     mesh.name=entry.name+" skin";mesh.castShadow=true;mesh.receiveShadow=true;
     const bones=model.bones.map(v=>{const b=new T.Bone();b.name=v.name;return b;});
@@ -919,20 +904,27 @@
     const body=bones[r.body],neck=bones[r.neck],upper=bones[r.upper],head=bones[r.skull],jaw=bones[r.jaw];
     const offsets=r.legs.map(leg=>(leg.side===1?.5:0)+(leg.front?.67:0));
     const {feet,solve}=groundContacts(T,bones,r),habit=habits[d.habit];
+    const pose=island.makeLandPose(T,d,head,neck,key);
+    const weight=clamp(d.hipHeight/4,0,1);
     const pace=d.stride,turnRadius=Math.max(pace*.4,...r.legs.map(l=>Math.hypot(l.ballX,l.ballZ)));
     let ground=null,last=null,gait=tone*.63,locomotion=0,lower=0,lastYaw=0,turnAmount=0,previous="",stateSince=0;
-    let lastX=NaN,lastZ=NaN,beltX=0,beltZ=0,headLag=0;
+    let lastX=NaN,lastZ=NaN,beltX=0,beltZ=0,headLag=0,run=0;
     function animate(time,speed=0,state="idle",phase=0,terrain) {
+      if(state==="stunned"&&previous===state&&last!==null&&time>=last)return;
+      island.blinkEyes(material,time,phase+tone,state);
       const yaw=terrain?.yaw??group.rotation.y,scale=Math.max(.08,terrain?.scale??group.scale.x),sy=Math.sin(yaw),cy=Math.cos(yaw);
       const getGround=typeof terrain==="function"?terrain:terrain?.ground||ground;
       const originX=terrain?.x??group.position.x,originZ=terrain?.z??group.position.z;
       const dx=originX-lastX,dz=originZ-lastZ;
       const reset=last===null||time<last||!Number.isFinite(lastX)||Math.hypot(dx,dz)>Math.max(1.2,pace*1.5)*scale;
       const dt=reset?0:clamp(time-last,0,.12);
-      if(reset){gait=(phase/tau+tone*.63)%1;locomotion=0;lower=0;turnAmount=0;headLag=0;beltX=0;beltZ=0;}
+      if(reset){gait=(phase/tau+tone*.63)%1;run=locomotion=0;lower=0;turnAmount=0;headLag=0;beltX=0;beltZ=0;}
+      pose.update(state,time,reset);
+      const {down,neckDown,push,lift:lookUp,stun}=pose;
+      const active=1-Math.max(down,stun);
       if(state!==previous||reset){previous=state;stateSince=time;}
       last=time;lastX=originX;lastZ=originZ;
-      const blend=1-Math.exp(-dt*8),yawSpeed=dt?clamp(angleOf(yaw-lastYaw)/dt,-4,4):0;
+      const blend=1-Math.exp(-dt*(11-5*weight)),yawSpeed=dt?clamp(angleOf(yaw-lastYaw)/dt,-4,4):0;
       lastYaw=yaw;
       turnAmount+=(yawSpeed-turnAmount)*blend;
       let vx=dt?dx/dt:0,vz=dt?dz/dt:0;
@@ -940,85 +932,104 @@
       const x=originX+beltX,z=originZ+beltZ,w=phase+tone*2;
       const footSpeed=Math.max(Math.hypot(vx,vz)/scale,Math.abs(yawSpeed)*turnRadius);
       locomotion+=(clamp(footSpeed/(entry.walkSpeed*.65),0,1)-locomotion)*blend;
-      gait=(gait+dt*footSpeed/pace)%1;
-      const age=Math.max(0,time-stateSince),wave=Math.sin(gait*tau),air=Math.sin(time*(d.hipHeight<1?2.4:1.35)+w);
+      run=mix(run,smooth(entry.walkSpeed,entry.runSpeed,Math.hypot(vx,vz)/scale),blend);
+      const stride=pace*(1+run*(d.biped?.38:.16));
+      gait=(gait+dt*footSpeed/stride)%1;
+      const age=Math.max(0,time-stateSince),wave=Math.sin(gait*tau);
+      const breathTime=time*(d.hipHeight<1?2.4:1.78-.79*weight)+w;
+      const air=Math.sin(breathTime+.18*Math.sin(breathTime*.55));
       const calm=state==="calm",graze=state==="graze"||state==="feed",warn=state==="warn",
         alarm=warn||state==="alert"||state==="chase"||state==="stalk",escape=state==="retreat"||state==="flee";
-      const brace=warn?smooth(0,.37,age):0;
+      if(warn||state==="defend")pose.guard=smooth(0,warn?.37:.26,age);
+      const brace=entry.predator?pose.guard:0,defend=entry.predator?0:pose.guard;
       const attack=state==="bite"||state==="strike"?Math.sin(Math.PI*clamp(age/(d.habit==="pounce"?.31:d.habit==="heave"?.56:.42),0,1)):0;
       const recoil=state==="recover"?(1-smooth(0,.55,age)):0;
-      const defend=state==="defend"?smooth(0,.26,age):0;
-      const down=state==="down"?smooth(0,1.08,age):0;
       const flinch=state==="flinch"?Math.sin(Math.PI*clamp(age/.48,0,1)):0;
-      const reach=d.family==="sauropod"?Math.min(.29,(d.headY-d.headDepth)/(d.headZ-d.neck+d.headLength)*.54):.33;
+      const reach=d.family==="sauropod"?Math.min(.31,(d.headY-d.headDepth)/(d.headZ-d.neck+d.headLength)*.62):
+        d.family==="duckbill"||d.family==="bird"?.54:.38;
       const low=calm?reach*.58:graze?reach:state==="stalk"?.105:alarm?-.11:escape?-.15:0;
-      lower+=(low-lower)*blend;
+      // A feeding animal occasionally holds a high, tilted listening pose.
+      // The neck starts the turn and the crest follows a fraction later.
+      const listening=d.habit==="listen";
+      const pause=graze||state==="idle"?smooth(.55,.95,Math.sin(time*(listening?1.06:.77-.25*weight)+w)):0;
+      const inspect=pause*(listening?.27:.10);
+      lower+=((low*(1-pause)-inspect)*(1-lookUp)*(1-neckDown)-lower)*blend;
       const dart=d.habit==="dart"||d.habit==="pounce"||d.habit==="peck";
-      const raw=Math.sin(time*habit.rate+w*1.3),glance=dart||d.habit==="track"?Math.tanh(raw*2.8):raw;
-      const browseNod=(graze?.92:.36)*habit.bob*Math.sin(time*(habit.rate*1.8)+w);
+      const scan=time*habit.rate+w*1.3;
+      const raw=Math.sin(scan+.36*Math.sin(scan*.69)),glance=dart||d.habit==="track"?Math.tanh(raw*3.45):raw;
+      const browseNod=(graze?.92:.36)*habit.bob*Math.sin(time*(habit.rate*1.8)+w)*active*(1-pause);
       const heavy=d.habit==="heave",weaponHead=d.family==="frill"||d.habit==="rush";
       const defenseHead=weaponHead?.39:d.family==="sauropod"?-.095:.12;
       const alertShift=d.habit==="rush"?.29:d.habit==="pounce"?.17:d.habit==="track"?-.19:heavy?.21:-.15;
-      const sink=d.hipHeight*(brace*(heavy?.083:.046)+defend*.063+recoil*.036+down*.39+flinch*.053);
-      body.scale.set(1+air*.009,1+air*.006,1);
-      body.position.y=d.hipHeight-sink+(heavy?.024:.013)*d.hipHeight*locomotion*Math.sin(gait*tau*2);
+      const crouch=d.kneelDrop??(pose.archive?.22:d.family==="spike"?.285:d.biped?.33:.36);
+      const side=tone>.5?1:-1,limp=pose.hurt*(.55+.45*wave*side*locomotion);
+      const sink=d.hipHeight*(brace*(heavy?.083:.062)+defend*.063+recoil*.036+down*crouch+flinch*.053+stun*.12+limp*.061);
+      body.scale.set(1+air*(.015+.011*down),1+air*(.010+.014*down),1);
+      body.position.x=d.width*(-locomotion*(d.biped?.085:.046)*wave*active+limp*side*.074);
+      body.position.y=d.hipHeight-sink+d.hipHeight*((heavy?.024:.016+run*.011)*locomotion*Math.sin(gait*tau*2)*active+.012*down*air);
       body.position.z=d.hip[0]+d.width*(attack*(d.habit==="pounce"?.58:.36)-brace*.12-recoil*.12);
-      body.rotation.x=.066*attack-.037*brace+.057*down;
-      body.rotation.z=.023*locomotion*wave-.031*turnAmount+(flinch*.104+down*.22)*(tone>.5?1:-1);
+      body.rotation.x=.066*attack-.037*brace+.015*down-push*.055+.074*stun+run*.029;
+      body.rotation.y=locomotion*(d.biped?.028:.019)*Math.sin(gait*tau-.66)*active;
+      body.rotation.z=.028*locomotion*wave-.031*turnAmount+(flinch*.104+down*.095+limp*.077)*side;
       const stepPitch=heavy?.076*locomotion*Math.sin(gait*tau*2-.91):0;
       headLag+=(stepPitch-headLag)*(1-Math.exp(-dt*(heavy?4.1:9)));
       neck.rotation.x=lower+browseNod+brace*alertShift+attack*(d.habit==="pounce"?-.15:.19)
-        -recoil*.115+defend*defenseHead-flinch*.13+down*(d.family==="sauropod"?.36:.23)+headLag;
+        -recoil*.115+defend*defenseHead-flinch*.13+neckDown*(reach*.90-.038*air)+headLag-lookUp*.146+stun*.255;
       upper.rotation.x=lower*.27+.013*air+attack*.073+defend*defenseHead*.28;
       neck.scale.z=1+attack*(heavy?.20:.13)-brace*.043;
       head.rotation.x=lower*.28+habit.bob*(.45*Math.sin(time*habit.rate*2.1+w)+.69*locomotion*Math.sin(gait*tau))
-        +attack*.19+brace*(weaponHead?.10:-.04)+recoil*.075+headLag*.55;
-      neck.rotation.y=habit.glance*.30*Math.sin(time*habit.rate+w)+turnAmount*(heavy?.054:.096)+down*.26;
-      upper.rotation.y=habit.glance*.18*Math.sin(time*habit.rate+w+.63)+turnAmount*.034;
-      head.rotation.y=habit.glance*glance*(calm?.49:alarm?.59:1)+turnAmount*(heavy?.058:.15)-flinch*.21;
-      head.rotation.z=(d.habit==="listen"||d.habit==="call"?.052:.021)*Math.sin(time*habit.rate*.70+w)-turnAmount*.045;
-      jaw.rotation.x=(heavy?.12:entry.predator?.033:.006)+(graze?.046:.010)*(1+Math.sin(time*(graze?3.35:1.25)+w))
-        +brace*(heavy?.32:.15)+attack*(heavy?.74:.48)+recoil*.07;
-      if(d.habit==="call"&&!calm&&!graze) jaw.rotation.x+=.089*smooth(.72,.99,raw);
+        +attack*.19+brace*(weaponHead?.10:-.04)+recoil*.075+headLag*.55-lookUp*.06+stun*.10+limp*.125;
+      neck.rotation.y=habit.glance*.30*Math.sin(scan+.24)*active+turnAmount*(heavy?.054:.096)+neckDown*.28;
+      upper.rotation.y=habit.glance*.18*Math.sin(scan+.10)*active+turnAmount*.034;
+      head.rotation.y=habit.glance*glance*(calm?.49:alarm?.59:1)*active+turnAmount*(heavy?.058:.15)-flinch*.21;
+      head.rotation.z=(listening?.065+pause*.155:dart?.082:.026)*Math.sin(time*habit.rate*.70+w)*active
+        -turnAmount*.045-body.rotation.z*.55+stun*.27+neckDown*.11;
+      jaw.rotation.x=(heavy?.12:entry.predator?.033:.006)+(graze?.046:.010)*(1+Math.sin(time*(graze?3.75:1.25)+w))*active*(1-pause)*(1-lookUp)
+        +brace*(heavy?.32:.22)+attack*(heavy?.74:.48)+recoil*.07+stun*.16+down*(.029+.024*air);
+      if(d.habit==="call"&&!calm&&!graze) jaw.rotation.x+=.089*smooth(.72,.99,raw)*active;
       if(d.habit==="nuzzle"||d.habit==="pluck"||d.habit==="peck"){
-        neck.rotation.x+=habit.bob*(1+Math.sin(time*habit.rate*.72+w))*(graze?1.5:.46);
+        neck.rotation.x+=habit.bob*(1+Math.sin(time*habit.rate*.72+w))*(graze?1.5:.46)*active*(1-pause);
       }
       if(d.habit==="rake"&&graze) upper.rotation.y+=.13*Math.sin(time*.77+w);
-      if(d.habit==="reach"&&!graze) upper.rotation.x-=.057*(1+Math.sin(time*.38+w));
+      if(d.habit==="reach"&&!graze) upper.rotation.x-=.057*(1+Math.sin(time*.38+w))*active;
       if(d.family==="frill"&&defend) head.rotation.y*=.20;
       for(let i=0;i<r.tail.length;i++){
-        const t=bones[r.tail[i]];t.rotation.y=habit.tail*((.025+i*.027)*Math.sin(time*(calm?.48:.74)+w-i*.57)
+        const t=bones[r.tail[i]];t.rotation.y=habit.tail*active*((.025+i*.027)*Math.sin(time*(calm?.48:.74)+w-i*.57)
           +locomotion*(.034+i*.020)*Math.sin(gait*tau-i*.48))-turnAmount*(.068+i*.012);
-        if(defend&&(d.family==="spike"||d.family==="armor")) t.rotation.y+=
+        if(state==="defend"&&(d.family==="spike"||d.family==="armor")) t.rotation.y+=
           Math.sin(Math.PI*2*clamp(age/(d.family==="spike"?1.21:.85),0,1))*(.27+i*.09);
-        t.rotation.x=.012*Math.sin(time*.61+w-i*.6)-attack*(.04+i*.016)+brace*.032;
+        t.rotation.x=.012*Math.sin(time*.61+w-i*.6)-attack*(.04+i*.016)+brace*.032+push*.025-stun*.072;
       }
       for(const arm of r.arms){
-        const side=arm.side,osc=wave*side,raise=d.feathers==="wing"?.205:d.arm>.8?.14:0;
+        const side=arm.side,osc=wave*side;
+        // Carry scythe claws forward, high enough to clear a rising slope.
+        const raise=d.feathers==="wing"?.085:d.arm>1?(d.family==="claw"?.44:.29):d.arm>.8?.14:0;
         const pluck=d.habit==="pluck"?(.046+.096*Math.max(0,Math.sin(time*1.95+w+side)))*(graze?1.5:1):0;
         const inner=heavy?.091*Math.sin(time*1.9+w+side*1.4):0;
         const grasp=d.habit==="track"?.106*(.5+.5*Math.sin(time*.89+w+side*1.1)):0;
         bones[arm.upper].rotation.x=-raise+.093*locomotion*osc-pluck+inner-grasp
           -brace*.16-attack*(d.habit==="track"?.35:.25)+(calm&&d.habit==="track"?.16:0);
-        bones[arm.upper].rotation.z=side*(.028+brace*.14+attack*(d.habit==="pounce"?.52:.18)+defend*.07);
-        bones[arm.lower].rotation.x=.072*locomotion*osc+pluck*.93-grasp*.79+inner*.52;
+        bones[arm.upper].rotation.z=side*(.028+brace*.14+attack*(d.habit==="pounce"?.52:.18)+defend*.07+down*(d.feathers==="wing"?.74:.31));
+        bones[arm.lower].rotation.x=.072*locomotion*osc+pluck*.93-grasp*.79+inner*.52-down*(d.family==="claw"?.48:.08);
         bones[arm.hand].rotation.y=side*(-grasp*.94+pluck*.90+brace*.13+attack*.22);
       }
       const base=getGround?getGround(x,z):group.position.y;
       const sx=getGround?clamp((getGround(x+cy*d.width*scale,z-sy*d.width*scale)-getGround(x-cy*d.width*scale,z+sy*d.width*scale))/(2*d.width*scale),-.54,.54):0;
       const sz=getGround?clamp((getGround(x+sy*pace*scale,z+cy*pace*scale)-getGround(x-sy*pace*scale,z-cy*pace*scale))/(2*pace*scale),-.54,.54):0;
       body.rotation.x-=Math.atan(sz)*.79;body.rotation.z+=Math.atan(sx)*.73;body.position.y+=sz*d.hip[0];
+      if(!entry.predator&&(down||graze||defend||calm))pose.clearMuzzle(getGround,base,scale);
       for(let i=0;i<feet.length;i++){
         const foot=feet[i],l=foot.l,stance=(gait+offsets[i])%1<.62;
         const restZ=l.ballZ+l.side*l.h*(l.front?-.019:.028);
         const homeX=x+(cy*l.ballX+sy*restZ)*scale,homeZ=z+(cy*restZ-sy*l.ballX)*scale;
-        if(reset){foot.x=homeX;foot.z=homeZ;foot.yaw=yaw;foot.progress=1;foot.stance=stance;}
+        if(reset||state==="stunned"){foot.x=homeX;foot.z=homeZ;foot.yaw=yaw;foot.progress=1;foot.stance=stance;}
         const error=Math.hypot(foot.x-homeX,foot.z-homeZ)/scale;
         const settle=footSpeed<.012&&error>pace*.145&&feet.every(other=>other.progress>=1);
-        if(!reset&&foot.progress>=1&&((foot.stance&&!stance)||error>pace*.52||settle)){
+        const supported=feet.every(other=>other.l.front!==l.front||other.progress>=1);
+        if(!reset&&supported&&foot.progress>=1&&((foot.stance&&!stance)||error>stride*.47||settle)){
           foot.fromX=foot.x;foot.fromZ=foot.z;foot.fromYaw=foot.yaw;foot.progress=0;
-          foot.duration=clamp(.38*pace/Math.max(.015,footSpeed),.095,d.hipHeight<1?.25:.43);
-          const ahead=foot.duration*1.48,next=yaw+clamp(yawSpeed*ahead,-.62,.62);
+          foot.duration=clamp(.38*stride/Math.max(.015,footSpeed),.05,.31+.45*weight);
+          const ahead=foot.duration*(1.64-(l.side===side?.22*pose.hurt:0)),next=yaw+clamp(yawSpeed*ahead,-.62,.62);
           foot.toX=x+vx*ahead+(Math.cos(next)*l.ballX+Math.sin(next)*restZ)*scale;
           foot.toZ=z+vz*ahead+(Math.cos(next)*restZ-Math.sin(next)*l.ballX)*scale;foot.toYaw=next;
         }
@@ -1029,9 +1040,9 @@
           const u=smooth(0,1,foot.progress);
           foot.x=mix(foot.fromX,foot.toX,u);foot.z=mix(foot.fromZ,foot.toZ,u);
           foot.yaw=foot.fromYaw+angleOf(foot.toYaw-foot.fromYaw)*u;
-          lift=Math.sin(Math.PI*foot.progress)*l.h*(d.biped?.143:.092);
+          lift=Math.sin(Math.PI*foot.progress)**2*l.h*(d.biped?.113+run*.053:.078+run*.022);
         }
-        if(reset||swing||foot.floor===undefined||!getGround){
+        if(reset||state==="stunned"||swing||foot.floor===undefined||!getGround){
           foot.floor=getGround?getGround(foot.x,foot.z):base;
           const sample=l.h*(d.biped?.18:.12)*scale,ss=Math.sin(foot.yaw),cc=Math.cos(foot.yaw);
           foot.pitch=getGround?-Math.atan(clamp((getGround(foot.x+ss*sample,foot.z+cc*sample)-foot.floor)/sample,-.60,.60)):0;
@@ -1039,15 +1050,30 @@
           foot.pad=l.ballY*Math.sqrt(1+Math.tan(foot.pitch)**2+Math.tan(foot.roll)**2);
         }
         const wx=(foot.x-x)/scale,wz=(foot.z-z)/scale;
-        if(d.habit==="step"&&l.front&&l.side===1&&locomotion<.12&&state!=="flee"){
+        if(d.habit==="step"&&l.front&&l.side===1&&locomotion<.12&&(state==="idle"||state==="graze")&&!lookUp&&!down){
           lift+=l.h*.22*smooth(.78,.98,Math.sin(time*1.07+w));
         }
+        const rollOff=(d.toeRoll??(d.biped?.19:.08))*Math.sin(foot.progress*tau)*Math.sin(foot.progress*Math.PI);
+        const frontLift=l.front?push*.055*(l.z-d.hip[0]):0;
+        bones[l.hip].position.x=l.x+body.position.x+(l.z-d.hip[0])*body.rotation.y;
+        bones[l.hip].position.z=l.z-l.x*body.rotation.y;
         solve(foot,cy*wx-sy*wz,(foot.floor-base)/scale+foot.pad+lift,sy*wx+cy*wz,angleOf(foot.yaw-yaw),
-          foot.pitch,foot.roll,l.h+sx*l.x+sz*l.z+(body.position.y-d.hipHeight-sz*d.hip[0]));
+          foot.pitch+rollOff,foot.roll,l.h+sx*l.x+sz*l.z+(body.position.y-d.hipHeight-sz*d.hip[0])+frontLift);
       }
     }
     animate(0,0,"idle");
-    return {group,mesh,animate,setGroundSampler(fn){ground=fn;last=null;},dispose(){
+    function setViewDistance(distance,quality){
+      const near=distance<(quality==="low"?14:quality==="high"?45:31)+(mesh.userData.originalDetail?5:0);
+      if(disposed||near===!!mesh.userData.originalDetail)return;
+      const next=template(T,key,data,cache,!near);
+      next.users++;model.users--;model=next;
+      mesh.geometry=model.geometry;mesh.userData.originalDetail=near;
+      mesh.boundingBox=null;mesh.boundingSphere=model.geometry.boundingSphere.clone();
+      mesh.boundingSphere.radius*=1.25;
+      trimTemplates(cache);
+    }
+    return {group,mesh,animate,setViewDistance:adaptive?setViewDistance:undefined,
+      setGroundSampler(fn){ground=fn;last=null;},dispose(){
       if(disposed)return;
       disposed=true;skeleton.dispose();material.dispose();model.users--;trimTemplates(cache);
     }};

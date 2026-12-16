@@ -24,6 +24,7 @@ window.DinoIsland.createControls = function (game) {
     // paste, formatting and repeated insertion after the key handler has normalized it.
     game.$("answer").addEventListener("beforeinput",e=>e.preventDefault());
     window.addEventListener("keydown",event=>{
+      if(game.r.phase==="editor") return;
       const k=event.key,code=event.code||k,focus=document.activeElement;
       if(k==="Shift"){
         if((game.r.phase==="explore" || game.r.phase==="piloting" || game.r.phase==="submarine") && !event.repeat) game.shiftKeys.add(code);

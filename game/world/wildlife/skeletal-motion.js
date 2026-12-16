@@ -1,4 +1,4 @@
-/* Locomotion for the two imported, clipless skeletons. All stride distances
+/* Locomotion for the imported, clipless skeletons. All stride distances
    below are normalized park metres; incoming joint axes stay in their bind frame. */
 (() => {
   "use strict";
@@ -176,6 +176,8 @@
       const dt=Number.isFinite(lastTime)?clamp(time-lastTime,0,.12):0;
       const dx=x-lastX,dz=z-lastZ;
       const reset=!Number.isFinite(lastX)||time<lastTime||phase!==phaseKey||Math.hypot(dx,dz)>pace*scale*1.6;
+      const stunned=state==="stunned";
+      if(stunned&&prevState===state&&!reset)return;
       const vx=reset||!dt?0:dx/dt,vz=reset||!dt?0:dz/dt,spin=reset||!dt?0:clamp(angle(yaw-lastYaw)/dt,-4,4);
       if(reset){gait=(phase/tau+.11)%1;turn=load=reach=opening=lower=guard=bow=0;}
       if(state!==prevState||reset){prevState=state;since=time;}
@@ -202,6 +204,14 @@
       reach=mix(reach,pulse,1-Math.exp(-dt*19));
       const gape=attack?.53*(1-ease(age/.29)):.035+(warning?.31:feeding?.11+.14*(1+Math.sin(time*4)):0);
       opening=mix(opening,gape,1-Math.exp(-dt*15));
+      // A successful answer freezes the simulation clock for this hunter.
+      // Set the braced feet and slack jaw even when the frame has zero dt.
+      if(stunned){
+        load=guard=reach=turn=0;
+        lower=four?.075:.12;
+        bow=four?.11:.21;
+        opening=.165;
+      }
       const drop=hipHeight*(lower+load*.035);
       let centerY=-drop+hipHeight*(breath*.004+cycle*cycle*.014*load);
       const centerX=cycle*hipHeight*load*(four?.014:.024);
@@ -212,10 +222,10 @@
       pose(spine,breath*.011+guard*.035,turn*.03+cycle*load*.013,0);
       const scan=Math.sin(time*(four?.62:.88)+phase*.9);
       const bowTarget=down?.29:feeding?.32+.09*Math.sin(time*2.4):stalking?.11:warning?-.075:state==="calm"?.14:0;
-      bow=mix(bow,bowTarget,alpha);
+      if(!stunned)bow=mix(bow,bowTarget,alpha);
       pose(neck,bow+reach*(four?.24:.14)-recovering*.05,turn*.16+scan*(attentive?.09:.04),0);
       if(neckTip)pose(neckTip,bow*.38+breath*.013,turn*.045,0);
-      pose(head,breath*.015+reach*.095+bow*.24,scan*(attentive?.11:.045)+turn*.09,-turn*.035);
+      pose(head,breath*.015+reach*.095+bow*.24,scan*(attentive?.11:.045)+turn*.09,-turn*.035+bow*(stunned?.97:0));
       pose(jaw,opening,0,0);
       tail.forEach((j,i)=>{
         const travel=i/Math.max(1,tail.length-1);
@@ -237,7 +247,7 @@
       for(const l of limbs){
         const f=(gait+l.phase)%1,duty=four?.65:.60,stance=f<duty,sole=l.sole;
         const homeX=x+scale*(cos*sole.x+sin*sole.z),homeZ=z+scale*(cos*sole.z-sin*sole.x);
-        if(reset){l.print.set(homeX,0,homeZ);l.heading=yaw;l.swing=1;l.stance=stance;}
+        if(reset||stunned){l.print.set(homeX,0,homeZ);l.heading=yaw;l.swing=1;l.stance=stance;}
         const drift=Math.hypot(l.print.x-homeX,l.print.z-homeZ)/scale;
         const settle=footSpeed<.02&&drift>pace*.16&&limbs.every(b=>b.swing>=1);
         // Indominus carries its weight on only two legs. During a rapid pivot
@@ -269,7 +279,7 @@
           lift=Math.sin(Math.PI*swing)*size*(four?.075:.103);
           l.heading=yaw;
         }
-        if(reset||swinging||!sample){
+        if(reset||stunned||swinging||!sample){
           const s=Math.sin(l.heading),c=Math.cos(l.heading),r=size*.13;
           l.print.y=floor(l.print.x,l.print.z);
           const dz=(floor(l.print.x+s*r,l.print.z+c*r)-l.print.y)/r;

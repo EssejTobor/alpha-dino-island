@@ -48,6 +48,8 @@
       a.resources?.g.dispose();a.resources?.maps.forEach(m=>m.dispose());a.resources?.materials.forEach(m=>m.dispose());library.delete(key);
     }
   }
+  // Studio can inspect the full-resolution candidate without altering the island's asset selection.
+  I.makeLandStudy=(T,key,variant)=>previous(T,key,variant);
   I.makeCreature=(T,key,variant)=>{
     const model=previous(T,key,variant);
     if(!keys.has(key))return model;

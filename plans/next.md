@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-next
-version: "0.4.1"
+version: "0.6.0"
 title: Alpha Dino Island development roadmap
 type: plan
 summary: Development roadmap from the world generation editor and first family outing through wildlife, exploration, letter play and longer-term simulation.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 7:58 PM EST
+updated: 2026-12-15 8:57 PM EST
 tags: [plan, next, roadmap, editor, wildlife, models, letters, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-questions]
 ---
@@ -14,7 +14,7 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 
 **Goal.** A child spots a dinosaur, works out its first letter with a grown-up and wants to see what is around the next bend. They can return to the same island tomorrow. The game still opens offline by double-clicking `index.html`.
 
-**Where we are.** [0.11.0](../CHANGELOG.md#0110--2026-12-08) is the last accepted build. The user chose the world generation editor as the starting point. [Milestone 1](now.md#first-milestone--tune-a-world-and-play-it) is proposed and awaits [approval](questions.md#approve-the-first-outing). The sequence below is a recommendation. These are playtest milestones, not promised release dates.
+**Where we are.** [0.11.0](../CHANGELOG.md#0110--2026-12-08) is the last accepted build. The user chose [Milestone 1](now.md#first-milestone--tune-a-world-and-play-it) in order. Part A is ready for [editor review](questions.md#review-the-editor). Part B follows with the family outing. Later sequencing remains a recommendation. These are playtest milestones, not promised release dates.
 
 | Order | What changes | How we know we can move on |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 | 5 · [Artwork](#a-real-model-for-every-dinosaur) and [Quetzalcoatlus](#add-quetzalcoatlus) | Replace stand-ins as models arrive, then introduce Quetzalcoatlus once its movement and habitat are settled. | Each new model passes the movement review and can be found in a repeatable world. |
 | Later · [Variety](#extend-the-roster-when-the-existing-animals-play-well) and [simulation](#explore-a-deeper-simulation-later) | Consider more species, coordinated herds and territorial hunters. | Adopt only the additions that make repeat outings more fun. |
 
-**How to use this plan.** The current milestone and release checks live in [now.md](now.md). The sections below describe later work in recommended order. The model replacement goal and Quetzalcoatlus are agreed. Growth toward 100 animals and deeper simulation are options. [Paused work](on-hold.md) stays paused. Revisit the order after each family playtest.
+**How to use this plan.** The current milestone and release checks live in [now.md](now.md). The sections below describe later work in recommended order. The model replacement goal and Quetzalcoatlus are agreed. About 100 residents including swimmers is a planning target after quality improves. Deeper simulation remains an option. [Paused work](on-hold.md) stays paused. Revisit the order after each family playtest.
 
 **What carries forward.** The editor, tests and game share the same seed, generation rules and starting residents. The save keeps what happened to those individuals. Terrain defines suitable ground, wildlife owns placement and behaviour, and the engine controls how much detail is drawn. Later work can add group decisions or distant movement without changing who lives on the island. Every stage rechecks the opening walk, offline launch, frame times, saved progress and letter opportunities.
 
@@ -35,7 +35,7 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 
 - **What:** Extend the opening animals’ movement and pose checks to each body type in `game/world/wildlife/`. Keep shared locomotion and reactions separate from species size, gait, preferred ground and model detail. Let a small group move together with individual variation and give hunters a readable warning and a limited pursuit.
 - **Why:** Children should recognize what an animal is doing without reading instructions. A large animal needs room to turn even when its detailed model is out of view.
-- **Done when:** In a repeatable viewing scene compare standing, walking on slopes, turning, fleeing, warning, stunning, injury and recovery where applicable. Check silhouette, texture, foot contact, body spacing and continuity as detail changes. Review representative animals with the user before rolling changes across each body type.
+- **Done when:** In a repeatable viewing scene compare standing, walking on slopes, turning, fleeing, warning, stunning, injury and recovery where applicable. Check silhouette, texture, foot contact, body spacing and continuity as detail changes. Review representative animals with the user before rolling changes across each body type. The [proposed review sequence](../agents-workshop/notes/dinosaur-studio.md#recommended-sessions) starts with existing regressions, then one rescue.
 
 ## Give each environment a different pace
 
@@ -52,7 +52,7 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 
 ## A real model for every dinosaur
 
-- **What:** Replace shape-based artwork with artist-made models as the user supplies them. Use the [acquisition guide](../agents-workshop/notes/MODEL-ACQUISITION.md). Keep originals outside the repository. Use `agents-workshop/tools/` to prepare each copy for its species folder in `game/world/wildlife/species/` and record its credit in [CREDITS.md](../CREDITS.md).
+- **What:** Protect the strongest supplied artwork and movement. Improve existing models or develop original art where it can meet the same standard. Compare [appearance and movement independently](../agents-workshop/notes/dinosaur-studio.md#how-to-judge-a-single-animal) on the same game animal before replacing any close model. Use the [acquisition guide](../agents-workshop/notes/MODEL-ACQUISITION.md). Keep originals outside the repository. Use `agents-workshop/tools/` to prepare each copy for its species folder in `game/world/wildlife/species/` and record its credit in [CREDITS.md](../CREDITS.md).
 - **Why:** Some stand-ins are hard to recognize. The accepted build uses 25 supplied models. Review artwork as it arrives so a missing model does not delay unrelated playtests.
 - **Done when:** Every species has a credited game-ready model and skins. Check the same animal at distance, close up and on its question card for a consistent silhouette and pose.
 
@@ -65,7 +65,7 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 
 ## Extend the roster when the existing animals play well
 
-- **What:** Consider growing toward 100 animals. Review each candidate for distinctive appearance, movement, habitat, teaching value and availability of usable artwork in `game/world/wildlife/species/`.
+- **What:** Use roughly 100 residents including swimmers as a planning target after improving the existing roster. Review each candidate for distinctive appearance, movement, habitat, teaching value and availability of usable artwork in `game/world/wildlife/species/`.
 - **Why:** Variety matters more than hitting a particular count. The [150-species expansion](on-hold.md#the-150-species-push) remains paused.
 - **Done when:** Each accepted addition is recognizable, credited and findable in a repeatable world. Recheck encounter spacing and alphabet coverage after each batch.
 

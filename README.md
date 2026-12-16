@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.13.0"
+version: "0.15.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-15 7:59 PM EST
+updated: 2026-12-15 8:57 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -105,6 +105,18 @@ To keep a world for good, or move it to another computer, open **Pause** and cho
 The game is plain web files: HTML, JavaScript and CSS. It runs entirely on your own computer, makes no internet connections, installs nothing, and collects nothing.
 
 [plans/](plans/) holds what is being built now and what comes next. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version. To work on the game, start with [AGENTS.md](AGENTS.md).
+
+## Compare wildlife layouts for playtesting
+
+For a temporary test, double-click [the world editor](game/engine/debug/editor.html) in Chrome or Edge. Choose seed **42** and **Generate**. Switch between **A · Original** and **B · Trial**. A uses the family game’s rules. B starts with one ordinary land site per four chunks. Both keep the current opening animals.
+
+Click open land to estimate what a player could spot in a full turn. The white frame shows the nine loaded chunks. **Play from camp** always starts the selected layout at Beach Base. Use **Back to editor** to discard the test and return to the comparison.
+
+The editor remembers the seed, selected layout and one named trial in this browser when local storage is available. **Reset B** restores the trial defaults. Test play never saves progress. Open [index.html](index.html) for family play.
+
+## Inspect animals in Dinosaur Studio
+
+In a development checkout, open [Dinosaur Studio](agents-workshop/tools/dinosaur-studio.html) offline. Choose a species, drag to orbit and scroll to zoom. Choose **Live pair** to compare two animals or two poses, or **Compare** to pin a still frame. **Capture** saves the view. The [review guide](agents-workshop/notes/dinosaur-studio.md#how-to-review) explains the model controls, field guides and limits of a studio view. The workshop stays outside family play and saved worlds.
 
 ## How the repository is organized
 
@@ -210,8 +222,8 @@ alpha-dino-island/
 │   │   ├── audio/        Plays the sounds each thing asks for.
 │   │   ├── saving/       Reads and writes browser checkpoints and portable world files. The planned
 │   │   │                 delete action belongs here.
-│   │   ├── debug/        A view inside the game, normally off, that shows the machinery at work: chunks,
-│   │   │                 groups, calm zones, what is drawn.
+│   │   ├── debug/        The offline world editor and inspection tools for comparing wildlife,
+│   │   │                 terrain, safe areas and sight lines.
 │   │   └── dependencies/ Code written by others that the game relies on, each beside its licence: the
 │   │                     Three.js 3D library.
 │   │
@@ -226,7 +238,7 @@ alpha-dino-island/
     ├── checks/           Check results and test scripts: screenshots, recordings, results, and the saved
     │                     worlds tests start from. These remain local.
     │   └── archive-update/  The public source-inventory.json records the 25 supplied models and their licences.
-    ├── tools/            Packing downloaded models into game-ready copies; copying the game to a folder.
+    ├── tools/            Dinosaur Studio, model preparation and portable game copies.
     ├── notes/            Written here while working: the coordination log between sessions, research.
     └── docs/             References collected from outside, such as licence texts and legal pages.
 ```

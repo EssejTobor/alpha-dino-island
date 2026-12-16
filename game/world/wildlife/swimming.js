@@ -55,13 +55,22 @@
   I.swim=function(park,a,dt,time,player){
     const r=a.record;
     if(r.status==="stunned"){
-      if(time<r.end)return;
+      if(time<r.end){
+        a.tick+=dt;
+        a.model.animate(a.tick,0,"stunned",a.animPhase);
+        return;
+      }
       r.status="retreat";r.end=time+4;
     }
     let x,z,yaw;
     if(r.status==="retreat"){
       if(time>=r.end)return "retire";
-      if(time<(a.bitePoseUntil||0)){a.state="bite";return;}
+      if(time<(a.bitePoseUntil||0)){
+        a.state="bite";
+        a.tick+=dt;
+        a.model.animate(a.tick,0,a.state,a.animPhase);
+        return;
+      }
       a.state="retreat";a.speed=a.spec.runSpeed;
       yaw=Math.atan2(a.position.x-player.x,a.position.z-player.z);
       x=a.position.x+Math.sin(yaw)*dt*a.speed;z=a.position.z+Math.cos(yaw)*dt*a.speed;

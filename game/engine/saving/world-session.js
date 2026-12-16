@@ -2,7 +2,10 @@ window.DinoIsland.createWorldSession = function (game) {
   "use strict";
   function read(key){try{return localStorage.getItem("alpha-dino-island."+key);}catch{game.storage=false;return null;}}
 
-  function save(key,value){try{localStorage.setItem("alpha-dino-island."+key,String(value));}catch{game.storage=false;}}
+  function save(key,value){
+    if(game.editorMode) return;
+    try{localStorage.setItem("alpha-dino-island."+key,String(value));}catch{game.storage=false;}
+  }
 
   function worldMenu(){
     const worlds=game.files.list(), list=game.$("world-list");
@@ -21,6 +24,7 @@ window.DinoIsland.createWorldSession = function (game) {
   }
 
   function checkpoint(writeFolder=true){
+    if(game.editorMode){game.nextCheckpoint=Infinity;return null;}
     if(!game.worldId) return null;
     const e=game.r.encounter, view={...game.player};
     if(e && !game.dive.active){view.yaw=e.fromYaw;view.pitch=e.fromPitch;}

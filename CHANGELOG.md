@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.3.0"
+version: "0.5.0"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-15 8:00 PM EST
+updated: 2026-12-15 8:57 PM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,18 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Dinosaur Studio — 2026-12-15
+
+Contributors can [inspect the live animal models](README.md#inspect-animals-in-dinosaur-studio), compare poses, step through motion, switch viewing distance and capture images offline. The workshop reads the species records separately from family worlds. The 79 real animals have sourced field guides and written pronunciations. The four experimental land sculpts remain available as candidates beside the supplied close artwork.
+
+Offline Edge opened all 83 Studio entries, exercised all four model comparisons and captured paired views. A fresh portable game passed encounter and flight checks in Edge and Chrome. The [movement findings and limits](agents-workshop/notes/dinosaur-studio.md#findings-and-limits) remain open in the working copy. The user requested review of the revised assignment before further animal development. The accepted game remains 0.11.0.
+
+## World generation editor — 2026-12-15
+
+Contributors can [compare wildlife layouts](README.md#compare-wildlife-layouts-for-playtesting) offline and play either from camp. The editor uses the game’s generator, camp boundary and resident selection. It remembers the comparison separately from family worlds. Both layouts keep the original opening encounters for the first review. The accepted game remains 0.11.0.
+
+Offline Chrome and Edge opened a portable copy. The [starting population checks](plans/now.md#world-generation-editor-first) matched both layouts before motion. Resetting and replaying left an existing test world and family settings intact. In ordinary play, both browsers answered a letter and returned to exploration. Residents matched the seed 42 reference at camp, the helipad and Heron Lake. Edge screenshots matched exactly. Chrome differed by up to 7 levels per colour channel on at most 195 of 518,400 pixels per image. Movement and family pacing still need the outing playtest.
 
 ## Contributor guidance — 2026-12-15
 

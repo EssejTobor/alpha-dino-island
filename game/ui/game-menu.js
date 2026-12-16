@@ -20,6 +20,7 @@ window.DinoIsland.createGameMenu = function (game) {
 
   function connectMenus() {
     const actions={start:()=>game.start(true),skip:game.land,mute:game.soundToggle,"menu-sound":game.soundToggle,pause,"map-button":pause,resume,restart:()=>game.start(false),replay:()=>{game.checkpoint();game.worldId=null;game.titleView();},again:game.returnHome,hint:game.revealHint,ok:game.submit,continue:game.continueExploring,"leave-animal":game.continueExploring,"leave-relay":game.continueExploring};
+    if(game.editorMode) actions.replay=()=>game.editor.show();
     for(const [id,fn] of Object.entries(actions)) game.$(id).addEventListener("click",fn);
     game.$("sub-hull").onchange=()=>{
       if(game.r.phase==="explore" && game.dive.canBoard(game.player)){game.dive.selectHull(game.$("sub-hull").value);game.checkpoint();}
@@ -27,13 +28,19 @@ window.DinoIsland.createGameMenu = function (game) {
     game.$("board-sub").onclick=game.boardSub;game.$("dock-sub").onclick=game.dockSub;
     game.$("board").onclick=game.board;game.$("land-aircraft").onclick=game.requestLanding;
     game.$("field-home").onclick=game.$("home").onclick=game.returnHome;
-    game.$("export-world").onclick=game.exportWorld;
-    game.$("choose-folder").hidden=typeof window.showDirectoryPicker!=="function";
-    game.$("choose-folder").onclick=async()=>{try{await game.files.chooseDirectory();await game.saveToFolder(game.checkpoint(false));}catch{game.notice("Use Save World to download a portable copy.");}};
-    game.$("continue-world").onclick=()=>{try{game.restore(game.files.list().find(w=>w.worldId===game.$("world-list").value));}catch(error){game.notice(error.message);}};
+    if(game.editorMode){
+      for(const id of ["export-world","choose-folder","open-menu","open-title","world-file"]) game.$(id).hidden=true;
+      game.$("restart").textContent="Restart test";
+      game.$("replay").textContent="Back to editor";
+    }else{
+      game.$("export-world").onclick=game.exportWorld;
+      game.$("choose-folder").hidden=typeof window.showDirectoryPicker!=="function";
+      game.$("choose-folder").onclick=async()=>{try{await game.files.chooseDirectory();await game.saveToFolder(game.checkpoint(false));}catch{game.notice("Use Save World to download a portable copy.");}};
+      game.$("continue-world").onclick=()=>{try{game.restore(game.files.list().find(w=>w.worldId===game.$("world-list").value));}catch(error){game.notice(error.message);}};
+      game.$("open-title").onclick=game.$("open-menu").onclick=()=>game.$("world-file").click();
+      game.$("world-file").onchange=async event=>{const file=event.target.files[0];event.target.value="";if(!file)return;try{if(file.size>32*1024*1024)throw Error("This file exceeds the world size limit.");const data=JSON.parse(await file.text());game.files.validate(data,w=>game.wildlife.validateSave(w));if(game.worldId) game.checkpoint();game.restore(data);game.notice("Opened portable checkpoint "+data.checkpoint+".");}catch(error){game.notice("Could not open world. "+error.message);}};
+    }
     game.$("retry-rescue").onclick=()=>{const e=game.r.encounter;if(game.r.phase!=="result" || !e || e.success || e.actor.spec.predator) return;e.locked=false;e.hinted=false;e.retry=false;game.wildlife.engage(e.actor);game.showQuestion();};
-    game.$("open-title").onclick=game.$("open-menu").onclick=()=>game.$("world-file").click();
-    game.$("world-file").onchange=async event=>{const file=event.target.files[0];event.target.value="";if(!file)return;try{if(file.size>32*1024*1024)throw Error("This file exceeds the world size limit.");const data=JSON.parse(await file.text());game.files.validate(data,w=>game.wildlife.validateSave(w));if(game.worldId) game.checkpoint();game.restore(data);game.notice("Opened portable checkpoint "+data.checkpoint+".");}catch(error){game.notice("Could not open world. "+error.message);}};
     window.addEventListener("pagehide",()=>{game.checkpoint(false);});
     game.$("lamps").addEventListener("click",event=>{
       if(game.r.phase!=="relay" || !event.target.dataset.letter) return;

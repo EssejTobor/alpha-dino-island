@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-species-tyrannosaurus-rex
-version: "0.1.1"
+version: "0.2.1"
 title: Tyrannosaurus rex
 type: reference
 summary: Tyrannosaurus rex in the playable island, including its habitat, movement, interactions and model.
 created: 2026-12-08 10:40 PM EST
-updated: 2026-12-08 11:22 PM EST
+updated: 2026-12-15 8:53 PM EST
 tags: [species]
 related: [alpha-dino-island-world-wildlife-standards]
 ---
@@ -15,7 +15,7 @@ related: [alpha-dino-island-world-wildlife-standards]
 ## Who it is
 
 - Display name: Tyrannosaurus rex.
-- Pronunciation: the current game has no pronunciation entry.
+- The [field guide](field-guide.js) gives a pronunciation, facts to read aloud and sources. Dinosaur Studio shows this guide separately from the game measurements below.
 - First letter: T.
 - Fossil-based animal.
 
@@ -41,4 +41,4 @@ Use the gauntlet to stun it and answer its letter question.
 
 ## Look
 
-The local [model](model.js). The model’s colours and materials travel with it. Artist, original and licence are in the [credits](../../../../../CREDITS.md).
+At close range the game loads the [supplied model](model.js) onto the [island rig](../../original-models.js). The [species definition](species.js) also describes the distant model. Dinosaur Studio can show a separate full-detail candidate for comparison. Keep the supplied close model while reviewing artwork and movement. See [credits](../../../../../CREDITS.md).

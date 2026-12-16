@@ -1,3 +1,7 @@
+window.DinoIsland.nearestResidents = function (choices,capacity) {
+  choices.sort((a,b)=>a.distance-b.distance || a.r.id.localeCompare(b.r.id));
+  return new Set(choices.slice(0,capacity).map(c=>c.r));
+};
 window.DinoIsland.createActiveResidents = function (wildlife) {
   "use strict";
   function visibleToPlayer(x,z,player,height=2) {
@@ -68,8 +72,7 @@ window.DinoIsland.createActiveResidents = function (wildlife) {
         choices.push({r,distance});
       }
     }
-    choices.sort((a,b)=>a.distance-b.distance || a.r.id.localeCompare(b.r.id));
-    const wanted=new Set(choices.slice(0,wildlife.capacity).map(c=>c.r));
+    const wanted=wildlife.I.nearestResidents(choices,wildlife.capacity);
     for(let i=wildlife.actors.length-1;i>=0;i--){
       const a=wildlife.actors[i];
       if(a.active && wanted.delete(a.record)) continue;
