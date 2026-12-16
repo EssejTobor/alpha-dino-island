@@ -7,8 +7,10 @@
   // Project onto the supplied bind-space sockets, including single-material
   // skins. The lens inherits the motion of the face and needs no extra mesh.
   I.finishArchiveSkin=function(T,mat,profile,signals){
-    const eye=profile.eyeShell;
+    const eye=profile.eyeShell,base=mat.onBeforeCompile,program=mat.customProgramCacheKey();
+    signals??={blink:{value:0},gaze:{value:0}};
     mat.onBeforeCompile=shader=>{
+      base.call(mat,shader);
       Object.assign(shader.uniforms,{
         midline:{value:eye.midline??0},socket:{value:new T.Vector4(...eye.center,eye.radius)},
         irisTint:{value:new T.Color(eye.iris)},rimTint:{value:new T.Color(eye.lid)},
@@ -38,7 +40,22 @@
         vec3 p=bindPoint;
         float freckles=sin(p.y*96.+sin(p.z*72.))*sin(p.z*85.+p.x*42.);
         diffuseColor.rgb*=1.+.065*freckles;
-        ${profile.tide? `
+        ${profile.dapple?`
+          float patches=sin(4.5*p.z+3.*p.y+sin(p.z*3.1+2.*p.y))+.34*sin(11.*p.x+8.*p.y);
+          float fades=1.-smoothstep(9.,10.6,p.y);
+          float margin=1.-smoothstep(.06,.32,abs(patches-.18));
+          diffuseColor.rgb*=1.+fades*(.19*patches+.22*margin);
+          diffuseColor.rgb+=vec3(.044,.028,.012)*fades*margin;
+        `:""}
+        ${profile.quills?`
+          float mantle=smoothstep(3.4,5.2,p.y)*(1.-smoothstep(4.72,5.48,p.z));
+          float bars=sin(4.8*p.z+sin(p.x*12.)+1.4*p.y+.64*sin(p.z*14.+p.x*8.));
+          float spot=smoothstep(.55,.95,freckles+.29*bars);
+          diffuseColor.rgb*=1.-mantle*(.19*smoothstep(.13,.93,bars)+.22*spot);
+          float mask=1.-smoothstep(1.3,4.,length(q*vec2(.58,1.)));
+          diffuseColor.rgb*=mix(vec3(1.),vec3(.26,.215,.23),mask);
+        `:""}
+        ${profile.tide?`
           // Follow the small scales in the supplied hide with broken, pale saddles.
           float h=smoothstep(.8,1.6,p.y);
           float fold=2.2*sin(p.x*7.+p.z*3.)+.73*cos(9.*p.y+2.*p.z);
@@ -61,8 +78,11 @@
           paint+=vec3(.089,.048,.011)*smoothstep(.55,.95,ridge)*face;
           vec2 nostril=(p.zy-vec2(4.10,2.973))/vec2(.043,.019);
           nostril.y-=nostril.x*.28;
-          float seam=abs(p.y-2.816-.08*(p.z-3.83)-.038*cos(7.*p.z));
-          paint*=1.-.82*(1.-smoothstep(.54,1.,length(nostril)))*smoothstep(.064,.109,p.x);
+          float seam=abs(p.y-2.769+.044*(p.z-3.83)-.015*cos(7.*p.z));
+          paint*=1.-.94*(1.-smoothstep(.48,1.2,length(nostril)))*smoothstep(.064,.109,p.x);
+          paint*=1.-.33*smoothstep(.27,.9,band)*smoothstep(.75,2.3,p.y);
+          float dust=freckles+.34*sin(22.*p.x+17.*p.z+5.*sin(14.*p.y));
+          paint+=vec3(.14,.091,.043)*smoothstep(.49,.94,dust)*smoothstep(.45,.88,band);
           paint*=1.-.77*(1.-smoothstep(.002,.012,seam))*smoothstep(3.68,3.91,p.z);
           diffuseColor.rgb=mix(diffuseColor.rgb,paint*(.94+.22*freckles),.71+.25*face);
         `:""}
@@ -75,7 +95,7 @@
         roughnessFactor=mix(.81,.19,wet);
       `);
     };
-    mat.customProgramCacheKey=()=>profile.tide?"tidal-eye":profile.sunburst?"sunburst-eye":"archive-eye";
+    mat.customProgramCacheKey=()=>program+(profile.dapple?"dapple-eye":profile.quills?"quill-eye":profile.tide?"tidal-eye":profile.sunburst?"sunburst-eye":"archive-eye");
   };
   function hideTile(T) {
     if(textures.has(T))return textures.get(T);
@@ -220,7 +240,10 @@
     const tile=hideTile(T);
     material.userData.blink=blink;
     material.onBeforeCompile=shader=>{
-      if(d.face)shader.uniforms.muzzle={value:new T.Vector3(d.headZ-d.headLength*.42,d.headZ,d.headDepth*.033)};
+      if(d.face){
+        shader.uniforms.muzzle={value:new T.Vector3(d.headZ-d.headLength*.42,d.headZ,d.headDepth*.033)};
+        shader.uniforms.flankShape={value:new T.Vector3(d.hipHeight,d.depth,d.headZ)};
+      }
       Object.assign(shader.uniforms,{skinTile:{value:tile},hideShape:{value:settings},hidePattern:{value:pattern},eyeClosure:blink,eyeAim:gaze});
       shader.vertexShader=shader.vertexShader.replace("#include <common>",`
         #include <common>
@@ -245,7 +268,7 @@
         uniform sampler2D skinTile;
         uniform vec4 hideShape;
         uniform vec4 hidePattern;
-        uniform vec3 muzzle;
+        uniform vec3 muzzle,flankShape;
         varying vec4 skinPoint;
         varying vec3 skinPlane;
         varying vec2 vane;
@@ -305,6 +328,15 @@
           float scallop=sin(place.x*10.3+sin(p.y*8.1)+n.x*3.);
           float edging=smoothstep(.28,.76,scallop+.29*tile.g)*border*body;
           paint+=vec3(.21,.144,.062)*edging;
+          // Carry a broken line of light scales along the flanks below
+          // the dorsal markings. Taper it before the facial markings.
+          float sideHeight=(skinPoint.y-flankShape.x)/flankShape.y;
+          float waveline=sideHeight-.16*sin(p.z*2.7+.34*n.x)-.23*grain.y;
+          float line=1.-smoothstep(.045,.145,abs(waveline-.21));
+          float flank=body*(1.-smoothstep(.51,.82,skinPoint.z/flankShape.z));
+          float bead=smoothstep(.32,.86,tile.g+.55*grain.x);
+          paint+=flank*line*vec3(.29,.19,.084)*(.25+.75*bead);
+          paint+=vec3(.093,.066,.044)*flank*bead*smoothstep(.39,.69,sideHeight);
           paint*=1.-.18*body*smoothstep(.77,.96,tile.g)*smoothstep(-.1,.28,field);
           paint+=eye*(vec3(.036,.056,.073)*smoothstep(-.13,.56,vane.y)
               +vec3(.91,.85,.71)*(1.-smoothstep(.055,.142,length(vane-vec2(.25,.29))))

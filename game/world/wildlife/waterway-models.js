@@ -543,6 +543,12 @@
     const gape=d.shape==="fish"?.134:turtle?.021:fish?.013:legs?.019:.028;
     const inspect=Math.abs(look)*(turtle?.08:legs?.042:long?.067:.025);
     bones[rig.jaw].rotation.x=gape*(1+.47*Math.sin(p*.76))+.43*bite+.034*stun+inspect;
+    if(legs||d.shape==="pliosaur"){
+      const turn=look*(1-bite)*(1-stun);
+      bones[rig.head].rotation.y+=turn*(legs?.12:.087);
+      bones[rig.head].rotation.x-=Math.abs(turn)*(d.shape==="newt"?.15:.046);
+      bones[rig.jaw].rotation.x+=Math.abs(turn)*(legs?.075:.137);
+    }
     for(const {paddle,wrist,side,rear} of rig.paddles){
       // Front and rear hydrofoils pitch as they change direction. Closer
       // pairs follow sooner. The rear pair on a turtle steers through a
@@ -588,7 +594,7 @@
     // section coordinates let each pattern bend along the neck and tail.
     const skin=material.onBeforeCompile,baseKey=material.customProgramCacheKey();
     const pattern=new T.Vector4(...d.markings,variant);
-    material.customProgramCacheKey=()=>baseKey+"-swimmer";
+    material.customProgramCacheKey=()=>baseKey+"-swimmer-"+d.shape;
     material.onBeforeCompile=shader=>{
       skin(shader);
       shader.uniforms.marinePattern={value:pattern};
@@ -615,6 +621,15 @@
             bodyTone*=1.-.43*flank*smoothstep(.20,.35,z);
             bodyTone+=vec3(.34,.325,.25)*mantle*spots*marinePattern.z;
             bodyTone*=1.+.17*(freckle.y-.5)*mantle;
+            // Broken lateral line and pale rims along the backs of the
+            // river animals and pliosaurs. Each uses its own band spacing.
+            ${["croc","newt","pliosaur"].includes(d.shape)?`
+              float rim=1.-smoothstep(.025,.23,abs(bar-.4+.25*grain.x));
+              float pearl=smoothstep(.32,.77,freckle.x+.24*grain.x);
+              bodyTone+=vec3(.14,.117,.071)*mantle*rim*pearl;
+              bodyTone+=vec3(.133,.121,.086)*flank*pearl*smoothstep(.2,.66,freckle.y);
+              bodyTone*=1.-mantle*.27*smoothstep(.64,.85,freckle.y)*pearl;
+            `:""}
             diffuseColor.rgb=bodyTone;
             roughnessFactor=max(.39,roughnessFactor-.13*mantle);
           }

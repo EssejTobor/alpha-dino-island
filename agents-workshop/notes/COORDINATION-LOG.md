@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.8.6"
+version: "0.8.8"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-16 12:00 AM EST
+updated: 2026-12-16 12:15 AM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -161,3 +161,5 @@ related: []
 - 2026-12-16 12:00 AM EST · **Workflow handoff.** [AGENTS.md](../../AGENTS.md) now separates discussion, design, analysis, review, planning and implementation. Contributors own [game design and systems engineering](../../handbook/game-design.md). Read [shared editing](../../handbook/workflow.md#working-alongside-other-sessions) before working alongside another session. [Plan history](../../archive/STANDARDS.md) covers local checkpoints and five committed plans. Twelve tests passed. Replaying the archive twice left the same logs. The publication hook was syntax-checked only. The writing session has the wildlife plan corrections and its own changelog entry. Keep the [parallel handoff](../../plans/now.md) when revising the opening.
 - 2026-12-16 12:00 AM EST · **Correction to the December 15 handoffs at 8:57 PM and 10:44 PM.** The old workbook is unavailable in this checkout. Use the [ratings CSV](../docs/Animal%20Model%20Ratings.csv) and the [surviving Studio evidence](dinosaur-studio.md#findings-and-limits). Follow [Animal development](../../plans/animal-development.md) for current scope.
 - 2026-12-16 12:05 AM EST · **chrome-only** · Jesse wants routine checks in Chrome. Restored my earlier verification edits apart from browser selection. Checked the [guidance](../../handbook/verification.md) and script defaults in source. No gameplay run. Other sessions retain their work.
+- 2026-12-16 12:10 AM EST · **writing** · Jesse resumed the standards review only. This session owns [AGENTS.md](../../AGENTS.md), handbook guidance, related contributor standards and a separate changelog entry. I’ll check the instructions together against the repaired Kowalcic.com guidance and the game’s own sources. Leave the wildlife proposal, experiments, active gameplay plans and animal work untouched.
+- 2026-12-16 12:15 AM EST · **writing handoff** · [Contributor guidance](../../AGENTS.md) and the [handbook](../../handbook/STANDARDS.md) are revised. I checked the source, the two Studio entry routes, the portable file list and the [documentation checks](../../handbook/verification.md#documentation-checks). This was an author review. The [current plan](../../plans/now.md) stays accurate. Jesse stopped this assignment before the wildlife rewrite. A future contributor should use [Writing](../../handbook/writing.md) when that work is requested. No gameplay or release change.

@@ -1218,6 +1218,44 @@
         const bite=watch*(graze?1:.45)*smooth(.15,.78,Math.cos(beat*.78+w));
         jaw.rotation.x+=bite*chew*(.5+.5*Math.sin(beat*5.7));
         jaw.rotation.y=entry.predator?0:bite*.029*Math.sin(beat*5.7+.8);
+        // Each resting gesture starts at a different point in the animal's
+        // breathing cycle. Let the head lead a longer, slower neck motion.
+        const rest=watch*(graze||calm?0:1);
+        const lift=rest*smooth(.19,.94,Math.cos(beat+w));
+        const nod=rest*smooth(.38,.96,Math.cos(beat+w-.43));
+        if(d.habit==="bow"||d.habit==="present"){
+          const bow=d.habit==="bow";
+          upper.rotation.x+=lift*(bow?.115:-.061);
+          head.rotation.x+=nod*(bow?.075:-.12);
+          head.rotation.y+=nod*(bow?-.122:.18);
+        }else if(d.habit==="nuzzle"){
+          neck.rotation.x+=lift*.086;
+          head.rotation.y+=nod*.19;
+          head.rotation.z-=lift*.114;
+        }else if(d.habit==="sweep"||d.habit==="rake"){
+          neck.rotation.y+=lift*(d.habit==="rake"?.07:.118);
+          upper.rotation.y-=nod*.071;
+          head.rotation.x+=nod*.117;
+        }else if(d.habit==="reach"){
+          neck.rotation.x-=lift*.098;
+          upper.rotation.x+=nod*.043;
+          head.rotation.y-=nod*.195;
+          jaw.rotation.x+=nod*.108;
+        }else if(d.habit==="trail"||d.habit==="dart"){
+          head.rotation.y+=rest*.136*Math.sin(beat*2.4)*Math.abs(turn);
+          upper.rotation.x-=lift*.075;
+          jaw.rotation.x+=nod*.074;
+        }else if(d.habit==="call"){
+          upper.rotation.x-=lift*.071;
+          jaw.rotation.x+=nod*.186;
+        }else if(d.habit==="step"||d.habit==="pluck"){
+          head.rotation.x+=lift*.108;
+          jaw.rotation.x+=nod*(.092+.066*Math.cos(beat*8.));
+          head.rotation.z+=nod*.086;
+        }else if(d.habit==="flank"||d.habit==="track"){
+          neck.rotation.y-=lift*.12;
+          head.rotation.y-=nod*.115;
+        }
       }
       for(let i=0;i<r.tail.length;i++){
         const t=bones[r.tail[i]];t.rotation.y=habit.tail*active*((.025+i*.027)*Math.sin(time*(calm?.48:.74)+w-i*.57)

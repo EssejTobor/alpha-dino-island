@@ -64,7 +64,7 @@
     const stage=window.createStudioStage($("scene"));
     const all={...I.species,godzilla:{name:"Godzillasaurus",letter:"G",fictional:true,visitor:true}};
     const entries=Object.entries(all).sort((a,b)=>a[1].name.localeCompare(b[1].name));
-    const type=(id,s)=>s.visitor?"Visitor":s.aerial||I.speciesArt[id]&&!I.waterwayBuilds[id]?"Supplied":"Original";
+    const type=(id,s)=>s.visitor?"Visitor":s.aerial||I.speciesArt[id]&&!I.waterwayBuilds[id]&&!I.landDesigns[id]?.archiveStudy?"Supplied":"Original";
     const art=(id,s)=>{
       if(s.aerial)return "flier";
       const family=I.landDesigns[id]?.family;
@@ -117,7 +117,7 @@
         rex:"Inspect toe release and jaw alignment.",raptor:"Check foot lift during quick changes of direction.",
         styracosaurus:"Inspect knee flexion on the recovery step.",spino:"Check sail flex and tail balance on turns.",
         allosaurus:"Use slow walking as the reference for foot contact.",plesiosaurus:"Compare flipper timing with the earlier study."};
-      $("review").textContent=(spec.visitor?"Visit study":spec.fictional?"Fictional resident":priority(key,spec)?"In review":"Further work pending")+" · "+
+      $("review").textContent=spec.aerial?"Watch the wings fold on the upstroke and extend into a glide.":(spec.visitor?"Visit study":spec.fictional?"Fictional resident":priority(key,spec)?"In review":"Further work pending")+" · "+
         (check[key]||(spec.visitor?"Preview the gesture in place. Check distance and timing in play.":spec.aquatic?"Inspect banking and propulsion at both speeds.":
           I.speciesArt[key]?"Check the close rig against the distant silhouette.":I.landDesigns[key]?.face?"Inspect the cheek, throat and shoulders in clay.":"Review anatomy and materials up close."));
       const head=node("div",null,"letter"),text=node("div");
@@ -157,7 +157,7 @@
     async function select(id){
       key=id;spec=all[id];detail="near";$("detail").value=detail;
       $("detail").querySelector('[value="candidate"]').hidden=!["rex","trike","raptor","brachio"].includes(id);
-      $("detail").querySelector('[value="study"]').hidden=id!=="plesiosaurus";
+      $("detail").querySelector('[value="study"]').hidden=id!=="plesiosaurus"&&!I.landDesigns[id]?.archiveStudy;
       state=poses()[0][0];$("state").replaceChildren(...poses().map(([value,label])=>new Option(label,value)));
       $("variant").disabled=!!spec.visitor;$("contact").disabled=!!(spec.aquatic||spec.aerial);
       for(const btn of speciesList.children)btn.setAttribute("aria-current",String(btn.dataset.key===key));
@@ -205,7 +205,7 @@
         fields($("measure"),{"Length":dist(m.length),"Height":dist(m.height),"Width":dist(m.width),
           "Triangles":m.triangles.toLocaleString(),"Bones":m.bones,"Materials":m.materials,"Mesh buffers":(m.bytes/1048576).toFixed(2)+" MiB",
           "Texture maps":m.textures,"Model setup":Math.round(m.loadMs)+" ms","Source file":m.source});
-        $("lodNote").textContent=detail==="candidate"?"Studio sculpt for review. Close shows the supplied island model.":m.adaptive?"Close and Distant use the island’s detail switch.":"The same model is used at all viewing distances.";
+        $("lodNote").textContent=detail==="study"?"Earlier rig for comparison. Close-up shows the island model.":detail==="candidate"?"Studio sculpt for review. Close shows the supplied island model.":m.adaptive?"Close and Distant use the island’s detail switch.":"The same model is used at all viewing distances.";
         $("detail").disabled=!m.adaptive&&key!=="plesiosaurus";
         $("detail").querySelector('[value="far"]').disabled=!m.adaptive;
         $("meshInfo").textContent=m.triangles.toLocaleString()+" tris · "+m.bones+" bones";

@@ -45,7 +45,7 @@
     // Lift the dark source pigments before daylight and shadows are applied.
     // Scaling all channels equally preserves the markings' hue. Reflectance
     // stays below white so the teeth and sunlit scales retain detail.
-    const response=key==="alphahybrid"?"0.060":"0.480";
+    const response=key==="alphahybrid"?"0.115":"0.480";
     const sampleMap="#include <map_fragment>";
     const diffuseSkin=[sampleMap,
       "float pigment = max(max(diffuseColor.r, diffuseColor.g), diffuseColor.b);",
@@ -55,6 +55,8 @@
       shader.fragmentShader=shader.fragmentShader.replace(sampleMap,diffuseSkin);
     };
     material.customProgramCacheKey=()=>"hybrid-hide-"+key;
+    const profile=island.landDesigns[key];
+    if(profile.eyeShell)island.finishArchiveSkin(T,material,{eyeShell:profile.eyeShell,quills:true});
     const shared={data,geometry,material,inverseBinds};
     resources.set(key,shared);
     return shared;

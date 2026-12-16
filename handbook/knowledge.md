@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-knowledge
-version: "0.2.0"
+version: "0.3.0"
 title: Knowledge
 type: standard
 summary: "How to recover the meaning of a request, preserve decisions and distinguish the world, its residents and the player’s progress."
 created: 2026-12-15 7:52 PM EST
-updated: 2026-12-15 11:57 PM EST
+updated: 2026-12-16 12:14 AM EST
 tags: [handbook, knowledge]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -18,18 +18,22 @@ The user can ask for more space between encounters and suggest one dinosaur per 
 
 Read the whole request, including annotations, pictures, qualifications and later corrections. Recover earlier decisions from the affected plan and standard. Follow [the decision rule](../AGENTS.md#decision-needed-flag) if the sources still leave a choice that matters now.
 
-For each connected change, separate what the user chose from possible methods, current behavior and results. Preserve the date, scope and supplied reason for a consequential decision. A later change to one priority can leave the rest intact. A quotation can still be a suggestion. If the reason is missing, say so. Identify any inference and its basis.
+For each connected change, separate what the user chose from possible methods, current behavior and results. Preserve the date, scope and supplied reason for a consequential decision. A later change to one priority can leave the rest intact. Quoting a suggestion, adding it to a plan or committing the file leaves its authority unchanged. If the reason is missing, say so. Identify any inference and its basis.
 
-For example, the [December 15 spacing proposal](../plans/now.md#animals-no-longer-crowd-the-player) contains several different answers.
+Consider the [December 15 spacing comparison](../plans/now.md#animals-no-longer-crowd-the-player). A single account can answer several questions with different degrees of certainty.
 
 | Question | What the account supports |
 | --- | --- |
 | What experience matters? | Frequent, distinct encounters with room to look around. A deliberate herd can be an exception. |
-| Why did the beach feel crowded? | In 0.11.0 the placement rule, nearby active animals and visibility combined. Changing only the number drawn can hide the symptom. |
-| What did the comparison establish? | In one staggered layout, 86% of 300 trail stops had one or two potential sightings. Most were forest samples. The test estimated sight lines before motion. |
-| What remains to decide or test? | The spacing rule and pass threshold are proposals. A family walk can reveal long gaps between letter opportunities even when the count looks good. |
+| Why check beyond one patch of land? | An animal just across a boundary can be in the same view. Limiting each patch independently can leave the player surrounded. |
+| What did the comparison establish? | After tuning, 171 of 300 trail stops had one estimated sighting and 89 had two. That gives 260 stops with one or two. The estimates cannot tell us which animals the child noticed. |
+| What remains to decide or test? | Does the family have time to stop and play? A walk can reveal long gaps between chances to answer even when the sighting count looks good. |
 
-Check both directions. From the original, find each material decision, limit and reason in the resulting work. From the work, trace each requirement, example and claim of success back to its source. Look especially at acceptance conditions where a suggestion could become mandatory. Carry corrections through the dependent instructions and checks. For a request that includes implementation, follow the change through [the working game](workflow.md#from-idea-to-release).
+Work through one connected change at a time. A single paragraph can settle the purpose of an action, suggest a control, illustrate the words on it and leave the reward open. Keep the purpose beside the action. Carry the suggested control and wording as options. Identify which part actually depends on the reward decision. Check what a later contributor would think your wording rules out.
+
+**Check both directions.** From the original, find each material decision, limit and reason in the resulting work. From the work, trace each requirement, example and claim of success back to its source. Look especially at acceptance conditions where a suggestion could become mandatory. Carry corrections through the dependent instructions and checks. For a request that includes implementation, follow the change through [the working game](workflow.md#from-idea-to-release).
+
+When incorporating a substantial original design, use the [integration audit](audit.md#integration-audit). Keep originals available until an [authorized move](../archive/STANDARDS.md#original-handoffs).
 
 ### What the original establishes
 
@@ -50,7 +54,7 @@ When substantial original material exists only in chat and later work depends on
 | Evidence, original examples or measurements | [Workshop](../agents-workshop/STANDARDS.md). Keep private playtest material local. Summarize conditions and limits for readers without the files. |
 | What changed and when | [Changelog](../CHANGELOG.md) |
 
-Link to a source when available. For a decision made only in conversation, preserve the substance and reason in the affected work. Keep exact wording when the words themselves matter. Leave out unrelated discussion and private details. Before closing a plan item, move any lasting lesson to the place where a future edit could undo it.
+Link to a source when available. For an authorized change based on a decision made only in conversation, preserve the substance and reason in the affected work. Keep exact wording when the words themselves matter. Leave out unrelated discussion and private details. Before closing a plan item, move any lasting lesson to the place where a future edit could undo it.
 
 ## Terms and distinctions
 

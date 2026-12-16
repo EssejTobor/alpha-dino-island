@@ -166,7 +166,7 @@
       if(l.lower) worldRotation(l.lower,q2.copy(l.floorQ).multiply(l.lower.rotation));
       worldRotation(l.foot,q2.copy(l.floorQ).multiply(l.foot.rotation));
     }
-    const pace=hipHeight*(four?.62:.84);
+    const pace=hipHeight*(four?.62:key==="giganotosaurus"?.76:.84);
     const pivot=Math.max(pace*.5,...limbs.map(l=>Math.hypot(l.sole.x,l.sole.z)));
     let ground=null,lastTime=NaN,lastX=NaN,lastZ=0,lastYaw=0,phaseKey=0;
     let gait=0,turn=0,load=0,lower=0,reach=0,opening=0,guard=0,bow=0,prevState="",since=0;
@@ -232,7 +232,11 @@
       pose(head,breath*.015+reach*.095+bow*.24-.072*search,
         scan*(attentive?.11:.045)+turn*.09+search*.16*Math.sin(glance*1.7),
         -turn*.035+bow*(stunned?.97:0)+search*(attention?.tilt??0)*Math.sin(glance));
-      pose(jaw,opening+search*.086*(.5+.5*Math.sin(glance*3.6)),0,0);
+      // A slow inhale, then a short head check and jaw release.
+      const scent=attention&&!attentive&&!attack&&!feeding&&!stunned?
+        (1-load)*ease((Math.cos(glance+.63)-.17)/.81):0;
+      if(scent)head.bone.rotateX(-.051*scent);
+      pose(jaw,opening+search*.086*(.5+.5*Math.sin(glance*3.6))+.112*scent,0,0);
       tail.forEach((j,i)=>{
         const travel=i/Math.max(1,tail.length-1);
         pose(j,breath*.008+lower*.045,Math.sin(gait*tau-i*.52)*load*(.029+.038*travel)

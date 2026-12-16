@@ -16,7 +16,8 @@
     const paired=["longneck","pliosaur","turtle"].includes(shape);
     // Long bodies lead the bank before the tail swings round. Limit
     // reversal speed even for shorter swimmers with a long jaw.
-    const maxTurn=Math.min(3.55,2.95+4/spec.length);
+    const pliosaur=shape==="pliosaur";
+    const maxTurn=shape==="croc"?2.55:pliosaur?2.78:Math.min(3.55,2.95+4/spec.length);
     let last,heading,height,x,z,phase,effort,stun,bite,bank,pitch,moving;
     const motion={};
     const finish=I.swimmerEyes[key],signals={blink:{value:0},gaze:{value:0}};
@@ -47,7 +48,8 @@
         effort=effortGoal;stun=Number(still);bite=Number(snap);bank=0;pitch=0;
         phase=offset+t*frequency*(.22+.78*effort)*(1-stun);
       }else if(dt>0){
-        const follow=1-Math.exp(-dt*5);
+        // The broad paddles should finish their stroke as the trunk rolls.
+        const follow=1-Math.exp(-dt*(pliosaur?2.52:5));
         effort+=(effortGoal-effort)*follow;
         stun+=(Number(still)-stun)*follow;
         bite+=(Number(snap)-bite)*(1-Math.exp(-dt*16));
@@ -76,6 +78,12 @@
       motion.drift=(1-clamp(effort,0,1))*(1-stun);
       pose.rotation.z+=motion.drift*.063*Math.sin(.82*swell);
       pose.rotation.x-=motion.drift*.035*inspect;
+      if(shape==="croc")pose.position.y-=.068;
+      if(key==="tylosaurus"){
+        // Pause on an extended power stroke, then roll into the next sweep.
+        pose.rotation.z+=.095*motion.look;
+        pose.rotation.x-=.04*inspect*(1-stun);
+      }
       motion.phase=phase;motion.effort=drive;motion.stun=stun;motion.bite=bite;motion.bank=bank;
       signals.gaze.value=motion.look;
       stroke(t,speed,state,offset,motion);

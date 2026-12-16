@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-documents
-version: "0.6.0"
+version: "0.7.0"
 title: Documents
 type: standard
 summary: "Where guidance belongs, how to write folder standards and how to maintain document identity."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-15 11:57 PM EST
+updated: 2026-12-16 12:12 AM EST
 tags: [handbook, documentation, metadata, naming, versions, standards]
 related: [alpha-dino-island-handbook-writing, alpha-dino-island-handbook-verification]
 ---
@@ -73,7 +73,7 @@ Code files and model files do not carry this header. They are described by the `
 | `LICENSE` | What others may do with the game's own code (MIT). Licences for others' work sit with that work. |
 | `.gitignore`, `.gitattributes` | What git leaves out of the public repository (test results, recordings, downloaded source models), and how it stores line endings. |
 
-Use [Plans](../plans/STANDARDS.md) for unfinished work. Before retiring a document, preserve lasting decisions, repair links and check for other uses and authority to remove it. Follow [Plan history](../archive/STANDARDS.md#original-handoffs) to protect original material. Git history can recover only committed versions.
+Use [Plans](../plans/STANDARDS.md) for unfinished work. Before proposing removal, trace incoming links, tools, portable copies, credits and any use as historical evidence. A template can guide every new species without ever loading in the game. Preserve lasting decisions, repair links and establish [authority to remove it](../AGENTS.md#decision-needed-flag). Follow [Plan history](../archive/STANDARDS.md#original-handoffs) to protect original material. Git history can recover only committed versions.
 
 ## Versions
 
@@ -102,6 +102,6 @@ For instance, establish how an animal moves before specifying the space it needs
 
 ### When responsibility changes
 
-Keep a shared rule in one place. Explain consequences and link across folders where a contributor could miss a dependency. Keep reasons, exceptions and examples that change the reader’s decision.
+Place a shared rule at the narrowest level that covers everyone who needs it. Explain consequences and link across folders where a contributor could miss a dependency. Keep reasons, exceptions and examples that change the reader’s decision.
 
-Identify gaps between requirements and the working game. Link future changes to plans until they take effect. When a responsibility changes, follow [AGENTS.md](../AGENTS.md#decision-needed-flag) and update its standard and the project map together. A new instance of a documented pattern can use the existing map entry. Preserve an empty `.gitkeep` in each approved empty folder.
+Identify gaps between requirements and the working game. When describing a move, name the present owner and the intended destination. Explain when an earlier limitation must survive a comparison so a repair can be judged separately. Link future changes to plans until they take effect. When a responsibility changes, follow [AGENTS.md](../AGENTS.md#decision-needed-flag) and update its standard and the project map together. A new instance of a documented pattern can use the existing map entry. Preserve an empty `.gitkeep` in each approved empty folder.

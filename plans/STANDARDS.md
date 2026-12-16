@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-standards
-version: "0.7.0"
+version: "0.8.0"
 title: Plans standards
 type: standard
 summary: "How to resume an assignment, preserve choices and close work without losing the reasoning behind it."
 created: 2026-12-08 5:13 PM EST
-updated: 2026-12-15 11:55 PM EST
+updated: 2026-12-16 12:14 AM EST
 tags: [standards, plans, now, next, on-hold, questions, release]
 related: [alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold, alpha-dino-island-plans-questions, alpha-dino-island-handbook-workflow, alpha-dino-island-plans-animal-development, alpha-dino-island-archive-standards]
 ---
@@ -28,11 +28,13 @@ A contributor returning without the conversation should be able to name the curr
 
 For discussion or a read-only review, answer in chat. When asked to maintain a plan, recover the decisions already in force and update the active proposal as the discussion develops. A direction can be settled while the first build still awaits approval. Keep related choices together while the user judges the experience. If the user also requests implementation, follow [Workflow](../handbook/workflow.md).
 
+When a request develops over several turns, keep one account of the decision in the affected item. Start with the experience Jesse wants and [compare the alternatives](../handbook/game-design.md#design-the-experience) while the choice is open. Distinguish Jesse’s priorities from the order a contributor recommends. If Jesse changes the order, check whether any later task still depends on the old sequence.
+
 Preserve what an example establishes. A family asking for room to look around can suggest a density without fixing it. Preserve the goal and compare the options. Keep provisional numbers visibly provisional wherever they recur, including in acceptance conditions. Leave unrelated ideas at their source.
 
 ### Writing an item
 
-Give each item a descriptive heading. Use prose, a table or bullets to make the relevant answers easy to find.
+Give each item a descriptive heading. Use [Writing](../handbook/writing.md#choose-the-opening) to put the reader’s next decision first. Cover the relevant questions in the form that makes them easiest to answer. A short correction can fit in a sentence.
 
 - **What** changes for the family or contributor? Where does the work belong and what must remain intact?
 - **Why** does it matter? Retain the reason that explains the choice or would justify revisiting it. Mark a missing reason as unknown. Ask only if the answer affects a decision.
@@ -55,7 +57,7 @@ For example, a model passing a visual review changes the animal plan. It changes
 
 ### Closing an item
 
-Before the item leaves a plan, preserve useful decisions, reasons and checks where a future change could lose them. Carry remaining work and limits forward. Remove the closed entry and repair dependent links. A historical claim stays dated. Use [Workflow](../handbook/workflow.md#from-idea-to-release) for accepted releases and completed environment work. A small authorized correction can proceed directly without creating a milestone.
+Before the item leaves a plan, preserve useful decisions, reasons and checks where a future change could lose them. Carry remaining work and limits forward. Remove the closed entry and repair dependent links. A historical claim stays dated. If the plan incorporated original design material, follow the [audit criteria](../handbook/audit.md#when-to-seek-review) before declaring that work complete. Use [Workflow](../handbook/workflow.md#from-idea-to-release) for accepted releases and completed environment work. A small authorized correction can proceed directly without creating a milestone.
 
 ## Good enough
 

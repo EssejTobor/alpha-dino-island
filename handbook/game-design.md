@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-game-design
-version: "0.1.0"
+version: "0.2.0"
 title: Game design and systems engineering
 type: standard
 summary: "How to turn a family play goal into a recommendation, a testable model and an implementation handoff."
 created: 2026-12-15 11:52 PM EST
-updated: 2026-12-15 11:52 PM EST
+updated: 2026-12-16 12:14 AM EST
 tags: [handbook, game-design, engineering, simulation]
 related: [alpha-dino-island-handbook-knowledge, alpha-dino-island-handbook-verification, alpha-dino-island-plans-standards]
 ---
@@ -19,6 +19,12 @@ Start with a moment the family should enjoy. Explain what the child can notice o
 1. **Describe the play.** Follow the family through a typical outing. Include a quiet stretch, a choice, its consequence and a return. Find where the intended experience breaks. A child can enjoy spotting an animal even if it never prompts a letter question.
 2. **Separate the goal from the guess.** Recover [agreed decisions](knowledge.md#how-to-use-a-handoff), observations and open choices. Propose specific requirements from the goal. Label any invented target and explain why it would help. Preserve explicit constraints until Jesse changes them.
 3. **Compare approaches.** Include the simplest credible alternative. Predict where each succeeds and fails for the family. For example, increasing the number of animals can increase sightings while leaving long gaps between playable questions. Increasing question frequency can interrupt exploration. Decide which failure matters and what observation could change the recommendation.
+
+### When two fixes solve different problems
+
+Suppose a grown-up keeps missing the chance to help an animal. The child might not recognize that it needs help. Or the child might recognize it immediately while the grown-up struggles to select it. A clearer pose could help the first family. More forgiving controls could help the second, at the risk of selecting a nearby animal by mistake.
+
+Watch where the attempt breaks down before recommending a change. If the child calls out the animal and the grown-up selects its neighbour, study selection. Test a pair close together as well as a lone animal. If the child never notices the animal, a successful selection test leaves the original problem open.
 
 ## Engineer the system
 
@@ -35,6 +41,6 @@ When numbers drive the choice, do the least analysis that can distinguish the al
 
 ## Hand off the recommendation
 
-Lead with how the outing changes and why. State the strongest drawback and what evidence would reverse the choice. Give the next contributor the proposed rules, ownership, units, failure cases, checks and remaining decisions. A small repair may need only one worked example.
+Use [Writing](writing.md#choose-the-opening) to lead with how the outing changes and why. State the strongest drawback and what evidence would reverse the choice. Give the next contributor the proposed rules, ownership, units, failure cases, checks and remaining decisions. Trace the [affected routes](workflow.md#follow-the-change-through-play) so a contributor can explain what a later implementation should preserve. A small repair may need only one worked example.
 
 For an authorized planning assignment, [update the affected plan](../plans/STANDARDS.md#keeping-plans-current) and link the evidence. Keep proposed targets provisional in the checks as well as the text. A design review can end with a recommendation. Implementation begins when authorized. Jesse and the family judge whether the result is enjoyable.

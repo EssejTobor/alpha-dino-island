@@ -128,7 +128,7 @@ window.createStudioStage=function(canvas) {
     light(lighting);
   }
   function display(){
-    trace.visible=!!model&&options.contact&&!spec.aquatic;dirty=true;
+    trace.visible=!!model&&options.contact&&!spec.aquatic&&!spec.aerial;dirty=true;
     grid.visible=options.grid||trace.visible;person.visible=options.person;
     if(!model)return;
     for(const [m,source] of originals){
@@ -154,7 +154,8 @@ window.createStudioStage=function(canvas) {
     const ticket=++token;
     release();
     key=id;spec=entry;details=null;
-    const study=detail==="study",visitor=entry.visitor;
+    const archiveStudy=I.landDesigns[id]?.archiveStudy;
+    const study=detail==="study"&&!archiveStudy,visitor=entry.visitor;
     if(visitor||study||id==="giganotosaurus"||(id==="allosaurus"&&detail==="near"))
       await I.loadSafariSkin(id);
     if(ticket!==token)return;
@@ -168,13 +169,14 @@ window.createStudioStage=function(canvas) {
         group.position.y=pose(travelled,3.82-travelled,Math.max(0,elapsed-.17-3.82/3.2));
       },dispose:skin.dispose};
     }else if(study) model=I.makeReferencePlesiosaurus(T);
+    else if(detail==="study"&&archiveStudy)model=I.makeArchiveStudy(T,id,variant);
     else if(detail==="candidate") model=I.makeLandStudy(T,id,variant);
     else model=I.makeCreature(T,id,variant);
     const a=model;
     a.group.scale.setScalar(visitor?1:.97+.06*variant);
     a.setViewDistance?.(detail==="far"?500:1,"standard");
     const timeout=performance.now()+12000;
-    if(detail==="near"&&!entry.aquatic&&a.setViewDistance&&I.speciesArt[id]&&id!=="allosaurus"){
+    if(detail===(archiveStudy?"study":"near")&&!entry.aquatic&&a.setViewDistance&&I.speciesArt[id]&&id!=="allosaurus"){
       while(!a.mesh.userData.archiveSource){
         if(ticket!==token)return;
         if(performance.now()>timeout)throw Error("No close model for "+entry.name);
@@ -255,6 +257,11 @@ window.createStudioStage=function(canvas) {
         if(n)target.lerp(t.divideScalar(n),.78);
       }
       framing=Math.max(faceRadius*1.65,faceRadius*2.05/camera.aspect);
+      if(spec.aerial){
+        target.z+=span*.069;
+        target.y-=span*.045;
+        framing*=1.34;
+      }
     }else if(options.person){
       framing=Math.max(framing,2.55,(size.z+1.25)*1.32/camera.aspect);
       target.y=Math.max(center.y,deck.position.y+.85);

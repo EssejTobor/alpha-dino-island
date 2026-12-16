@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-writing
-version: "0.3.0"
+version: "0.4.0"
 title: Writing
 type: standard
 summary: "How to explain a decision to Jesse, preserve its meaning for a contributor and verify that each reader can use the account."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-15 11:52 PM EST
+updated: 2026-12-16 12:14 AM EST
 tags: [handbook, writing, documentation]
 related: [alpha-dino-island-handbook-documents]
 ---
@@ -18,24 +18,21 @@ For project proposals, including proposals in chat, write as the person responsi
 
 ## Choose the opening
 
-Before drafting, identify what the reader came to understand, decide, do or verify. Read the request, relevant decisions, corrections and source material. Establish what the family should experience and what someone needs to know to judge it.
+Before drafting, decide what the reader should be able to understand, choose, do or check. Read the request, corrections and [governing sources](knowledge.md#how-to-use-a-handoff). If two readings would lead to different work, look for the decision that settles it. Bring Jesse only the [choice that still needs his judgment](../AGENTS.md#decision-needed-flag).
 
-| Reader’s task | What belongs first |
+“Write up the Studio exit” can mean several things. The opening should answer the question the reader actually has.
+
+| Reader’s task | A useful opening |
 | --- | --- |
-| Learn to play | What the player sees, which control to use and what happens next. |
-| Decide whether to try a design | What happens to the family today, what you recommend changing, why it helps and the most important cost or uncertainty. |
-| Review an experiment | What you compared, what changed, what that establishes and what still needs a playtest. |
-| Resume a plan | The intended outcome, current position, next action and any decision that prevents it. |
-| Implement an agreed change | The behavior to preserve or change, who owns it and how to recognize success. |
-| Investigate a fault | A reproducible starting point, the action, the expected behavior and what happened instead. |
+| Get back to play | If you opened Studio from the Visitor Center, choose **Back to game**, then **Resume** on the island. |
+| Judge a proposed change | If the browser keeps Studio open, the grown-up has to remember which tab to find after dismissing a message. I’d keep the directions beside **Back to game** until they leave. That costs space on a small screen. |
+| Investigate a failure | Enter Studio from the Visitor Center. Choose **Back to game**, then **Resume**. Compare the outing and position with the ones you left. Open Studio directly and check that the return button stays hidden. |
 
-For a design review, write the opening so Jesse can stop there and explain the decision to someone else. If he needs to approve something, name exactly what approval covers. If a limitation could reverse the recommendation, put it beside the recommendation.
+The middle row illustrates a proposal. The [Studio code](../agents-workshop/tools/dinosaur-studio.js) currently uses an alert if the tab stays open. The family would need to try the alternative to judge whether the extra directions help.
 
-For example, a report on wildlife might begin this way.
+For a design review, lead with what happens to the family today, what you recommend, why and the strongest drawback. State what the evidence can establish and exactly what approval would cover. Jesse should be able to stop there and explain the choice to someone else.
 
-> A child can point out a healthy dinosaur and still have no letter to answer. I recommend trying an optional **Identify** action on the current island first. In the simulation, that gave the child more chances to play than moving the animals did. The family still needs to judge whether stopping to answer feels fun or interrupts the walk.
-
-That gives Jesse a choice. A developer can then follow the evidence to learn how the test counted an opportunity and which animals qualify.
+For a plan, give the outcome, current position, next action and anything preventing it. For a standard, explain which decisions belong together and why. For a review, lead with the finding that most affects the next decision. Say what you examined, what went wrong, who it affects and what would settle it. If nothing material failed, say what the check covered and where it stopped.
 
 ## Give readers a way into the detail
 
@@ -45,7 +42,7 @@ Develop the reasoning in the order a reader needs it. Start with the experience.
 
 A short opening can support a substantial document. Keep the detail that explains a decision or lets someone act. Remove abandoned discussion, drafting history and repetition unless an earlier failure explains why a tempting approach would fail again. A separate technical document makes sense when the procedure or evidence needs maintenance independently of the decision. Link both ways and keep each fact in one authoritative place.
 
-Use familiar words. Define unfamiliar terms at first use. Keep the same name for the same thing across the game, plans and handbook. Explain distinctions where they change the answer. A dinosaur can exist in a saved world, be visible from a trail, or be close enough to interact with. Counting one of these cannot establish the other two.
+Use familiar words. Define unfamiliar terms at first use. Keep the same name for the same thing across the game, plans and handbook. Use [shared terms](knowledge.md#terms-and-distinctions) when a distinction recurs. Explain distinctions where they change the answer. A dinosaur can exist in a saved world, be visible from a trail, or be close enough to interact with. Counting one of these cannot establish the other two.
 
 Use prose for reasoning, tables for comparisons, bullets for independent points and numbered steps when order matters. Keep exact controls, filenames, commands, seed values and tolerances where someone needs them. Give distances in metres and dimensions as side × side. Use a diagram when the arrangement matters and give its conclusion in words.
 
@@ -55,9 +52,13 @@ For a consequential choice, keep the problem, constraint, recommendation and con
 
 Jesse may describe an experience and suggest a fix in the same sentence. Recover the experience first. Treat the suggested method or number as a hypothesis unless he has settled it. Test it, point out a conflict or propose a better way to achieve the goal. Preserve an explicit decision even when you would have chosen differently.
 
-For example, moving a predator farther from camp can preserve a peaceful start and still leave a child staring at a motionless animal. A useful proposal explains why the child needs to see it moving safely. A useful check has the grown-up wait at camp to observe it, then approach to check whether an encounter remains possible.
+“Make it easier to get back” gives a contributor a direction. Here is an example of how to explain the reason to someone designing a replacement.
 
-When you use a source, preserve the relationships that make it useful. A child needs time to recognize an animal, tell the grown-up and wait for a response. More sightings can shorten that time. Explain the sequence before presenting a count. When a reason is unknown, say so. Identify your interpretation and the evidence behind it. Keep quotations exact, mark omissions and distinguish a quotation from a paraphrase or proposed wording.
+> The grown-up opened Studio to show the child a dinosaur. When they finished, they had to find the island among the browser tabs. Opening the island again could start a different outing. Whatever control we use, the family needs to recognize the way back and continue the outing they left.
+
+The last sentence explains what should survive a change of controls. A [check of the return](verification.md#follow-the-affected-routes) can establish continuity. To learn whether the control is easy to find, let the family try it without pointing it out.
+
+When you use a source, preserve the relationships that make it useful. A child needs time to recognize an animal, tell the grown-up and wait for a response. A fast pass might show several animals without leaving time to stop. Explain the sequence before presenting a count. When a reason is unknown, say so. Identify your interpretation and the evidence behind it. Keep quotations exact, mark omissions and distinguish a quotation from a paraphrase or proposed wording.
 
 ## Explain how the parts depend on one another
 
@@ -65,7 +66,11 @@ Explain which part makes a choice, which other parts use it, what must change to
 
 For example, a pronunciation belongs with the animal. The question card and notebook both present it. A correction needs one source and a check in both places. Changing the layout of the notebook should leave the spoken name and letter answer alone. If either display changes to use a shortened name, the child still needs to recognize which dinosaur the question concerns.
 
-Give each presentation a purpose. A control label helps a grown-up act now. A family guide explains what will happen. A contributor’s note explains which behavior a replacement control must preserve. Check that all three give compatible answers.
+### When the same idea appears in several places
+
+Give each presentation a purpose. A control label helps a grown-up act now. A family guide explains what will happen. A contributor’s note explains which behavior a replacement control must preserve. Check that all three give compatible answers. Someone following a direct link may have missed an earlier explanation. Give them the context they need where they arrive.
+
+When connecting two subjects, say what the reader learns from seeing them together. A pronunciation on a question card helps the grown-up read a name aloud. Seeing it again in the notebook lets the family practise without waiting for another encounter. That relationship should survive a change in where the notebook opens.
 
 ## Make the boundary clear
 
@@ -94,15 +99,23 @@ Describe a plausible failure that could pass the obvious check. Give the startin
 
 For example, the game and world editor can agree perfectly while both placing the same species at every lake. Test the rule against a new world in which that species is ineligible. Its appearance would expose the exception even if both screens agree.
 
-Report the measured value separately from the threshold, the units and the precision of the measurement. A label rounded to 27 m cannot establish whether an animal was within a 27 m limit. A child answering with the first letter highlighted leaves open whether they can identify it by sound. Use [Verification](verification.md) to choose the smallest check that answers the question.
+Report the measured value separately from the threshold, the units and the precision of the measurement. Suppose a proposed action works up to and including 27 m and the display rounds to the nearest metre. At 27.0 m and 27.4 m both labels would read “27 m”. Only the first should offer the action. Those are predictions. To report a result, check the actual distance, label and action together.
+
+A child answering with the first letter highlighted leaves open whether they can identify it by sound. Use [Verification](verification.md) to choose the smallest check that answers the question.
+
+## Keep the explanation current
+
+When a decision changes, update the passage that will guide someone’s next action. Trace its effect on examples, instructions and acceptance conditions. Preserve dated findings and say when a new version or a different question limits their use. Keep agreed future work in [Plans](../plans/STANDARDS.md) until it takes effect.
+
+If a reader could follow a summary and do the wrong thing, correct the summary. A qualification hidden in a technical note cannot rescue an inaccurate opening.
 
 ## Check the writing through use
 
 For a small correction, read the passage in context and verify the affected fact or link. For substantial writing, do the following before handing it over.
 
-1. Read the opening alone. Can Jesse explain the problem, recommendation, consequence, evidence limit and next decision without knowing the implementation?
+1. Read the opening alone. Can the intended reader answer the question they came with? For a proposal, can Jesse explain the choice, consequence, evidence limit and next decision?
 2. Follow the document as a contributor arriving without the chat. Locate what to do, why, what must survive and how to check it. Try a nearby case where the answer changes.
 3. Compare the account with the original request, corrections, observations and [decisions](knowledge.md#how-to-use-a-handoff). Look for missing reasons, stronger claims, examples turned into obligations and authority the user never gave.
-4. Check the opening, affected examples, links, plan entries and acceptance conditions together. Preserve dated findings and make clear when they have been superseded. If a chat message explains a consequential point better, improve the document and repeat the affected check.
+4. Follow the links from the usual starting point and check the [document conventions](documents.md). If a chat message explains a consequential point better, improve the document and repeat the affected check.
 
-Keep the active choice and next action in [Plans](../plans/STANDARDS.md). Follow [Documents](documents.md) for identity and revisions and [Audit](audit.md) when independent review would help. The reader needs the resulting explanation and any remaining limitation. Leave the drafting process out of it.
+Use [Audit](audit.md#when-to-seek-review) to decide when someone else should try the task. The reader needs the resulting explanation and any remaining limitation. Leave the drafting process out of it.

@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.8.1"
+version: "0.9.0"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-15 11:59 PM EST
+updated: 2026-12-16 12:15 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,12 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Contributor decisions, writing and review — 2026-12-16
+
+[AGENTS.md](AGENTS.md) and the [handbook](handbook/STANDARDS.md) now follow the repaired Kowalcic.com guidance where the same decisions arise here. The [writing guide](handbook/writing.md) shows how to explain one feature to a family, a decision maker and a contributor investigating a fault. The [workflow](handbook/workflow.md#follow-the-change-through-play) gives one contributor responsibility for the combined result. [Audit](handbook/audit.md) distinguishes a protected reference from a fresh reviewer and explains how to check a handoff against its original.
+
+Checked the instructions against a discussion with a proposed fix, an authorized change that crosses folders and a request to incorporate a design. Checked document revisions, identifiers, links and the handbook index. The earlier coordination entry for an unavailable workbook retains its dated correction. Corrected the [workshop standard](agents-workshop/STANDARDS.md) after comparing Studio’s two entry routes and file references with the five files in the portable list. These were source checks by the author. The game version is unchanged.
 
 ## Coordinating sessions and recovering plans — 2026-12-15
 

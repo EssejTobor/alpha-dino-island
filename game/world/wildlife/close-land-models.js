@@ -53,11 +53,11 @@
   // braced pose using display time only, then leave the skeleton untouched.
   function settle(model){
     const pose=model.animate;
-    let transition,previous,elapsed=0,lastRig;
+    let transition,previous,elapsed=0,lastRig,lastGeometry;
     model.animate=(time,speed,state,phase,terrain,frame)=>{
       const bones=model.mesh.skeleton.bones;
-      if(state!=="stunned"||previous===undefined||time<previous||lastRig!==bones){
-        lastRig=bones;
+      if(state!=="stunned"||previous===undefined||time<previous||lastRig!==bones||lastGeometry!==model.mesh.geometry){
+        lastRig=bones;lastGeometry=model.mesh.geometry;
         transition=null;previous=time;
         return pose(time,speed,state,phase,terrain);
       }
@@ -82,9 +82,13 @@
   }
   // Studio can inspect the full-resolution candidate without altering the island's asset selection.
   I.makeLandStudy=(T,key,variant)=>previous(T,key,variant);
-  I.makeCreature=(T,key,variant)=>{
+  I.makeCreature=(T,key,variant)=>I.landDesigns[key]?.archiveStudy?
+    previous(T,key,variant):supplied(T,key,variant);
+  I.makeArchiveStudy=supplied;
+  function supplied(T,key,variant){
     const model=previous(T,key,variant),spec=I.species[key];
-    if(spec?.predator&&!spec.aquatic&&model?.mesh?.skeleton)settle(model);
+    const profile=I.originalBuilds[key]||I.landDesigns[key];
+    if(spec?.predator&&(profile?.display||profile?.attention)&&model?.mesh?.skeleton)settle(model);
     if(!keys.has(key))return model;
     const mesh=model.mesh,geometry=mesh.geometry,material=mesh.material,release=model.dispose;
     // Asset loading may finish between animation and draw, or while the
@@ -96,7 +100,6 @@
       if(lastPose)animate(...lastPose.slice(0,5),0);
     }
     if(model.setLandGeometry)model.animate=(...args)=>{lastPose=args;animate(...args);};
-    const profile=I.originalBuilds[key]||I.landDesigns[key];
     let used=null,loading=false,near=false,disposed=false,failed=false,local;
     function uninstall(){
       if(!used)return;
