@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.9.0"
+version: "0.10.0"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 12:15 AM EST
+updated: 2026-12-16 12:17 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,12 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Animal presentation and coastal flight — 2026-12-16
+
+The [50 selected animals](plans/animal-development.md) received work on appearance, movement or both. The island now uses the articulated Iguanodon. Its supplied mesh remains available in Dinosaur Studio under **Earlier rig**. Quetzalcoatlus circles Beach Base and appears in Studio under **Air**. Qianzhousaurus remains on land.
+
+Offline Chrome checks covered all 50 Studio models, 11 swimming routes, the wild flight and guide discovery. The [development review](plans/animal-development.md#december-16-review) separates measured movement from visual judgments. This work has not been released.
 
 ## Contributor decisions, writing and review — 2026-12-16
 

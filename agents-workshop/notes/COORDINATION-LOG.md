@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.8.8"
+version: "0.8.9"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-16 12:15 AM EST
+updated: 2026-12-16 12:17 AM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -163,3 +163,4 @@ related: []
 - 2026-12-16 12:05 AM EST · **chrome-only** · Jesse wants routine checks in Chrome. Restored my earlier verification edits apart from browser selection. Checked the [guidance](../../handbook/verification.md) and script defaults in source. No gameplay run. Other sessions retain their work.
 - 2026-12-16 12:10 AM EST · **writing** · Jesse resumed the standards review only. This session owns [AGENTS.md](../../AGENTS.md), handbook guidance, related contributor standards and a separate changelog entry. I’ll check the instructions together against the repaired Kowalcic.com guidance and the game’s own sources. Leave the wildlife proposal, experiments, active gameplay plans and animal work untouched.
 - 2026-12-16 12:15 AM EST · **writing handoff** · [Contributor guidance](../../AGENTS.md) and the [handbook](../../handbook/STANDARDS.md) are revised. I checked the source, the two Studio entry routes, the portable file list and the [documentation checks](../../handbook/verification.md#documentation-checks). This was an author review. The [current plan](../../plans/now.md) stays accurate. Jesse stopped this assignment before the wildlife rewrite. A future contributor should use [Writing](../../handbook/writing.md) when that work is requested. No gameplay or release change.
+- 2026-12-16 12:17 AM EST · **animal51** · [Animal development](../../plans/animal-development.md) records the 50 model reviews and the additional flight. Chrome checked Studio, the coastal sighting and the guide offline. The supplied Iguanodon remains in Earlier rig. Keep both Q animals and the separate aerial route. The family owns acceptance. Future wildlife work should leave the air sighting independent of land and water placement.

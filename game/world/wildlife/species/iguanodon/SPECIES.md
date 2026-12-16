@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-species-iguanodon
-version: "0.2.0"
+version: "0.3.0"
 title: Iguanodon
 type: reference
 summary: Iguanodon in the playable island, including its habitat, movement, interactions and model.
 created: 2026-12-08 10:40 PM EST
-updated: 2026-12-15 8:34 PM EST
+updated: 2026-12-16 12:17 AM EST
 tags: [species]
 related: [alpha-dino-island-world-wildlife-standards]
 ---
@@ -21,7 +21,7 @@ related: [alpha-dino-island-world-wildlife-standards]
 
 ## Body
 
-- Large. In its initial model pose it measures 8.84 m long, 3.28 m tall and 1.97 m wide. The species definition uses 8.81 m for length, 2.27 m for targeting height and 0.94 m for collision radius.
+- Large. In its initial model pose it measures 8.81 m long, 3.25 m tall and 2.02 m wide. The species definition uses 8.81 m for length, 2.27 m for targeting height and 0.94 m for collision radius.
 - Movement: walks at 0.96 m/s, with a fast speed of 2.57 m/s.
 - Diet: Plants.
 
@@ -41,4 +41,4 @@ Heal it when it is hurt.
 
 ## Look
 
-The local [model](model.js). The model’s colours and materials travel with it. Artist, original and licence are in the [credits](../../../../../CREDITS.md).
+The island uses the [articulated sculpt](../../articulated-models.js) with a short beak, strong cheeks and thumb spikes. Select **Earlier rig** in Dinosaur Studio for the [supplied model](model.js). Its artist, original and licence are in the [credits](../../../../../CREDITS.md).
