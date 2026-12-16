@@ -1,18 +1,20 @@
 ---
 id: alpha-dino-island-readme
-version: "0.27.0"
+version: "0.27.1"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-16 12:02 PM EST
+updated: 2026-12-16 12:17 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
 
 # Alpha Dino Island
 
-A first-person dinosaur adventure for a parent and a young child to play together. Explore an island on foot, by helicopter and by submarine. When you face a predator or help an injured plant-eater, the child types the first letter of its name — **T** for *Tyrannosaurus*, **S** for *Stegosaurus*.
+**Alpha Dino Island is a free computer game you play side by side with a young child who’s learning the alphabet.** You steer with the mouse while your child spots dinosaurs and picks where to explore next. You can walk across the island, fly a helicopter or take a submarine out to sea.
+
+When you find a hurt dinosaur or face a predator, the game shows you its name and how to say it. Read the name aloud together and let your child find the first letter on the keyboard. The right letter can help a *Stegosaurus* back to its feet or stop a *Tyrannosaurus rex* in its tracks.
 
 ![A Brachiosaurus beside the trail at Beach Base.](agents-workshop/readme-images/beach-brachiosaurus.jpg)
 

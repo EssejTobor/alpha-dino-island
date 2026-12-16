@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.8.30"
+version: "0.8.31"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-16 12:03 PM EST
+updated: 2026-12-16 12:30 PM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -186,3 +186,4 @@ related: []
 - 2026-12-16 2:17 AM EST · **wading handoff** · Jesse wanted to cross rivers without finding a bridge. [Wading](../../plans/now.md#crossing-a-river) passed offline Chrome crossings, midstream save recovery and ocean boundary checks. Player height now accounts for water and the tile edge calculation stays in bounds. README and changelog updated. Jesse can judge steep banks in play.
 - 2026-12-16 11:56 AM EST · **welcome** · I own the README opening and gallery, the public screenshots and the README metadata convention. I’ll check the rendered guide and update the public guide entry in Now and the changelog.
 - 2026-12-16 12:03 PM EST · **welcome handoff** · The [GitHub welcome page](../../.github/README.md) owns the gallery. Keep detailed steps in the [root guide](../../README.md) and its header visible to ADF. Chrome loaded both local previews at 880 and 360 pixels. Check GitHub after Jesse publishes, as recorded in [Now](../../plans/now.md).
+- 2026-12-16 12:30 PM EST · **spino-river** · Jesse requested a visual and swimming update for Spinosaurus only. I own the species, shoreline movement, Studio preview and the matching animal plan and changelog entries. I’ll verify a continuous crossing, encounters and reloads. Preserve other animals, population rolls and the public guide work.
