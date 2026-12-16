@@ -39,7 +39,10 @@ window.DinoIsland.createGround = function (world) {
     const cx=Math.floor(x/world.tileSize),cz=Math.floor(z/world.tileSize);
     const tile=world.chunks.get(cx+","+cz);
     if(!tile) return world.terrain.soil(x,z);
-    const tx=(x-cx*world.tileSize)/world.gridStep,tz=(z-cz*world.tileSize)/world.gridStep,i=Math.floor(tx),j=Math.floor(tz);
+    // A step just below zero can round to the last vertex of the previous
+    // tile. Sample the last cell at its far edge, never beyond its vertices.
+    const tx=(x-cx*world.tileSize)/world.gridStep,tz=(z-cz*world.tileSize)/world.gridStep;
+    const i=Math.min(world.intervals-1,Math.floor(tx)),j=Math.min(world.intervals-1,Math.floor(tz));
     const u=tx-i,v=tz-j,k=j*(world.intervals+1)+i,h=tile.heights;
     const b=h[k+1],c=h[k+world.intervals+1];
     if(u+v<1)return h[k]+(b-h[k])*u+(c-h[k])*v;
@@ -58,8 +61,8 @@ window.DinoIsland.createGround = function (world) {
       bound: Math.hypot(w, d) / 2, bottom, top, sight, walk});
   }
 
-  function circle(x, z, r, bottom, top, sight = true) {
-    if(!world.omitPlant)world.obstacles.push({x, z, r, bottom, top, sight});
+  function circle(x, z, r, bottom, top, sight = true, rock = false) {
+    if(!world.omitPlant)world.obstacles.push({x, z, r, bottom, top, sight, rock});
   }
 
   function indexSolids() {
@@ -78,33 +81,62 @@ window.DinoIsland.createGround = function (world) {
     }
   }
 
-  function hitsSolid(x, z, radius, fixed) {
+  function supportHeight(x, z, radius, fixed, feet, floor) {
     const items = fixed || (world.solidCells && radius <= 3 ? world.solidCells.get(world.cellKey(Math.floor(x / 12), Math.floor(z / 12))) || world.emptyCell : world.allSolids);
     for (const ob of items.boxes) {
       const dx = x - ob.x, dz = z - ob.z;
       if (ob.walk === false || Math.abs(dx) > ob.bound + radius || Math.abs(dz) > ob.bound + radius) continue;
       const u = Math.abs(dx * ob.c - dz * ob.s) - ob.hw;
       const v = Math.abs(dx * ob.s + dz * ob.c) - ob.hd;
-      if (u <= radius && v <= radius && Math.hypot(Math.max(0, u), Math.max(0, v)) <= radius) return true;
+      if (u <= radius && v <= radius && Math.hypot(Math.max(0, u), Math.max(0, v)) <= radius) return null;
     }
     for (const ob of items.obstacles) {
-      if ((x - ob.x) ** 2 + (z - ob.z) ** 2 < (radius + ob.r) ** 2) return true;
+      if ((x - ob.x) ** 2 + (z - ob.z) ** 2 >= (radius + ob.r) ** 2) continue;
+      if (!ob.rock || feet < ob.top) return null;
+      floor = Math.max(floor, ob.top);
     }
-    return false;
+    return floor;
+  }
+
+  // Let walkers wade across inland channels without raising the actual bed
+  // used by the submarine. Beyond the coast they need the bottom or a deck.
+  const wadingDepth=.55;
+  function playerGround(x,z){
+    return Math.max(ground(x,z),world.terrain.surface(x,z)-wadingDepth);
+  }
+  function footing(x,z,wading,clearance){
+    const y=ground(x,z),water=world.terrain.surface(x,z);
+    if(!wading)return y<water+clearance?null:y;
+    if(y>=water-wadingDepth)return y;
+    return z>world.terrain.coastAt(x)?null:water-wadingDepth;
+  }
+  function onDeck(x,z){
+    return world.onDeck(world.tideBridge,x,z) || world.decks.some(deck=>world.onDeck(deck,x,z));
+  }
+  function walkingSurface(x, z, radius, feet, fixed, wading=true) {
+    const y=footing(x,z,wading,.22);
+    if(y===null)return null;
+    if(!fixed && world.parkedAircraft){
+      const p=world.parkedAircraft,dx=x-p.x,dz=z-p.z,c=Math.cos(p.yaw),s=Math.sin(p.yaw);
+      if(Math.abs(dx*c-dz*s)<1.37+radius && Math.abs(dx*s+dz*c)<2.65+radius) return null;
+    }
+    // Submerged stones below the wading floor can't block a step.
+    if(wading && y<world.terrain.surface(x,z))feet=Math.max(feet,y);
+    const floor = supportHeight(x, z, radius, fixed, feet, y);
+    if (floor === null) return null;
+    for (const [dx, dz] of [[radius, 0], [-radius, 0], [0, radius], [0, -radius]]) {
+      const px=x+dx,pz=z+dz,h=footing(px,pz,wading,.14);
+      if(h===null)return null;
+      if(Math.abs(h-y)>radius*.86+.18){
+        // Climb the steep banks but never step sideways up onto a bridge.
+        if(!wading || !world.terrain.onBank(x,z) || onDeck(x,z) || onDeck(px,pz))return null;
+      }
+    }
+    return floor;
   }
 
   function walkable(x, z, radius = .38, fixed) {
-    const y = ground(x, z);
-    if(!fixed && world.parkedAircraft){
-      const p=world.parkedAircraft,dx=x-p.x,dz=z-p.z,c=Math.cos(p.yaw),s=Math.sin(p.yaw);
-      if(Math.abs(dx*c-dz*s)<1.37+radius && Math.abs(dx*s+dz*c)<2.65+radius) return false;
-    }
-    if (y < world.terrain.surface(x,z) + .22 || hitsSolid(x, z, radius, fixed)) return false;
-    for (const [dx, dz] of [[radius, 0], [-radius, 0], [0, radius], [0, -radius]]) {
-      const h = ground(x + dx, z + dz);
-      if (h < world.terrain.surface(x+dx,z+dz) + .14 || Math.abs(h - y) > radius * .86 + .18) return false;
-    }
-    return true;
+    return walkingSurface(x, z, radius, -Infinity, fixed, false) !== null;
   }
 
   function clearSight(from, to) {
@@ -147,5 +179,5 @@ window.DinoIsland.createGround = function (world) {
     }
     return true;
   }
-  return {groundColor, makeBed, soilHeight, ground, block, circle, indexSolids, walkable, clearSight};
+  return {groundColor, makeBed, soilHeight, ground, playerGround, block, circle, indexSolids, walkable, walkingSurface, clearSight};
 };

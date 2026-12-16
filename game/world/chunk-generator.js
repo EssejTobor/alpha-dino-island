@@ -211,8 +211,8 @@
         ridge:"Redstone Ridge",forest:"Canopy Forest"}[world.terrain.biome(x,z)];
     }
     reset(world.terrain.seed);
-    return {start: {x: 0, z: 48, yaw: 0}, map, habitats, relays, supplies, ground: world.ground, walkable: world.walkable, clearSight: world.clearSight, portraitClear: world.portraitClear,
-      inStudioGallery:world.inStudioGallery,
+    return {start: {x: 0, z: 48, yaw: 0}, map, habitats, relays, supplies, ground: world.ground, walkable: world.walkable, walkingSurface: world.walkingSurface, clearSight: world.clearSight, portraitClear: world.portraitClear,
+      inStudioGallery:world.inStudioGallery, playerGround:world.playerGround,
       get terrain(){return world.terrain;},
       get watershed(){return world.terrain.watershed;},waterAt: world.waterAt,waterClear:world.clearSight,hullFloor: world.hullFloor,underwater: world.underwater,setSubmarineShell:shell=>{world.submarineShell=shell;},
       flightStream: world.flightStream,flightFloor: world.flightFloor,landingSite: world.landingSite,validLanding: world.validLanding,setAircraftShell:mesh=>{world.aircraftShell=mesh;},

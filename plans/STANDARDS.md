@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-standards
-version: "0.8.0"
+version: "0.8.1"
 title: Plans standards
 type: standard
 summary: "How to resume an assignment, preserve choices and close work without losing the reasoning behind it."
 created: 2026-12-08 5:13 PM EST
-updated: 2026-12-16 12:14 AM EST
+updated: 2026-12-16 12:43 AM EST
 tags: [standards, plans, now, next, on-hold, questions, release]
 related: [alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold, alpha-dino-island-plans-questions, alpha-dino-island-handbook-workflow, alpha-dino-island-plans-animal-development, alpha-dino-island-archive-standards]
 ---
@@ -21,7 +21,7 @@ A contributor returning without the conversation should be able to name the curr
 | [Now](now.md) | Resume the current assignment. Open with scope, status, next action, limits and what must stay intact. Identify the target version when relevant and distinguish it from the accepted game. |
 | [Next](next.md) | See the roadmap. Distinguish the user’s priorities from a recommended sequence or a longer-term possibility. Link to current work for context. |
 | [On hold](on-hold.md) | Locate deferred work and the reason if known. Keep it paused until the user resumes it. |
-| [Questions](questions.md) | Resolve choices the user needs to make. Identify what each affects, what can proceed and when a later choice becomes relevant. |
+| [Questions](questions.md) | List only decisions that require Jesse’s judgment and block currently authorized work. |
 | [Animal development](animal-development.md) | Resume work on the selected animals and check evidence for each one. Wildlife distribution has its own decisions. |
 
 ### Planning with the user
@@ -40,7 +40,9 @@ Give each item a descriptive heading. Use [Writing](../handbook/writing.md#choos
 - **Why** does it matter? Retain the reason that explains the choice or would justify revisiting it. Mark a missing reason as unknown. Ask only if the answer affects a decision.
 - **Done when** describes a result someone can observe, a nearby case that must keep working and what the user needs to judge. Name suggested checks separately from agreed requirements.
 - **Evidence so far** for active work gives the date, starting conditions, result and limits. Link available checks or state what remains untested. An experiment with a separate loader cannot establish that the distributed game works.
-- **Question** and **What it blocks** explain an unresolved choice and its consequence. Link the affected work and point back from it. For an option, give the condition that would make the choice relevant.
+- **Questions.** Name the specific authorized step that cannot proceed, explain why Jesse must decide, recommend an answer and link both ways. Continue independent work. When nothing qualifies, write “There are no outstanding decisions requiring Jesse’s attention.”
+
+Contributors decide routine technical details. Keep design hypotheses with the proposal, experimental values beside the implementation and tests, and future creative choices with the work that would make them relevant. A suggested label range can be tested. A permanent change to what happens to a fallen animal needs Jesse’s judgment when that work becomes active.
 
 Keep the detailed account in one place. Update the opening, order and affected links together when priorities change. Identify where the user’s answer changes the work. Keep the decision and reason there, then retire the answered question. Give each plan `type: plan` and its own document revision.
 
@@ -65,4 +67,4 @@ The plans distinguish active, later and paused work from unresolved decisions. A
 
 ## How we check
 
-Read the opening alone, then compare it with the detailed work and the user’s direction. Check that the accepted version agrees with the changelog. Follow a question to the affected choice and back. Look for answered questions, duplicate instructions and suggestions turned into obligations. Trace a completed item’s lasting lesson to its current home.
+Read the opening alone, then compare it with the detailed work and the user’s direction. Check that the accepted version agrees with the changelog. For each question, verify that the work is authorized and blocked, then follow the link to the affected choice and back. Look for answered questions, duplicate instructions and suggestions turned into obligations. Trace a completed item’s lasting lesson to its current home.

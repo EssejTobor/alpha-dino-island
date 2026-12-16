@@ -67,6 +67,9 @@ window.DinoIsland.createWorldDatabase = function (validate) {
         }else if(old?.deleted || old?.checkpoint>=entry.checkpoint){
           tx.abort();
         }else{
+          // Renaming changes only the directory. A late save from another tab
+          // must keep the name the family chose, including a cleared name.
+          if(old)entry.worldName=old.worldName??"";
           directory.put(entry,id);
           images.put(bytes,id);
         }
@@ -89,8 +92,9 @@ window.DinoIsland.createWorldDatabase = function (validate) {
   async function write(w){
     validate(w);
     const [SQL,db]=await open();
-    const {worldId,seed,checkpoint}=w;
-    await replace(db,worldId,{worldId,seed,checkpoint,updated:Date.now()},image(SQL,w));
+    const {worldId,seed,checkpoint,worldName}=w;
+    const updated=Number.isSafeInteger(w.savedAt) && w.savedAt>0 && w.savedAt<=Date.now()?w.savedAt:Date.now();
+    await replace(db,worldId,{worldId,seed,checkpoint,worldName,updated},image(SQL,w));
   }
   async function recover(db){
     let keys;
@@ -127,8 +131,23 @@ window.DinoIsland.createWorldDatabase = function (validate) {
     }),
     read:id=>enqueue(async()=>{
       const [SQL,db]=await open();
-      const bytes=await request(db.transaction("images").objectStore("images").get(id));
-      return unpack(SQL,bytes,id);
+      const tx=db.transaction(["images","directory"]);
+      const [bytes,entry]=await Promise.all(["images","directory"].map(store=>request(tx.objectStore(store).get(id))));
+      return {...unpack(SQL,bytes,id),worldName:entry.worldName??""};
+    }),
+    rename:(id,worldName)=>enqueue(async()=>{
+      const [,db]=await open();
+      return new Promise((resolve,reject)=>{
+        const tx=db.transaction("directory","readwrite"),directory=tx.objectStore("directory");
+        const current=directory.get(id);
+        tx.oncomplete=()=>resolve();
+        tx.onabort=()=>reject(tx.error||Error("World missing"));
+        current.onsuccess=()=>{
+          const entry=current.result;
+          if(!entry || entry.deleted)tx.abort();
+          else directory.put({...entry,worldName},id);
+        };
+      });
     }),
     remove:id=>enqueue(async()=>{
       const [,db]=await open();

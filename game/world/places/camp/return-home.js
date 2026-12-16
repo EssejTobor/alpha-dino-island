@@ -1,6 +1,7 @@
 window.DinoIsland.createReturnHome = function (game) {
   "use strict";
   function land(){
+    game.resetFooting();
     game.equipment.land();game.pilot.reset();Object.assign(game.player,game.park.start,{pitch:-.048});game.placeCamera();
     game.setPhase("explore");game.ui.field(game.player,game.park.area(game.player.x,game.player.z),true);
   }

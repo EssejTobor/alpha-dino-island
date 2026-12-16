@@ -10,13 +10,13 @@ window.DinoIsland.createHunting = function (wildlife) {
     return best;
   }
 
-  function sight(a,point,height=wildlife.S.eye) {
+  function sight(a,point,eyeY) {
     wildlife.probeA.copy(a.position);wildlife.probeA.y+=Math.min(2,a.spec.reachHeight*a.scale);
-    wildlife.probeB.set(point.x,wildlife.park.ground(point.x,point.z)+height,point.z);
+    wildlife.probeB.set(point.x,eyeY,point.z);
     return wildlife.park.clearSight(wildlife.probeA,wildlife.probeB);
   }
 
-  function seesAnimal(a,b) {return sight(a,b.position,Math.min(2,b.spec.reachHeight*b.scale));}
+  function seesAnimal(a,b) {return sight(a,b.position,wildlife.park.ground(b.position.x,b.position.z)+Math.min(2,b.spec.reachHeight*b.scale));}
 
   function away(a,from,range) {
     const dx=a.position.x-from.x,dz=a.position.z-from.z,d=Math.hypot(dx,dz)||1;
@@ -57,7 +57,8 @@ window.DinoIsland.createHunting = function (wildlife) {
   }
 
   function decidePredator(a,time,player,protectedUntil,d) {
-    const seesPlayer=!player.piloting && !player.diving && !wildlife.park.isSafe(player.x,player.z) && d<a.spec.alertRange*a.temper && sight(a,player);
+    const seesPlayer=!player.piloting && !player.diving && !wildlife.park.isSafe(player.x,player.z) &&
+      d<a.spec.alertRange*a.temper && sight(a,player,wildlife.park.playerGround(player.x,player.z)+wildlife.S.eye);
     if(a.state==="warn"){
       const victim=a.attack?.target;
       const valid=a.attack && (!victim || (victim.active && victim.id===a.attack.id && !victim.resolved && victim.state!=="down"));

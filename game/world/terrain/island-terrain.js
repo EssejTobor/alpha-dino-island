@@ -85,6 +85,11 @@
     const surface=(x,z)=>-.48+.88*smooth(68,-43,z)*smooth(67,38,Math.abs(x-anchorX))*smooth(-93,-80,z);
     const lakeDistance=(x,z)=>Math.hypot((x-lake.x)/23,(z-lake.z)/20);
     const streamWidth=z=>6.7+5*smooth(32,71,z);
+    // Include the sloping margins of the channels, even on the dry side.
+    function onBank(x,z){
+      return Math.abs(z-riverAt(x))<8 || (inBasin(x,z) &&
+        (lakeDistance(x,z)<1.32 || (z>lake.z && z<coastAt(x) && Math.abs(x-channel(z))<streamWidth(z)+7)));
+    }
     function habitat(x,z){
       if(inBasin(x,z)){
         if(lakeDistance(x,z)<1.10)return "lake";
@@ -189,7 +194,7 @@
       padCache.set(id,best);
       return best;
     }
-    return {sector,landingPatch,seed,watershed,habitat,surface,oldTrail,footDistance,inBasin,channel, size, step, height, soil, trail, routeAt, forkWidth, riverAt, coastAt, cover, biome, chunkAt,
+    return {sector,landingPatch,seed,watershed,habitat,surface,onBank,oldTrail,footDistance,inBasin,channel, size, step, height, soil, trail, routeAt, forkWidth, riverAt, coastAt, cover, biome, chunkAt,
       decorationSeed:(cx,cz) => hash(seed,cx,cz,2)};
   };
 })();

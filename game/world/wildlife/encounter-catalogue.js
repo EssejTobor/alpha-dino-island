@@ -10,39 +10,70 @@
     roaming:{label:"Roaming predator",state:"wander",seconds:8,travel:8},
     injured:{label:"Injured",state:"down"}
   });
-  const habitatTags={
-    river:["delta","marsh"],forest:["forest","valley"],ridge:["pass","plaza"],
-    meadow:["valley","delta","plaza"],beach:["marsh","delta"]
-  };
+  // Decide danger before choosing a letter. Paired path rolls spread
+  // opportunities out without changing the configured predator probability.
+  function activity(seed,rules,x,z,p){
+    const role=I.siteRandom(seed,x,z,51);
+    let roll=role();
+    if(p.lane!==undefined){
+      // Spread the three meadow rolls evenly. At the family setting only
+      // one can be a predator, whichever way the child turns first.
+      roll=(I.siteRandom(seed,0,0,55)()+(p.lane+1)/3)%1;
+    }else if(p.trail){
+      const pair=Math.floor(p.index/2);
+      const swap=I.siteRandom(seed,p.trail,pair,54)()<.5?1:0;
+      roll=(roll+(p.index+swap)%2)/2;
+    }
+    const predators=rules.predators/100;
+    if(roll<predators)return "roaming";
+    if(roll<predators+(1-predators)*rules.injured/100)return "injured";
+    if(role()*100<rules.travelling)return "travelling";
+    return role()*100<rules.resting?"resting":"grazing";
+  }
 
-  I.makeEncounters=(seed,rules)=>{
-    const land=Object.keys(I.species).filter(k=>I.species[k].enabled && !I.species[k].aquatic && !I.species[k].aerial);
-    return function choose(cx,cz,biome,trail=false){
-      // Separate streams keep a change in activity odds from rerolling species.
-      const rand=I.siteRandom(seed,cx,cz,2);
-      const predatorShare=rules.predators/100;
-      let chance=rand();
-      // Pair neighbouring trail opportunities. One samples the lower half
-      // of the distribution and one the upper half, in seed-chosen order.
-      // This reduces long runs of healthy sightings at the same overall odds.
-      if(trail){
-        const row=Math.floor((-cz-2)/2);
-        const first=I.siteRandom(seed,0,Math.floor(row/2),17)()<.5?0:1;
-        chance=(chance+((row+first)%2))/2;
+  // Assign initials without replacement locally. Each 288 by 432 m area is
+  // shuffled independently, including sites beyond the current view.
+  I.makeEncounters=(seed,rules,site)=>{
+    const species=I.species, pools=[new Map(),new Map()];
+    for(const key of Object.keys(species).sort()){
+      const s=species[key];
+      if(!s.enabled || s.aquatic || s.aerial)continue;
+      const pool=pools[+s.predator];
+      if(!pool.has(s.letter))pool.set(s.letter,[]);
+      pool.get(s.letter).push(key);
+    }
+    const letters=pools.map(pool=>[...pool.keys()].sort());
+    const plans=new Map(), width=6, depth=9;
+    // Some letters occur only among predators. Give those letters a better
+    // chance during an already selected predator encounter. Never add a threat.
+    const weight=(role,l)=>role && !pools[0].has(l)?3:1;
+    function initial(role,used,draw){
+      const options=letters[role], fresh=options.filter(l=>!used.has(l));
+      const deck=fresh.length?fresh:options;
+      let ticket=draw*deck.reduce((sum,l)=>sum+weight(role,l),0);
+      return deck.find(l=>(ticket-=weight(role,l))<0);
+    }
+    function plan(left,top){
+      const items=[],used=new Set();
+      for(let x=left;x<left+width;x++)for(let z=top;z<top+depth;z++){
+        const p=site(x,z);
+        if(p)items.push({x,z,p,order:I.siteRandom(seed,x,z,30)()});
       }
-      const predator=chance<predatorShare;
-      const pool=land.filter(k=>I.species[k].predator===predator);
-      const tags=habitatTags[biome]||[];
-      const local=pool.filter(k=>tags.includes(I.species[k].habitat));
-      const choices=local.length && rand()<.75?local:pool;
-      const key=choices[Math.floor(rand()*choices.length)];
-      const roll=I.siteRandom(seed,cx,cz,5);
-      let encounter;
-      if(predator)encounter="roaming";
-      else if((trail?(chance-predatorShare)/(1-predatorShare):roll())*100<rules.injured)encounter="injured";
-      else if(roll()*100<rules.travelling)encounter="travelling";
-      else encounter=roll()*100<rules.resting?"resting":"grazing";
-      return {key,encounter};
+      items.sort((a,b)=>a.order-b.order || a.z-b.z || a.x-b.x);
+      for(const {x,z,p} of items){
+        const encounter=activity(seed,rules,x,z,p);
+        const role=+(encounter==="roaming");
+        const letter=initial(role,used,I.siteRandom(seed,x,z,31)());
+        const group=pools[role].get(letter);
+        const key=group?.[Math.floor(I.siteRandom(seed,x,z,32)()*group.length)];
+        if(key)used.add(letter);
+        plans.set(x+","+z,{key,encounter});
+      }
+    }
+    return (cx,cz)=>{
+      const id=cx+","+cz;
+      if(!plans.has(id))plan(Math.floor((cx+3)/width)*width-3,Math.floor((cz+depth-1)/depth)*depth-depth+1);
+      return plans.get(id);
     };
   };
 

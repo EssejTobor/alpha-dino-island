@@ -2,11 +2,26 @@ window.DinoIsland.createFlight = function (game) {
   "use strict";
   function airObserver(){
     const h=game.pilot.aircraft;
-    const altitude=h.y-game.park.ground(h.x,h.z);
-    // Ease back to walking range as the skids approach the ground.
-    const height=game.clamp((altitude-4)/20,0,1);
-    const extraSight=(game.S.wildlifeAirSight-game.S.wildlifeSight)*height;
+    // A pilot can look across a clearing even just above the ground.
+    const extraSight=game.S.wildlifeAirSight-game.S.wildlifeSight;
     return {...h,piloting:true,extraSight};
+  }
+
+  function standBesideHelicopter(exit){
+    game.resetFooting();
+    Object.assign(game.player,exit);
+    game.park.stream(exit.x,exit.z);
+    game.wildlife.sync(game.player,game.r.time);
+    game.r.protection=game.r.time+game.S.recoverySeconds;
+    game.placeCamera();game.setPhase("explore");game.checkpoint();
+  }
+
+  function returnToHelicopter(){
+    if(game.r.phase!=="explore")return;
+    const exit=game.pilot.parkedExit();
+    if(!exit)return;
+    game.wildlife.depart(game.r.time);game.visitor.clear();
+    standBesideHelicopter(exit);
   }
 
   function board(){
@@ -28,10 +43,7 @@ window.DinoIsland.createFlight = function (game) {
       const exit=game.pilot.step(step,{x:game.input.x,y:game.input.y,forward:game.input.walk,
         vertical:game.liftHeld?(game.shiftKeys.size?-1:1):0,sensitivity: game.sensitivity});
       if(exit){
-        Object.assign(game.player,exit);
-        game.park.stream(game.player.x,game.player.z);game.wildlife.sync(game.player,game.r.time);
-        game.r.protection=game.r.time+game.S.recoverySeconds;game.placeCamera();game.setPhase("explore");
-        game.checkpoint();game.toast("On foot · Helicopter parked");break;
+        standBesideHelicopter(exit);game.toast("On foot · Helicopter parked");break;
       }
       game.wildlife.step(step,game.r.time,airObserver(),Infinity);
     }
@@ -50,5 +62,5 @@ window.DinoIsland.createFlight = function (game) {
     if(!game.$("toast").hidden && game.r.time>=game.toastUntil) game.$("toast").hidden=true;
     if(game.r.time>=game.nextCheckpoint) game.checkpoint();
   }
-  return {airObserver, board, requestLanding, fly};
+  return {airObserver, returnToHelicopter, board, requestLanding, fly};
 };

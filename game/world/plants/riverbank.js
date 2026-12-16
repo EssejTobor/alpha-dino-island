@@ -22,7 +22,7 @@ window.DinoIsland.createRiverbank = function (world) {
           const r=.35+.80*rng();
           world.part(world.solidGeo.rock,world.mineral,"#969479",x,bed,z,r,r*.55,r*.84,.12,az);
           world.part(world.reeds,world.leaf,"#82975e",x+.4,bed,z+.28,h*.49,h*.52,h*.49,0,az);
-          world.circle(x,z,r*.85,bed-.10,bed+r*.52);
+          world.circle(x,z,r*.85,bed-.10,bed+r*.52,true,true);
         }
       }
     }

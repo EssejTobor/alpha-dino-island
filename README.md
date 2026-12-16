@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.19.1"
+version: "0.25.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-15 11:58 PM EST
+updated: 2026-12-16 2:16 AM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -77,11 +77,18 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 | Move the mouse | Turn to look around. Move back toward the center of the screen to go straight. |
 | Hold the **left** mouse button | Walk forward. Let go to stop. |
 | Hold **Shift** and the left mouse button | Run. |
+| Tap **Space** on foot | Jump. Keep moving to clear a low rock. Wait until you land to jump again. |
+| Center the crosshair on an animal | See its name, distance and whether it is dangerous. An amber **Injured · Needs help** label marks a hurt plant-eater. Look up to 30 m away on foot or 150 m from the helicopter. |
+| **H** while on foot | Return beside the parked helicopter. Choose **Board helicopter** when you want to fly. |
 | **Right-click** on a predator or hurt plant-eater | See the animal’s full name and how to say it. Ask the child which letter comes first. |
 | Type a letter **A–Z** | Answers the question. Typing another letter replaces it. |
 | **Enter** or the **OK** button | Checks the letter and immediately returns you to the game. After a missed rescue, right-click the same animal to try again. |
 | **Esc** or **Pause** | Pauses the game and shows the map. |
 | House button (**Return to Beach**) | Takes you back to the beach. |
+
+To cross a river, keep walking or running toward the opposite bank. You can also wade across Heron Lake and into the shallows along the beach. Deep ocean water stops you.
+
+Walk around dinosaurs. You stop if you run straight into one and slide along its side if you approach at an angle. When **Right-click to heal** appears, you can start a rescue.
 
 **Getting started:** a helicopter brings you to a beach. Choose **Skip arrival** to start right away. Look through the gate for your first dinosaur, then follow the trail inland.
 
@@ -97,9 +104,13 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 
 ### Saving your world
 
-Choose **Saved worlds** on the title screen. Select an outing and choose **Continue**. The pause menu shows its seed and whether the browser saved the last checkpoint. Use **New from seed** to start another outing on the same island. The short number beside the seed distinguishes separate outings.
+Choose **Saved worlds** on the title screen or in **Pause**. The game selects your most recent outing and marks it **Latest**. Choose **Continue** to pick up where you left off with the same animals.
 
-**Delete world** asks for confirmation and removes only that outing from this browser. Your downloaded copies stay where you put them. Clearing browser data can remove local worlds. Older saves need the version that created them.
+Each world starts with the date and time you last played. Select a world, choose **Rename**, type a name like “Dino Camp” and choose **Save name**. The date stays under the name. Save a blank name to go back to the date alone.
+
+To play again on the same terrain with the latest wildlife, select the world, expand **Start fresh on the same island** and choose **New from seed**. Your original outing stays in the list.
+
+Choose **Delete** and check the name and date before you confirm. This removes only the selected world from this browser. Your downloaded copies stay where you put them. Clearing browser data can remove local worlds. If a file needs an older game version, open it in the version that created it.
 
 To keep a world for good, or move it to another computer, open **Pause** and choose **Save World**. This downloads a small file ending in `.json`. If you chose a save folder, the game writes the copy there. Choose **Open World** and pick that file to open an independent copy.
 
@@ -111,9 +122,11 @@ The game is plain web files: HTML, JavaScript and CSS. It runs entirely on your 
 
 ## Compare wildlife layouts for playtesting
 
-For a temporary test, double-click [the world editor](game/engine/debug/editor.html) in Chrome or Edge. Choose seed **42** and **Generate**. Switch between **A · Family** and **B · Trial**. A uses the current game. B starts with wider spacing. Both share a single chance for a sighting beyond the gate. The nearest dinosaur starts at least 31 m from camp. Seed **5** offers a rescue, **12** starts quietly and **739** has a roaming predator.
+For a temporary test, double-click [the world editor](game/engine/debug/editor.html) in Chrome or Edge. Choose **Random seed**. Switch between **A · Family** and **B · Trial**. A uses the current game. B starts with wider spacing. **Meadow chance** controls whether the game tries to place land animals beyond the gate and on either side. Every dinosaur starts at least 31 m from camp.
 
 Click open land to estimate what a player could spot in a full turn. The white frame shows the nine detailed terrain tiles. The map estimates sightings using distance and cover. Check the full view in play, then walk 10 m and turn again. **Play from camp** always starts the selected layout at Beach Base. Use **Back to editor** to discard the test and return to the comparison.
+
+For a walk with the family, choose **New World** on the title screen. Pick a direction and look for the next land dinosaur as you approach the first. **Continue** keeps the original wildlife layout of a saved world.
 
 The editor remembers the seed, selected layout and one named trial in this browser when local storage is available. **Reset B** restores the trial defaults. Test play never saves progress. Open [index.html](index.html) for family play.
 
@@ -174,8 +187,8 @@ alpha-dino-island/
 │   │   │                 Holds the generator that runs each chunk through the folders below in order.
 │   │   │
 │   │   ├── terrain/      The land: shape, hills, coast, rivers, lake, water and sky. Decides the biome
-│   │   │                 at each spot (beach, meadow, forest, ridge, river, ocean). Wildlife uses the biome
-│   │   │                 to choose suitable animals.
+│   │   │                 at each spot (beach, meadow, forest, ridge, river, ocean). Wildlife checks
+│   │   │                 the ground and water before placing animals.
 │   │   │
 │   │   ├── places/       Spots with a purpose, one folder each. Each place says where it can stand,
 │   │   │   │             builds itself, and sets the character of its surroundings.
@@ -196,10 +209,11 @@ alpha-dino-island/
 │   │   │   │             begins there and which individuals remain. Also handles shared habits such as
 │   │   │   │             grazing, fleeing, defending and hunting.
 │   │   │   │
+│   │   │   ├── population-v3.js   Keeps the previous wildlife rules for existing saves.
 │   │   │   └── species/  ONE FOLDER PER SPECIES: triceratops/, tyrannosaurus-rex/, godzilla/ and so on.
 │   │   │       │         Everything about that animal lives in its folder: its name, how to say it and
-│   │   │       │         its first letter; its body, size and speed; the biomes it lives in, how common
-│   │   │       │         it is and how big its group is; which shared habits it uses and anything only
+│   │   │       │         its first letter, body, size, speed, movement environment and group behavior,
+│   │   │       │         which shared habits it uses and anything only
 │   │   │       │         it does (Godzilla's hug); its game-ready model and skins. The credit for a
 │   │   │       │         model made by someone else is in CREDITS.md.
 │   │   │       └── _template/  The species folder to copy when adding a new animal.
@@ -269,12 +283,12 @@ The main folders (`game/`, `game/world/`, `game/world/places/`, `game/world/wild
 
 **The world builds itself.** It is generated in chunks, squares of land worked out on demand from the world's seed. For each new chunk:
 1. Terrain decides the land's shape and its biome.
-2. The biome decides which places, plants, items and animals can be there, and how many.
-3. Each of those fills itself in by its own rules.
+2. Places, plants and items use the terrain to find suitable positions.
+3. [Wildlife](game/world/wildlife/STANDARDS.md) spaces animals along trails and across open ground. It chooses the kind of encounter, favours different first letters nearby and checks that the animal fits. A forest and a meadow can draw from the same land species.
 
 Neighbouring chunks join up without seams because the land comes from one continuous formula, not pieces stitched together. How many chunks are kept in memory and drawn is a separate question for the engine.
 
-**Each number lives with the thing it describes.** How much wildlife a meadow supports lives with terrain. How big a Triceratops herd is lives in the Triceratops folder. The generator combines them: it fills each biome up to what it supports, using the species that live in that biome.
+**The world remembers its animals.** The seed and placement rules determine where each animal starts. After that, the game remembers the individual, including movement and rescues. Returning to a place or changing detail keeps the same residents.
 
 ## License and credits
 

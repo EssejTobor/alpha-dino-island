@@ -4,6 +4,7 @@
   function makeAudio() {
     let ctx, master, rotorBus, wind, noise, muted = false, suspended = false;
     let desiredRotor = 0, lastRotor = -1, serial = 0;
+    const distant = [];
     function volume() {
       if (master) master.gain.setTargetAtTime(muted || suspended ? 0 : 0.54, ctx.currentTime, 0.035);
     }
@@ -27,6 +28,11 @@
           master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
           rotorBus = ctx.createGain(); rotorBus.gain.value = 0; rotorBus.connect(master);
           wind = ctx.createGain(); wind.gain.value = 0.048; wind.connect(master);
+          // Decode once. A missing or unsupported clip must leave other sounds working.
+          for (const encoded of window.DinoIsland.distantCalls || []) {
+            const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+            ctx.decodeAudioData(bytes.buffer).then(buffer => distant.push(buffer)).catch(() => {});
+          }
           noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
           const samples = noise.getChannelData(0);
           let random = 319, last = 0;
@@ -101,6 +107,19 @@
       if (!master || muted || suspended || ctx.state !== "running") return;
       try {
         switch (kind) {
+          case "distant-call": {
+            if (!distant.length) break;
+            const source = ctx.createBufferSource(), level = ctx.createGain();
+            source.buffer = distant[Math.floor(Math.random() * distant.length)];
+            source.playbackRate.value = 0.94 + Math.random() * 0.1;
+            level.gain.value = 0.12 + Math.random() * 0.035;
+            source.connect(level);
+            const nodes = [level];
+            route(level, Math.random() * 0.9 - 0.45, nodes);
+            disconnectAfter(source, nodes);
+            source.start();
+            break;
+          }
           case "shot":
             tone(285, 885, 0.29, 0.13, "sine");
             tone(570, 1270, 0.21, 0.033, "triangle", 0.025);

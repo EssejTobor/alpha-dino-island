@@ -1,33 +1,57 @@
 (() => {
   "use strict";
   const I=window.DinoIsland;
-  // Dedicated slots allow previously visited offshore cells to acquire their
-  // water residents while keeping every saved land individual's ID intact.
-  I.marineSpawn=function(park,seed,cx,cz,slot,serial){
-    if(!park.waterAt || slot<3 || slot>4)return null;
-    if(park.watershed && slot===3){
-      for(const key of ["sarcosuchus","diplocaulus"]){
-        const p=park.watershed.showcase[key];
-        if(Math.floor(p.x/I.chunkSize)===cx && Math.floor(p.z/I.chunkSize)===cz && park.waterAt(p.x,p.z).depth>1.1)
-          return {key,x:p.x,z:p.z,swimPhase:0};
+  // Test the body at its home and around the actual swimming loop. The
+  // species is chosen from the animals that can turn in this patch of water.
+  function fits(park,key,x,z){
+    const a={key,spec:I.species[key],scale:1.03,record:{homeX:x,homeZ:z,swimPhase:0}};
+    if(swimHeight(park,a,x,z,Math.PI/2)===null)return false;
+    for(let i=0;i<16;i++){
+      a.record.swimPhase=i*Math.PI/8;
+      const p=swimPose(a);
+      if(swimHeight(park,a,p.x,p.z,p.yaw)===null)return false;
+    }
+    return true;
+  }
+
+  I.makeWaterPopulation=(park,seed)=>{
+    const sites=new Map(), size=I.chunkSize;
+    const swimmers=Object.keys(I.species).filter(k=>I.species[k].enabled && I.species[k].aquatic).sort();
+    const ocean=swimmers.filter(k=>I.species[k].habitat==="ocean");
+    const inland=swimmers.filter(k=>I.species[k].habitat!=="ocean");
+    function propose(cx,cz){
+      const id=cx+","+cz;
+      if(sites.has(id))return sites.get(id);
+      const r=I.siteRandom(seed,cx,cz,61), chance=r(), rank=r();
+      let site=null;
+      // Only the watershed and coast have navigable water.
+      if(chance<.72 && cz>=-2 && (cz>=1 || Math.abs((cx+.5)*size-park.watershed.anchorX)<70)){
+        for(let i=0;i<16;i++){
+          const x=(cx+.1+.8*r())*size,z=(cz+.1+.8*r())*size;
+          if(Math.hypot(x-park.start.x,z-park.start.z)<46)continue;
+          const water=park.waterAt(x,z), marine=water.habitat==="marine";
+          if(marine ? chance>=.42 || water.depth<7 :
+            !["lake","estuary","stream"].includes(water.habitat) || water.depth<3)continue;
+          const pool=(marine?ocean:inland).filter(k=>fits(park,k,x,z));
+          if(pool.length){site={x,z,pool,rank};break;}
+        }
       }
+      sites.set(id,site);
+      return site;
     }
-    const shelf=cx===0 && cz===2;
-    const rng=I.random((seed^Math.imul(cx,2246822519)^Math.imul(cz,3266489917)^Math.imul(slot,6673)^serial)>>>0);
-    if(!shelf && slot===4)return null;
-    const x=shelf?(slot===3?22:13):cx*I.chunkSize+14+rng()*20;
-    const z=shelf?(slot===3?99:111):cz*I.chunkSize+17+rng()*16;
-    const water=park.waterAt(x,z),habitat=water.habitat || "marine";
-    if(["lake","estuary","stream"].includes(habitat)){
-      if(water.depth<3)return null;
-      const key=habitat==="estuary"?"sarcosuchus":"diplocaulus";
-      return {x,z,key,swimPhase:rng()*Math.PI*2};
-    }
-    if(cz<2 || habitat!=="marine" || water.depth<7 || !shelf && rng()>.42)return null;
-    const ocean=Object.keys(I.species).filter(k=>I.species[k].aquatic && I.species[k].habitat==="ocean");
-    const key=shelf?(slot===3?"mosasaurus":"plesiosaurus"):ocean[Math.floor(rng()*ocean.length)];
-    return {x,z,key,swimPhase:shelf?(slot===3?0:1):rng()*Math.PI*2};
+    return (cx,cz,slot,serial)=>{
+      if(slot!==3)return null;
+      const p=propose(cx,cz);
+      if(!p)return null;
+      for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
+        const q=propose(i,j);
+        if(q && q.rank>p.rank && Math.hypot(q.x-p.x,q.z-p.z)<32)return null;
+      }
+      const draw=I.siteRandom(seed,cx,cz,62+serial);
+      return {x:p.x,z:p.z,key:p.pool[Math.floor(draw()*p.pool.length)],swimPhase:draw()*Math.PI*2};
+    };
   };
+
   function swimPose(a){
     const r=a.record,p=r.swimPhase,mosa=r.key==="mosasaurus";
     const inland=a.spec.habitat!=="ocean";

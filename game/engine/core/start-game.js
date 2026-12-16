@@ -59,7 +59,6 @@
     game.phaseClock = 0;
     game.toastUntil = 0;
     game.walked = 0;
-    game.callAt = 17;
     game.rafCount = 0;
     game.best = 0;
     game.muted = false;
@@ -86,17 +85,19 @@
     }
     game.supplyMeshes = Array.from({length:game.S.pickupCount},game.makeSupply);
     game.supplies = [];
-    function reset(seed,watershedX,placement){
+    function reset(seed,watershedX,placement,version=I.generatorVersion){
       const next=seed===undefined?(crypto.getRandomValues(new Uint32Array(1))[0]):seed>>>0;
+      game.resetFooting();
       game.park.reset(next,watershedX);game.dive.reset("mini");game.visitor.clear();
       game.diveCourse=[game.dive.berth,{x:game.dive.berth.x,z:game.park.watershed.route[0].z},...game.park.watershed.route];
       game.$("dive-course").value="lake";
       Object.assign(game.r,{seed:next,prior:null,health:game.S.health,score:0,streak:0,charms:0,time:0,protection:0,elapsed:0,arrival:0,encounter:null,relay:null});
       game.r.completed.clear();game.trackSightings=false;game.trackedId=null;game.nextBearing=0;Object.assign(game.player,game.park.start,{pitch:0});
-      game.clearInput();game.toastUntil=0;game.walked=0;game.callAt=16;game.equipment.reset();game.pilot.reset();
+      game.clearInput();game.toastUntil=0;game.walked=0;game.resetCalls();game.equipment.reset();game.pilot.reset();
       game.park.stream(game.player.x,game.player.z);
+      game.generatorVersion=version;
       game.population=placement||I.placementDefaults;
-      game.wildlife.reset(next,game.player,null,0,game.population);game.resetSupplies(next);
+      game.wildlife.reset(next,game.player,null,0,game.population,version);game.resetSupplies(next);
       game.sequence=0;game.nextCheckpoint=8;game.hugPending=false;game.portableStatus="";
       game.park.relays.forEach(p=>game.park.setRelayPower?.(p.id,0));
       game.ui.stats(game.r);game.$("toast").hidden=true;
@@ -106,7 +107,7 @@
       if(game.editorMode) return game.editor.play();
       if(game.worldId) game.checkpoint();
       game.equipment.unlockAudio();game.equipment.suspend(false);reset(seed);
-      game.worldId=game.newWorldId();
+      game.worldId=game.newWorldId();game.worldName="";
       if(flight){setPhase("arrival");game.equipment.arrival(0);}else game.land();
       game.checkpoint();
     }
@@ -119,7 +120,7 @@
       const attacker=game.wildlife.step(dt,game.r.time,game.player,game.r.protection);
       if (game.takeWildlifeBite(attacker)) return distance;
       game.collectMedicalSupply();
-      game.callNearby();
+      game.callNearby(dt);
       if(game.r.time>=game.nextCheckpoint) game.checkpoint();
       return distance;
     }

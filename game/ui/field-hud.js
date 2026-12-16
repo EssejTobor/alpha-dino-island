@@ -8,8 +8,34 @@ window.DinoIsland.createFieldHud = function (screen) {
     screen.el("score").textContent=String(r.score);
   }
 
+  function sighting(hit){
+    const label=screen.el("animal-label");
+    if(!hit){
+      if(!label.hidden)label.hidden=true;
+      return;
+    }
+    const {spec,distance,injured}=hit;
+    if(screen.lastSpecies!==spec || screen.lastInjured!==injured){
+      screen.lastInjured=injured;
+      label.classList.toggle("injured",injured);
+      screen.lastSpecies=spec;
+      screen.el("sighting-name").textContent=spec.name;
+      const carnivore=spec.predator || spec.diet==="carnivore";
+      label.classList.toggle("carnivore",carnivore);
+      screen.el("sighting-kind").textContent=injured?"Herbivore · Injured · Needs help":
+        spec.predator?"Carnivore · Danger":
+        carnivore?"Carnivore · Harmless":"Herbivore · Harmless";
+    }
+    const metres=Math.round(distance);
+    if(screen.lastMetres!==metres){
+      screen.lastMetres=metres;
+      screen.el("sighting-distance").textContent=metres+" m";
+    }
+    if(label.hidden)label.hidden=false;
+  }
+
   function aim(hit,camera,T) {
-    const key=hit?hit.type==="relay"?"Right-click · Use relay":hit.object.spec.predator?"Right-click · Laser taser":"Right-click · Healer":"";
+    const key=hit?hit.type==="relay"?"Right-click · Use relay":hit.object.spec.predator?"Right-click · Laser taser":"Right-click to heal":"";
     if(key!==screen.previousAim){
       screen.previousAim=key;screen.el("reticle").classList.toggle("aimed",Boolean(hit));
       screen.el("target-label").hidden=!hit;screen.el("target-label").textContent=key;screen.el("brackets").hidden=!hit;
@@ -49,5 +75,5 @@ window.DinoIsland.createFieldHud = function (screen) {
     const arrow=Math.abs(angle)<.27?"↑":Math.abs(angle)>2.55?"↶":angle>0?"←":"→";
     label.textContent=arrow+"  New sighting · "+Math.round(Math.hypot(dx,dz))+" m";
   }
-  return {stats, aim, field, bearing};
+  return {stats, aim, field, bearing, sighting};
 };

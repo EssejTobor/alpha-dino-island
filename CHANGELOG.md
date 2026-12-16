@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.10.0"
+version: "0.14.0"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 12:17 AM EST
+updated: 2026-12-16 2:16 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,40 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Wading across rivers — 2026-12-16
+
+Walk or run across rivers and Heron Lake without looking for a bridge. The beach shallows are open and deep ocean water still stops you. Saving in the middle of a crossing lets you continue from that spot.
+
+[Offline Chrome checks](plans/now.md#crossing-a-river) covered both directions, a bridge, a midstream save and two ocean boundaries. This change is unreleased.
+
+## Names and dates for saved worlds — 2026-12-16
+
+**Saved worlds** selects the latest outing and shows when you played each one. Choose **Rename** to add a name. **Delete** repeats the selected world's details before asking you to confirm. Expand **Start fresh on the same island** to reuse its seed.
+
+[Offline Chrome checks](plans/now.md#delete-saved-worlds-inside-the-game) covered a save without a name, recovery after closing, separate progress on the same island, deletion and reopening a downloaded copy. This change is unreleased.
+
+## Injured herbivores, jumping and dinosaur contact — 2026-12-16
+
+The crosshair marks injured herbivores in amber. A missed rescue keeps the label visible and a successful rescue clears it. Press **Space** on foot to jump over low rocks. Walking, running or jumping straight into a land dinosaur stops you. Approach at an angle to slide past.
+
+[Offline Chrome checks](plans/now.md#jumping-and-dinosaur-contact) covered a rescue retry, a running jump, reopening a save made above a rock, contact from both directions and the helicopter controls. This change is unreleased.
+
+## Distant calls during exploration — 2026-12-16
+
+While walking, players occasionally hear a low growl or a Parasaurolophus call over the wind. The game varies the direction, pitch and volume and leaves space between these sounds and nearby animal calls.
+
+Both [sounds](CREDITS.md) played offline in Chrome with the wait shortened for testing. Mute, pause and resume passed. This change is unreleased.
+
+## Crosshair labels and helicopter return — 2026-12-16
+
+Children can name a healthy herbivore without starting a question. Center the crosshair on a land animal or the coastal flier to see its name, distance and whether it poses a threat. The initial limits are 30 m on foot and 150 m from the cockpit. Press **H** on foot to return beside the parked helicopter and board when ready.
+
+[Offline Chrome checks](plans/now.md#crosshair-and-helicopter-return) covered both views, looking away, H as a letter and returning beside the aircraft at Heron Lake. The family still needs to judge the ranges. This change is unreleased.
+
+## Decisions requiring Jesse’s attention — 2026-12-16
+
+[Planning standards](plans/STANDARDS.md) now reserve [Questions](plans/questions.md) for decisions only Jesse can make that block authorized work. Reviewed the queue against the playtest direction and flight handoff. Kept future choices with their roadmap items and label values as test defaults. No gameplay changes.
 
 ## Animal presentation and coastal flight — 2026-12-16
 
