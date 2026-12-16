@@ -15,7 +15,11 @@
   function activity(seed,rules,x,z,p){
     const role=I.siteRandom(seed,x,z,51);
     let roll=role();
-    if(p.trail){
+    if(p.lane!==undefined){
+      // Spread the three meadow rolls evenly. At the family setting only
+      // one can be a predator, whichever way the child turns first.
+      roll=(I.siteRandom(seed,0,0,55)()+(p.lane+1)/3)%1;
+    }else if(p.trail){
       const pair=Math.floor(p.index/2);
       const swap=I.siteRandom(seed,p.trail,pair,54)()<.5?1:0;
       roll=(roll+(p.index+swap)%2)/2;

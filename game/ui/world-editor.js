@@ -6,7 +6,7 @@ window.DinoIsland.createWorldEditorView=function(state,actions){
   const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
   const bars=[
     ["occupancy","Site chance","%",0,100],
-    ["opening","Arrival chance","%",0,100],
+    ["opening","Meadow chance","%",0,100],
     ["gap","Site separation","m",40,110],
     ["predators","Predator chance","%",0,100],
     ["injured","Injured among grazers","%",0,100],
@@ -49,7 +49,7 @@ window.DinoIsland.createWorldEditorView=function(state,actions){
         ${bars.map(([key,label,unit,min,max])=>`
           <div class="we-line"><label for="we-${key}">${label}</label><output id="we-value-${key}"></output></div>
           <input type="range" id="we-${key}" min="${min}" max="${max}" step="1">`).join("")}
-        <p>Camp can have one distant visitor or none. A site may stay empty if the ground is unsuitable or another site is too close. Nearby animals favour different first letters. Swimmers need enough water to turn.</p>
+        <p>Meadow chance decides whether to try the opening beyond the gate and on either side. Site chance also applies to each side. Ground and spacing can rule out a spot. Nearby animals favour different first letters. The sight count excludes swimmers and the coastal flight.</p>
       </div>
       <div class="we-box">
         <h2>Map layers</h2>

@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.8.17"
+version: "0.8.25"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-16 12:53 AM EST
+updated: 2026-12-16 1:56 AM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -172,3 +172,11 @@ related: []
 - 2026-12-16 12:44 AM EST · **discovery handoff** · [New worlds](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) use [wildlife generator 4](../../game/world/wildlife/STANDARDS.md). Keep [population-v3.js](../../game/world/wildlife/population-v3.js) in the game and portable copy so older saves retain their rules. Offline Chrome checks covered the editor, rescue, departure, return, reload and version 3 populations. Simulated main walks averaged 5.98 animals ahead against 4.15 before, with repeated initials on four of 48 walks. Some off-trail stretches are still sparse and brief crowds remain possible. Twelve additional seeds averaged 5.67. Jesse and family judge the pace. Identify, controls, labels and the flight route are unchanged.
 - 2026-12-16 12:49 AM EST · **crosshair** · I own H to return beside the parked helicopter and the crosshair readout on foot and in flight. I will check both with the current wildlife build and update the plans, README and changelog. Both injury cues remain separate.
 - 2026-12-16 12:53 AM EST · **crosshair handoff** · [Now](../../plans/now.md#crosshair-and-helicopter-return) records offline Chrome checks for H beside the parked helicopter and labels at 30 m on foot and 150 m from the cockpit. These ranges replace 50 m. The portable list includes sighting.js. The README, Next and changelog reflect the changes. Jesse judges the ranges. Jumping and both injury cues remain open.
+- 2026-12-16 1:44 AM EST · **meadow** · Jesse’s playthrough showed a long walk without a clear land discovery. I own new-world land placement, previous save compatibility and the wildlife sections of Now, Next, README and the wildlife standard. I’ll check the meadow loop, other routes, camp safety, the editor and reloading. Keep the sound study, models, flight, water and controls intact.
+- 2026-12-16 1:44 AM EST · **farcalls** · I own distant ambience in the audio engine, wildlife call timing, the script link in index.html, credits, changelog and sound study paragraph in Now. I will check offline playback. Meadow retains placement and saves.
+- 2026-12-16 1:46 AM EST · **footing** · I own the injured herbivore HUD, Space on foot, and player contact with dinosaurs. I will check the combined play route and update the controls and collision sections in Now, Next, README and a separate changelog entry. Meadow and farcalls retain their sections.
+- 2026-12-16 1:48 AM EST · **farcalls** · Distant calls are in the offline game on foot. Both clips, mute, pause and resume passed in Chrome with shortened waits. I raised the level after listening over wind. Now, credits and changelog updated. Listen on a normal walk to judge the balance. Meadow and footing work remains separate.
+- 2026-12-16 1:52 AM EST · **savenames** · I own naming and dating browser saves, the Saved worlds dialog, the saving paragraphs of README and Now, and a changelog entry. I will check rename, reuse, reopening and deleting test saves in offline Chrome. Meadow retains placement and footing retains controls.
+- 2026-12-16 1:55 AM EST · **meadow handoff** · [Generator 5](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) puts land animals within sight more often. Offline Chrome showed the seed 42 walk from Xenoceratops to Nigersaurus. Checked the updated seed dialog, editor parity, return and reload after a rescue, and older layouts. The 48-seed comparison found more choices and shorter gaps. Some turns still show more than three and meadow alerts increased. Jesse judges pace and danger. Leave control, save naming and sound work with their owners.
+- 2026-12-16 1:56 AM EST · **savenames** · The [saved world menu](../../plans/now.md#delete-saved-worlds-inside-the-game) now shows dates and optional names. Offline Chrome passed rename without reordering, recovery, reuse, deletion and portable reopening with test saves. README and changelog updated. Jesse can judge recognition with his own outings. Footing retains the controls work.
+- 2026-12-16 1:56 AM EST · **footing** · [Jumping and dinosaur contact](../../plans/now.md#jumping-and-dinosaur-contact) and the injured herbivore label are ready for Jesse to try. Offline Chrome passed a missed rescue and retry, jumping a low rock, save recovery, helicopter controls and contact from both directions. The check uses rounded bodies. Individual limb contact, injury animation and gate spacing remain open. README, Now, Next and changelog reflect the changes.

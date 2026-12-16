@@ -5,8 +5,8 @@
   const I=window.DinoIsland, size=I.chunkSize;
   const adjustment=3, clearance=2*adjustment; // both neighbours can shift to avoid cover
   const minimumStart=31;
-  I.generatorVersion=4;
-  I.placementDefaults=Object.freeze({stride:3,gap:56,occupancy:98,opening:85,predators:16,injured:38,travelling:35,resting:28,groups:0,size:3});
+  I.generatorVersion=5;
+  I.placementDefaults=Object.freeze({stride:3,gap:51,occupancy:98,opening:100,predators:14,injured:38,travelling:35,resting:28,groups:0,size:3});
 
   I.populationLimits={stride:[3,9],gap:[40,110],opening:[0,100],occupancy:[0,100],predators:[0,100],injured:[0,100],travelling:[0,100],resting:[0,100],groups:[0,100],size:[2,3]};
   I.validPopulationSettings=values=>Object.entries(I.populationLimits).every(([key,[min,max]])=>{
@@ -29,31 +29,51 @@
 
   // Anchor nearby discoveries to the geography, never to the player's route.
   // A second, staggered pattern continues across open country in every direction.
-  I.makeSites=(park,seed,rules)=>{
+  I.makeSites=(park,seed,rules,version=I.generatorVersion)=>{
     const {start,terrain}=park, cache=new Map();
+    // Saved version 4 worlds retain their original spacing and opening.
+    const meadow=version>=5;
     const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
     const dry=p=>terrain.height(p.x,p.z)>terrain.surface(p.x,p.z)+.18;
-    const ordinary=p=>distance(p,start)>=100 && Math.hypot(p.x+23,p.z-47)>=94 && dry(p);
+    const ordinary=p=>distance(p,start)>=(meadow?90:100) &&
+      Math.hypot(p.x+23,p.z-47)>=(meadow?38:94) && dry(p);
     const belongs=(p,cx,cz)=>Math.floor(p.x/size)===cx && Math.floor(p.z/size)===cz;
-    const step=size*Math.sqrt(rules.stride/Math.sqrt(.75));
-    const columnWidth=step*Math.sqrt(.75), phase=noise(seed,0,0,56)()*step;
-    const interval=Math.max(rules.gap+8,Math.round(step*.72));
-    const offset=109+noise(seed,0,0,52)()*10;
+    // In new worlds keep the same area per site, but put neighbours
+    // within a walk of each other and leave space between those runs.
+    const pitch=size*Math.sqrt(rules.stride/Math.sqrt(.75));
+    const step=meadow ? Math.round(pitch*.68) : pitch;
+    const interval=Math.max(rules.gap+8,meadow ? step : Math.round(pitch*.72));
+    const columnWidth=meadow ? size*size*rules.stride/step : step*Math.sqrt(.75);
+    const phase=noise(seed,0,0,56)()*step;
+    const offset=(meadow?101:109)+noise(seed,0,0,52)()*(meadow?3:10);
     const reservations=new Map();
     const reserve=p=>reservations.set(park.chunkAt(p.x,p.z).key,p);
 
     const intro=noise(seed,0,0,50);
     if(rules.occupancy && intro()*100<rules.opening){
-      const angle=(intro()-.5)*1.12, d=39+intro()*6;
+      // Keep the first animal in the opening through the gate, off the path.
+      const bearing=intro()-.5, d=39+intro()*6;
+      const angle=meadow ? (bearing<0?-1:1)*(.10+.10*Math.abs(bearing)) : bearing*1.12;
       const p={x:start.x+d*Math.sin(angle),z:start.z-d*Math.cos(angle),approach:true,rank:4};
+      if(meadow)p.lane=0;
       if(dry(p))reserve(p);
+      // A short turn west leads along the near bank. The eastern opening
+      // is farther along the lake path so the gate doesn't frame a crowd.
+      if(meadow)for(const side of [-1,1]){
+        const r=noise(seed,side,0,58);
+        if(r()*100>=rules.occupancy)continue;
+        const x=side<0 ? p.x-60-r()*3 : 78+r()*6;
+        const z=16+r()*11;
+        const q={x,z,approach:true,rank:4,lane:side};
+        if(dry(q) && distance(p,q)>=rules.gap+clearance)reserve(q);
+      }
     }
 
     // Lay out the finite lakeside walk by distance along its bends. Skip
     // unsuitable banks or bridges. The lake gets no guaranteed residents.
     const route=park.watershed.footRoute;
     const total=route.slice(1).reduce((m,b,i)=>m+distance(route[i],b),0);
-    const first=115+noise(seed,1,0,52)()*5, last=total-2;
+    const first=(meadow?166:115)+noise(seed,1,0,52)()*5, last=total-2;
     const stride=(last-first)/Math.max(1,Math.floor((last-first)/interval));
     let next=first,at=0,idx=0;
     for(let i=1;i<route.length;i++){
@@ -99,11 +119,15 @@
       if(!p){
         // The trail takes the centre column. Stagger the next columns
         // beside it so discarding a close neighbour cannot empty a whole strip.
-        const x=(cx+.5)*size, inset=Math.sign(x)*21;
+        const x=(cx+.5)*size, inset=Math.sign(x)*(meadow?-10:21);
         const col=Math.round((x-inset)/columnWidth);
-        const base=phase+(col&1)*step/2, row=Math.round(((cz+.5)*size-base)/step);
+        const base=meadow && Math.abs(col)===1 ? 21+noise(seed,col,0,59)()*7 : phase+(col&1)*step/2;
+        const row=Math.round(((cz+.5)*size-base)/step);
         const r=noise(seed,col,row,57),angle=r()*2*Math.PI,jitter=10*Math.sqrt(r());
-        const q={x:inset+col*columnWidth+Math.cos(angle)*jitter,z:base+row*step+Math.sin(angle)*jitter,rank:r()};
+        // On a 61 m run limit motion along the run to 2 m per site.
+        // That leaves 57 m before each animal adjusts for footing.
+        const q={x:inset+col*columnWidth+Math.cos(angle)*jitter,
+          z:base+row*step+Math.sin(angle)*(meadow?2:jitter),rank:r()};
         if(col && belongs(q,cx,cz) && r()*100<rules.occupancy && ordinary(q))p=q;
       }
       cache.set(key,p||null);
@@ -111,7 +135,7 @@
     }
     // Leave breathing room beside both paths. The same neighbours take part
     // regardless of which cells are loaded, even across a planning boundary.
-    const flank=Math.max(rules.gap+clearance,76);
+    const flank=Math.max(rules.gap+clearance,meadow?60:76);
     const reach=Math.ceil(flank/size);
     return (cx,cz)=>{
       const p=proposal(cx,cz);

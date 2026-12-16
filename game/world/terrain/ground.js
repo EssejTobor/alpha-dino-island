@@ -58,8 +58,8 @@ window.DinoIsland.createGround = function (world) {
       bound: Math.hypot(w, d) / 2, bottom, top, sight, walk});
   }
 
-  function circle(x, z, r, bottom, top, sight = true) {
-    if(!world.omitPlant)world.obstacles.push({x, z, r, bottom, top, sight});
+  function circle(x, z, r, bottom, top, sight = true, rock = false) {
+    if(!world.omitPlant)world.obstacles.push({x, z, r, bottom, top, sight, rock});
   }
 
   function indexSolids() {
@@ -78,33 +78,42 @@ window.DinoIsland.createGround = function (world) {
     }
   }
 
-  function hitsSolid(x, z, radius, fixed) {
+  function supportHeight(x, z, radius, fixed, feet, floor) {
     const items = fixed || (world.solidCells && radius <= 3 ? world.solidCells.get(world.cellKey(Math.floor(x / 12), Math.floor(z / 12))) || world.emptyCell : world.allSolids);
     for (const ob of items.boxes) {
       const dx = x - ob.x, dz = z - ob.z;
       if (ob.walk === false || Math.abs(dx) > ob.bound + radius || Math.abs(dz) > ob.bound + radius) continue;
       const u = Math.abs(dx * ob.c - dz * ob.s) - ob.hw;
       const v = Math.abs(dx * ob.s + dz * ob.c) - ob.hd;
-      if (u <= radius && v <= radius && Math.hypot(Math.max(0, u), Math.max(0, v)) <= radius) return true;
+      if (u <= radius && v <= radius && Math.hypot(Math.max(0, u), Math.max(0, v)) <= radius) return null;
     }
     for (const ob of items.obstacles) {
-      if ((x - ob.x) ** 2 + (z - ob.z) ** 2 < (radius + ob.r) ** 2) return true;
+      if ((x - ob.x) ** 2 + (z - ob.z) ** 2 >= (radius + ob.r) ** 2) continue;
+      if (!ob.rock || feet < ob.top) return null;
+      floor = Math.max(floor, ob.top);
     }
-    return false;
+    return floor;
   }
 
-  function walkable(x, z, radius = .38, fixed) {
+  // Only a player whose feet have cleared a rock can use its top as a floor.
+  function walkingSurface(x, z, radius, feet, fixed) {
     const y = ground(x, z);
     if(!fixed && world.parkedAircraft){
       const p=world.parkedAircraft,dx=x-p.x,dz=z-p.z,c=Math.cos(p.yaw),s=Math.sin(p.yaw);
-      if(Math.abs(dx*c-dz*s)<1.37+radius && Math.abs(dx*s+dz*c)<2.65+radius) return false;
+      if(Math.abs(dx*c-dz*s)<1.37+radius && Math.abs(dx*s+dz*c)<2.65+radius) return null;
     }
-    if (y < world.terrain.surface(x,z) + .22 || hitsSolid(x, z, radius, fixed)) return false;
+    if (y < world.terrain.surface(x,z) + .22) return null;
+    const floor = supportHeight(x, z, radius, fixed, feet, y);
+    if (floor === null) return null;
     for (const [dx, dz] of [[radius, 0], [-radius, 0], [0, radius], [0, -radius]]) {
       const h = ground(x + dx, z + dz);
-      if (h < world.terrain.surface(x+dx,z+dz) + .14 || Math.abs(h - y) > radius * .86 + .18) return false;
+      if (h < world.terrain.surface(x+dx,z+dz) + .14 || Math.abs(h - y) > radius * .86 + .18) return null;
     }
-    return true;
+    return floor;
+  }
+
+  function walkable(x, z, radius = .38, fixed) {
+    return walkingSurface(x, z, radius, -Infinity, fixed) !== null;
   }
 
   function clearSight(from, to) {
@@ -147,5 +156,5 @@ window.DinoIsland.createGround = function (world) {
     }
     return true;
   }
-  return {groundColor, makeBed, soilHeight, ground, block, circle, indexSolids, walkable, clearSight};
+  return {groundColor, makeBed, soilHeight, ground, block, circle, indexSolids, walkable, walkingSurface, clearSight};
 };

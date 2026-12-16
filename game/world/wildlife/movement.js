@@ -37,7 +37,32 @@ window.DinoIsland.createMovement = function (wildlife) {
     return true;
   }
 
-  function locomote(a,dt) {
+  // A rounded footprint follows the torso as it turns. Use the model's width,
+  // independent of the smaller radius used to steer around trees.
+  function playerContact(a,px,pz,x=a.position.x,z=a.position.z,yaw=a.yaw){
+    const dx=px-x,dz=pz-z,scale=a.group.scale.x;
+    const length=a.spec.length*scale, radius=a.spec.radius*scale;
+    const gap=radius+wildlife.S.playerRadius;
+    if(Math.abs(dx)>length+gap || Math.abs(dz)>length+gap)return null;
+    const sx=Math.sin(yaw),sz=Math.cos(yaw);
+    const rear=Math.max(0,length*.30-radius);
+    // Leave the hunter enough room to enter its normal warning distance.
+    const front=Math.max(0,(a.spec.predator?Math.min(length*.37,wildlife.reach(a)-.24):length*.39)-radius);
+    const along=wildlife.clamp(dx*sx+dz*sz,-rear,front);
+    const nx=dx-along*sx,nz=dz-along*sz,d=Math.hypot(nx,nz);
+    if(d>=gap)return null;
+    return {depth:gap-d,x:d>1e-6?nx/d:sz,z:d>1e-6?nz/d:-sx};
+  }
+
+  function closesOnPlayer(a,player,x,z,yaw){
+    if(player.piloting || player.diving)return false;
+    const next=playerContact(a,player.x,player.z,x,z,yaw);
+    if(!next)return false;
+    const current=playerContact(a,player.x,player.z);
+    return !current || next.depth>current.depth;
+  }
+
+  function locomote(a,dt,player) {
     let speed=0;
     let desired=a.facing;
     if(a.goal){
@@ -62,17 +87,19 @@ window.DinoIsland.createMovement = function (wildlife) {
       a.turnSpeed+=wildlife.clamp(wildlife.clamp(error*3,-rate,rate)-a.turnSpeed,-rate*4*dt,rate*4*dt);
       const change=a.turnSpeed*dt;
       const overshoot=change*error>0 && Math.abs(change)>Math.abs(error);
-      a.yaw+=overshoot?error:change;
+      const yaw=a.yaw+(overshoot?error:change);
+      if(closesOnPlayer(a,player,a.position.x,a.position.z,yaw))a.turnSpeed=0;
+      else a.yaw=yaw;
     } else a.turnSpeed=0;
     a.speed+=(speed-a.speed)*Math.min(1,dt*5);
     const advance=a.speed*dt;
     if(advance>.0005){
       const x=a.position.x+Math.sin(a.yaw)*advance,z=a.position.z+Math.cos(a.yaw)*advance;
-      if(hasBodyRoom(a,x,z) && canStep(a,a.yaw,advance)){
+      if(!closesOnPlayer(a,player,x,z,a.yaw) && hasBodyRoom(a,x,z) && canStep(a,a.yaw,advance)){
         a.position.set(x,wildlife.park.ground(x,z),z);
       } else {a.speed=0;a.nextThink=0;}
     }
     a.group.rotation.y=a.yaw;
   }
-  return {locomote};
+  return {locomote,playerContact};
 };

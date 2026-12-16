@@ -2,7 +2,7 @@ window.DinoIsland.createEncounterView = function (game) {
   "use strict";
   function placeCamera(){
     game.camera.rotation.order="YXZ";game.camera.rotation.set(game.player.pitch,game.player.yaw,0,"YXZ");
-    game.camera.position.set(game.player.x,game.park.ground(game.player.x,game.player.z)+game.S.eye,game.player.z);
+    game.camera.position.set(game.player.x,game.footHeight()+game.S.eye,game.player.z);
     game.camera.updateMatrixWorld();
   }
 

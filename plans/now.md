@@ -1,20 +1,24 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.16.0"
+version: "0.19.0"
 title: Now
 type: plan
 summary: New worlds offer more animals to discover. The family can try the revised wildlife placement and older saves keep their rules.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-16 12:52 AM EST
+updated: 2026-12-16 1:56 AM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
 
 # Version 0.12.0
 
-**Try the [crosshair and helicopter return](#crosshair-and-helicopter-return).** On foot, press **H** to stand beside the parked helicopter. Look at a healthy herbivore, then try spotting animals from above. Jesse will judge readability and range. [Jumping and both injury cues](next.md#december-16-playtest-requests) remain open.
+**December 16 distant calls.** Jesse wanted occasional signs of life in the distance. On foot, listen for the deeper alligator and elephant mix or the synthesized Parasaurolophus call after 23–37 seconds, then roughly every 45–90 seconds. These calls can play anywhere and give no clue to a nearby animal’s location. Offline Chrome playback, mute, pause and resume passed. Try a normal walk to judge how well the calls carry over the wind. The local mix recipe and condensed preview are in `agents-workshop/checks/animal-recordings/`.
 
-**Try a new world.** Jesse chose [more frequent and varied discoveries](#more-dinosaurs-and-more-letters-on-the-same-walk). Choose **New World** or **New from seed** for the revised placement. **Continue** preserves the older layout. Terrain, letter rules, models, vehicles and offline launch stay intact. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release.
+**Try the [crosshair and helicopter return](#crosshair-and-helicopter-return).** On foot, press **H** to stand beside the parked helicopter. Look at a healthy herbivore, then try spotting animals from above. Jesse will judge readability and range.
+
+**Try [jumping and dinosaur contact](#jumping-and-dinosaur-contact).** Run toward a low rock and tap **Space**. Approach a grazer straight on, then at an angle. Look for the amber injury label and try a rescue.
+
+**Try the [meadow walk](#more-dinosaurs-and-more-letters-on-the-same-walk).** Start a **New World** or open **Saved worlds**, expand the seed options, enter **42** and choose **New from seed**. Walk towards the Xenoceratops beyond the gate. Turn left and look across the meadow for the Nigersaurus. **Continue** keeps the older layout. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release.
 
 **Working in parallel.** Check the [latest handoffs](../agents-workshop/notes/COORDINATION-LOG.md) and [shared editing steps](../handbook/workflow.md#working-alongside-other-sessions) before changing shared files. Keep [animal development](animal-development.md) separate from wildlife design. Update the affected plan when a decision changes the next action. Earlier drafts and committed revisions are in [Plan history](../archive/STANDARDS.md).
 
@@ -32,11 +36,30 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha
 
 **December 16 decision.** Jesse played the island and found too few dinosaurs. He asked for more discoveries on and off the trail, different initials nearby, a quiet opening and familiar individuals on return. The earlier [Identify proposal](next.md#keep-letters-easy-to-discover) would increase question opportunities while leaving those empty stretches intact. Jesse chose placement. Identify and its proposed rewards are deferred.
 
-**In the working game.** [Generator 4](../game/world/wildlife/STANDARDS.md) reserves more locations on permanent paths and across open ground. It draws a role, favours unused initials nearby, then chooses a species. A land biome gives no species a preference. Swimmers get seeded locations with turning room. No species is reserved at the lake or shelf in new worlds. The existing coastal flight and reward visitor remain separate.
+**December 16 playthrough.** Jesse crossed Sunbreak Meadow towards the river and saw little to walk towards. The flying animal overhead does not count. On a full turn the family should usually see one to three land dinosaurs, with another to head towards when they reach the first. The earlier one-sighting goal left the ground around camp too empty.
+
+**In new worlds.** [Generator 5](../game/world/wildlife/STANDARDS.md) tries for a land animal just off the path through the gate, another across the meadow and a farther one towards the lake path. The seed picks the species and condition. All start at least 31 m away. At most one of the three can be a predator. The predator chance per site fell from 16% to 14%. Out in the open, closer neighbours in one direction and more space in the other let children follow sightings without filling every direction. Existing outings retain their rules.
+
+**Offline Chrome comparison.** The local `agents-workshop/checks/meadow.cjs` compared generators 4 and 5 on 48 matching seeds. The western loop approximates the recorded walk, then continues across Fern River. A possible destination meant a land animal 18–65 m away with a clear sightline for at least one second. These are test distances. Animals remain visible outside them. The survey sampled every 0.2 seconds along fixed lines, including occasional obstacles. It estimates opportunities to spot an animal, without predicting where a child will look.
+
+| Western meadow loop | Previous | New |
+| --- | ---: | ---: |
+| Time with a possible destination on a full turn | 44% | 70% |
+| While within 18 m of one animal, how often was another destination visible? | 9% | 53% |
+| Average longest gap without a destination | 12.5 s | 4.3 s |
+| Walks with a gap of at least 10 seconds | 28 | 0 |
+
+With a longer sightline of up to 82 m through haze, a full turn revealed one to three land animals for 95% of the meadow loop and four for 4%. The arrival view held one or two on all 48 seeds. Occasional groups of four to six remained possible off trail. The western inland survey showed more than three for 11% of the walk. More animals also brought more danger on the meadow loop. The survey counted 20 predators reacting to the player over 48 walks, up from eight. This includes warnings and pursuit.
+
+**What to judge next.** Does the child see another destination soon enough, especially after a rescue or turning away from the trail? Check whether the extra predator encounters feel fair. The local `meadow-walk.cjs` confirmed the seed 42 views in play. The `meadow-play.cjs` check covered editor parity, seven seeds in reverse loading order at different detail, a rescue through departure, return and reload, and two saves each for generators 3 and 4 against earlier land and water records.
+
+### Earlier comparison of generators 3 and 4
+
+**Previous layout.** [Generator 4](../game/world/wildlife/STANDARDS.md) reserved more locations on permanent paths and across open ground. It drew a role, favoured unused initials nearby, then chose a species. A land biome gives no species a preference. Swimmers get seeded locations with turning room. No species is reserved at the lake or shelf in new worlds. The existing coastal flight and reward visitor remain separate.
 
 **December 16 checks.** In offline Chrome the local `agents-workshop/checks/discovery.cjs` compared build `a7b1e32` with the new rules on 48 matching seeds. The main walk averaged 426 m. We counted each land animal once if it stayed within 45 degrees either side of travel with a clear sightline for two seconds. These simulated walks estimate what a child could notice. They omit actual steering, stops, rendering and the flier.
 
-| Main walk | Before | New worlds |
+| Main walk | Generator 3 | Generator 4 |
 | --- | ---: | ---: |
 | Average distinct animals ahead | 4.15 | 5.98 |
 | Average different initials ahead | 3.54 | 5.90 |
@@ -49,7 +72,7 @@ More animals appeared ahead on 42 walks. Across the 48 new walks all 26 initials
 
 **Continuity.** The local `discovery-play.cjs` check used the offline Chrome game to resolve a rescue, leave and return, then reload the saved outing. The same individual remained healed. Reversing the visit order and changing detail gave matching populations on seven seeds. Two version 3 worlds matched the earlier land and water records through unexplored areas. The editor and its playtest agreed. Keep [verification](../handbook/verification.md) focused on the behavior being changed.
 
-**Next action.** Family play will tell us whether discoveries feel regular and whether a child has time to recognise each animal. Seed 2386608055 starts with an injured Ankylosaurus and had seven different initials ahead in the simulation. Use **Saved worlds** and **New from seed** for a fresh outing.
+**Previous trial.** Seed 2386608055 was a rescue example under generator 4. Use the seed 42 walk above to try the latest placement.
 
 **What Jesse settled on December 15.** Keep the terrain. Give the family a quiet arrival with no animal closer than 31 m, even behind cover. Allow an empty start. Avoid fixed species at every location, including the lake. Select land animals without biome preferences and check that their bodies fit on dry ground. Check swimming and flying separately. Preserve the special visitor’s reward trigger. Aim for varied initials without making predators more common just because fewer species share a letter.
 
@@ -73,7 +96,7 @@ On December 15, a trial fitted stationary animals to 30 known walks. It allowed 
 
 ## First milestone — Tune a world and play it
 
-The six stages below describe the December 15 build before the latest family feedback. The [new review](#more-dinosaurs-and-more-letters-on-the-same-walk) supersedes its land habitat preference.
+The six stages below describe the December 15 build before the latest family feedback. The [new review](#more-dinosaurs-and-more-letters-on-the-same-walk) supersedes its opening target, spacing and land habitat preference.
 
 - **What:** A family can arrive peacefully, discover animals on the way to Fern River and beyond, and resume their own outing. December 15 feedback replaces the forced predator and rescue with a procedural opening. Remove all three fixed starting animals. A new seed can start with no sighting. Favour one when suitable. Measure at least 31 m on the ground from arrival to the nearest animal centre, even behind cover.
 - **Why:** Trial B still showed five animals after walking 10 m on seed 42. Count distinct visible animals over a full turn, then repeat after walking. One nearby animal should have room to move without a competing encounter.
@@ -103,12 +126,24 @@ The six stages below describe the December 15 build before the latest family fee
 
 ## Animals no longer crowd the player
 
+These settings describe the December 15 experiment. See the [meadow walk](#more-dinosaurs-and-more-letters-on-the-same-walk) for the current rules and results.
+
 - **What:** Generate spaced wildlife sites with one stable owner per site, including empty sites. Keep physical suitability checks. The next design removes habitat weighting among land species. The same seed, generation rules and coordinates produce the same original residents regardless of visit order. Preserve marine travel.
 - **December 15 build before review:** The seed chooses the offset of a staggered pattern. One in four ordinary cells can offer a site. Each of those sites has a 96% chance to proceed before checking neighbours, water, slope and obstacles. The preferred gap between centres is at least 62 m. The opening instead shares one 85% roll. Its distance and safety checks always apply. An opportunity can be hidden by cover. Landmark animals and water routes have their own rules.
 - **Encounters:** The starting odds are 24% predator and 33% injured among grazers. Healthy grazers can travel, rest or graze. Adjacent pairs of trail opportunities sample different halves of the same distribution in seed-chosen order. These are tuning values. Family groups are off. The trial can test groups. Leave the terrain and the number of detailed tiles alone when adjusting wildlife.
 - **Why:** Filling local slots ignores neighbouring animals. An animal just across a boundary can affect the same view.
 - **Done when:** Test seeds 1–30 at camp and on the trail. Suggested sample of ten stops per seed at 30 m intervals from 90 to 360 m inland. Compare actual turns at Beach Base, the Visitor Center and on the walk. Repeat in reverse and at Low and Standard detail. Report gaps where the child cannot answer.
 - **Evidence so far:** The December 15 original had 7.08 estimated sightings on average at those 300 inland stops. After tuning, the same 300 estimates gave 18 empty, 171 singles, 89 pairs and 22 triples. Twenty of 30 seeds had one estimated sighting at camp. None had more than one at camp or after 10 m. Nearest measured start was 34.56 m. Reversing the visits produced identical records. In rendered full turns on Standard and Low, seed 42 showed one dinosaur at camp, 10 m forward and the Visitor Center. Seed 12 showed none there. See stage6.json. These are sample results. A moving animal can change the count.
+
+## Jumping and dinosaur contact
+
+**December 16 playtest.** Jesse wants to clear low rocks while running and feel the weight of a dinosaur when walking into it. Space gives one jump per landing. The initial jump rises about 1.2 m on level ground. An animal’s rounded body boundary turns with it. A direct approach stops the player, a glancing approach slides along the side and an approaching animal stops before entering the player’s space. Try these distances around small and large animals.
+
+**Injury label.** On foot and in the helicopter, the crosshair marks a fallen herbivore in amber with **Injured · Needs help**. On foot **Right-click to heal** appears when a rescue is available. A missed letter leaves the cue in place. A correct one returns the label to **Harmless**. Recognizing injury from the [animal’s movement](#recognizable-movement-and-recovery) remains open.
+
+**Offline Chrome check.** The local check in `agents-workshop/checks/footing.cjs` retried a missed Titanosaurus rescue and earned 50 points. On seed 42 a 0.61 m rock stopped walking and a running jump cleared it. A second press in the air had no effect. A save over the rock reopened on walkable ground. H ended a jump beside the helicopter and Space still worked after boarding.
+
+**Contact check.** A controlled Xenoceratops approach covered walking, running, jumping, sliding, turning away and movement toward a stationary player. The check also used the body dimensions of Velociraptor, Tyrannosaurus rex, Triceratops and Brachiosaurus and checked predator warning distance. Individual limbs and tail tips can still overlap. Animal spacing near gates and the feel of turns still need review.
 
 ## Recognizable movement and recovery
 
@@ -118,6 +153,10 @@ The six stages below describe the December 15 build before the latest family fee
 - **Evidence so far:** December 5 beach playtest pictures show overlap. The current game has a recoverable fallen state and no separate death state. On December 15, testing the actual supplied close models exposed a Triceratops tail below ground during recovery, airborne Brachiosaurus strides and excess toe movement. [The working studies](../agents-workshop/notes/animal-review.md#findings-and-limits) have not passed review. Check the existing special visit privately through ordinary play as a separate sequence.
 
 ## Delete saved worlds inside the game
+
+**December 16 · Recognize a saved world.** Jesse wants the family to know which outing they are continuing or deleting. [Saved worlds](../README.md#saving-your-world) selects the latest outing and shows local dates and optional names. Delete repeats the selected label and date. The seed stays under **Start fresh on the same island** for comparisons. Try naming two outings on the same island and checking the confirmation before cancelling.
+
+**Checked offline in Chrome.** A test save without the new fields reopened as “Dino Camp” with its 100 points. Renaming preserved the timestamp. A simulated closing save recovered with the earlier play time. Reusing seed 42 started a separate unnamed world at zero points. Cancelling kept all saves. Confirming removed only the selected world after reload. Its downloaded copy reopened independently with the name and score intact.
 
 - **What:** Agreed expansion for `game/engine/saving/` and `game/ui/`. Save and resume individual worlds, show and reuse a seed for a fresh comparison, and delete a selected world after confirmation. Retain portable export and reopen.
 - **Why:** The seed reconstructs original terrain. It cannot tell the family which animal they helped. The earlier menu could show a checkpoint that failed to reach disk.

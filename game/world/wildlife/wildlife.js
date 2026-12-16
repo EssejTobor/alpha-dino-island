@@ -75,7 +75,7 @@
           continue;
         }
         if(a.state==="down") a.speed=0;
-        else wildlife.locomote(a,dt);
+        else wildlife.locomote(a,dt,player);
         if(a.record.status==="retreat") a.group.scale.setScalar(a.scale*clamp((a.record.end-time)*2,.02,1));
         a.tick+=dt;
         a.model.animate(a.tick,a.speed,a.state,a.animPhase);
@@ -98,7 +98,7 @@
       }
       return best;
     }
-    return {sighting,actors: wildlife.actors,discovered: wildlife.discovered,newSighting,reset,step,resolve: wildlife.resolve,target: wildlife.target,point: wildlife.point,visibleToPlayer: wildlife.visibleToPlayer,sync: wildlife.sync,depart: wildlife.depart,engage: wildlife.engage,
+    return {sighting,playerContact:wildlife.playerContact,actors: wildlife.actors,discovered: wildlife.discovered,newSighting,reset,step,resolve: wildlife.resolve,target: wildlife.target,point: wildlife.point,visibleToPlayer: wildlife.visibleToPlayer,sync: wildlife.sync,depart: wildlife.depart,engage: wildlife.engage,
       capacity:wildlife.capacity,validateSave:I.validateResidents,
       serialize(){for(const a of wildlife.actors) wildlife.remember(a);return wildlife.book.encode(wildlife.discovered);},
       clock:()=>thinkAt,

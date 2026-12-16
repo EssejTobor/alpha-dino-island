@@ -31,6 +31,11 @@ window.DinoIsland.createControls = function (game) {
         return;
       }
       if(event.ctrlKey||event.altKey||event.metaKey) return;
+      if(game.r.phase==="explore" && k===" "){
+        event.preventDefault();
+        if(!event.repeat)game.jump();
+        return;
+      }
       if(game.r.phase==="explore" && k.toLowerCase()==="h"){
         event.preventDefault();
         if(!event.repeat)game.returnToHelicopter();

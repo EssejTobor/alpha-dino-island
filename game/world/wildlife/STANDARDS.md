@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-world-wildlife-standards
-version: "0.5.1"
+version: "0.6.0"
 title: Wildlife standards
 type: standard
 summary: The standard for how animals live together, and the standard every species folder meets.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-16 12:43 AM EST
+updated: 2026-12-16 1:52 AM EST
 tags: [standards, wildlife, species, habits, herds]
 related: [alpha-dino-island-world-standards]
 ---
@@ -16,12 +16,13 @@ related: [alpha-dino-island-world-standards]
 
 ## How work is done here
 
-New worlds use wildlife generator 4. The family found long empty stretches and repeated initials on the previous island. The game and editor now share the following rules.
+New worlds use wildlife generator 5. The family wants to choose a path from one land dinosaur to the next. Aim for one to three visible on a full turn, with room to approach. Exclude the coastal flight and swimmers from this count.
 
-- [Locations](population-sites.js) come from the seed, permanent paths, open land and neighbouring proposals. A single roll can put one distant land animal beyond camp. An empty opening is valid. Keep every new resident at least 31 m from arrival. The coastal flight remains independent.
+- [Locations](population-sites.js) use the seed, paths, ground and neighbouring proposals. The family layout tries a site beside the path beyond the gate and two more at different distances across the meadow. All must start at least 31 m from arrival. At the family setting, at most one of those three can be a predator.
+- In open country, keep neighbours close enough along a run that the child can often spot another when they reach the first. Leave more space between runs. For example, the default proposes sites about 61 m apart along a run. Footing, separation and cover can leave gaps. Turning or changing detail never adds or removes residents.
 - [Encounters](encounter-catalogue.js) choose danger and condition first. Within each 288 m × 432 m area, prefer an unused compatible initial before drawing a species. Predator-only initials get extra weight on existing predator draws. A first letter cannot turn a grazer into a threat. A repeat across areas is possible.
 - [Placement](resident-placement.js) checks body clearance, slope and dry ground. Land habitat tags and art priorities do not affect selection. [Swimmers](swimming.js) need water with room for their swimming loop. Neither land nor water guarantees a species at a landmark.
-- The [resident book](resident-book.js) remembers individuals and empty areas. Continue uses the saved generator, including [version 3](population-v3.js) for earlier worlds. Preserve its rules for unexplored areas. New from seed uses current rules and creates a separate outing.
+- The [resident book](resident-book.js) remembers individuals and empty areas. Continue keeps the saved generator, including [version 3](population-v3.js) and the version 4 spacing in [Locations](population-sites.js), even on first visits to unexplored areas. New from seed creates a separate outing with the latest rules.
 
 The [question card](../../ui/question-card.js) shows the full name and pronunciation when it opens. Include each real animal’s field guide in the entry page. Fictional residents supply a pronunciation in their species definition.
 
@@ -48,6 +49,7 @@ Every species folder is named after the animal, for example `triceratops/`, `tyr
 ## How we check
 
 - Compare each species folder with `_template/SPECIES.md`, item by item.
+- Walk from Beach Base to Sunbreak Meadow, turn towards the Visitor Center side, follow the bank and return to the trail. Check for a different land dinosaur in sight while close to the first. A nearby animal hidden behind a hill cannot guide the family.
 - Compare the same seeds at arrival, on the inland and lake paths and away from trails. Measure new sightings ahead, repeated initials and empty stretches separately from crowding on a full turn. Check that reducing the roster cannot bring an excluded species back through a landmark.
 - For each eligible encounter, check the card against the species definition and report any gap. Try an observation-only animal such as [Plesiosaurus](species/plesiosaurus/SPECIES.md) and verify that watching it opens no question. [Identification of healthy animals](../../../plans/next.md#keep-letters-easy-to-discover) is deferred.
 - Change the drawing setting, start the same seed again, and confirm the same animals stand in the same places.

@@ -12,7 +12,7 @@
     const rules=trial||I.placementDefaults;
     const legacy=version===3;
     const generator=legacy?I.populationV3:I;
-    const site=generator.makeSites(park,seed,rules);
+    const site=generator.makeSites(park,seed,rules,version);
     const choose=generator.makeEncounters(seed,rules,site);
     const swimmer=legacy?I.populationV3.marineSpawn.bind(null,park,seed):I.makeWaterPopulation(park,seed);
     function candidate(cx,cz,slot,serial){

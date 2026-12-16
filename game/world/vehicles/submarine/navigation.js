@@ -27,6 +27,7 @@ window.DinoIsland.createNavigation = function (game) {
     if(game.r.phase!=="submarine") return;
     const exit=game.dive.dock();
     if(!exit){game.toast("Surface beside the beach dock");return;}
+    game.resetFooting();
     Object.assign(game.player,exit);game.park.stream(exit.x,exit.z);
     game.wildlife.sync(game.player,game.r.time);game.placeCamera();game.setPhase("explore");
     game.r.protection=game.r.time+game.S.recoverySeconds;game.checkpoint();game.toast("On foot · Beach dock");

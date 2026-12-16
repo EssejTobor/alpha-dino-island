@@ -8,6 +8,7 @@ window.DinoIsland.createFlight = function (game) {
   }
 
   function standBesideHelicopter(exit){
+    game.resetFooting();
     Object.assign(game.player,exit);
     game.park.stream(exit.x,exit.z);
     game.wildlife.sync(game.player,game.r.time);

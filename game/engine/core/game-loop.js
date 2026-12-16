@@ -33,14 +33,15 @@ window.DinoIsland.createGameLoop = function (game) {
           game.nextBearing=game.r.time+.16;
         }
         if(!game.$("toast").hidden && game.r.time>=game.toastUntil) game.$("toast").hidden=true;
-        game.equipment.update(visualDt,game.r.time,{walking,aimed:!!hit,phase:"explore"});
+        game.equipment.update(visualDt,game.r.time,{walking:walking&&!game.isAirborne(),aimed:!!hit,phase:"explore"});
       }
     }else if(game.r.phase==="frame"){
       const e=game.r.encounter,t=game.clamp(game.phaseClock/e.frameTime,0,1);
       const u=e.cutToView?Number(t>=1):t*t*(3-2*t);
       game.player.yaw=e.fromYaw+e.turn*u;game.player.pitch=e.fromPitch+(e.pitch-e.fromPitch)*u;game.placeCamera();
       const x=game.player.x+(e.frameX-game.player.x)*u,z=game.player.z+(e.frameZ-game.player.z)*u;
-      game.camera.position.set(x,game.park.ground(x,z)+game.S.eye,z);game.camera.updateMatrixWorld();
+      const lift=game.footHeight()-game.park.ground(game.player.x,game.player.z);
+      game.camera.position.set(x,game.park.ground(x,z)+game.S.eye+lift*(1-u),z);game.camera.updateMatrixWorld();
       game.equipment.update(visualDt,game.r.time,{walking:false,aimed:true,phase:"frame"});
       if(t>=1) game.showQuestion();
     }else if(game.r.phase==="question" || game.r.phase==="relay"){

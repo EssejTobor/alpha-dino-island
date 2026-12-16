@@ -172,6 +172,7 @@
   <script defer src="game/world/vehicles/helicopter/aircraft.js"></script>
   <script defer src="game/world/player/gauntlet-model.js"></script>
   <script defer src="game/engine/rendering/particles.js"></script>
+  <script defer src="game/engine/audio/distant-calls.js"></script>
   <script defer src="game/engine/audio/sounds.js"></script>
   <script defer src="game/engine/camera/arrival-flight.js"></script>
   <script defer src="game/world/vehicles/helicopter/aircraft-pose.js"></script>
@@ -295,6 +296,7 @@
   <script defer src="game/world/items/medical-supplies.js"></script>
   <script defer src="game/gameplay/letters/encounters.js"></script>
   <script defer src="game/world/player/gauntlet.js"></script>
+  <script defer src="game/ui/world-library.js"></script>
   <script defer src="game/ui/game-menu.js"></script>
   <script defer src="game/gameplay/health/hearts.js"></script>
   <script defer src="game/world/wildlife/calls.js"></script>
@@ -351,18 +353,27 @@
     <dialog id="world-library" aria-labelledby="world-heading">
       <div class="library-row"><h2 id="world-heading">Saved worlds</h2><button id="close-library" class="plain">Back</button></div>
       <section id="world-choices" hidden>
-        <label for="world-list">On this browser</label>
-        <select id="world-list"></select>
-        <div class="library-row"><button id="continue-world" class="primary">Continue</button>
-          <button id="delete-world" class="plain">Delete world</button></div>
+        <div id="world-list" role="radiogroup" aria-label="Worlds saved in this browser"></div>
+        <div class="library-row" id="world-actions"><button id="continue-world" class="primary">Continue</button>
+          <button id="rename-world" class="plain">Rename</button>
+          <button id="delete-world" class="plain">Delete</button></div>
+        <form id="rename-form" hidden>
+          <label for="world-name">World name</label>
+          <input id="world-name" maxlength="32" autocomplete="off" placeholder="Leave blank to use the date">
+          <div class="library-row"><button class="primary">Save name</button>
+            <button type="button" class="plain" id="cancel-rename">Cancel</button></div>
+        </form>
       </section>
       <p id="library-status" role="status"></p>
-      <form id="seed-form">
-        <label for="new-seed">Start fresh from a seed</label>
+      <details id="seed-options">
+        <summary>Start fresh on the same island</summary>
+        <form id="seed-form">
+        <small>Your saved world stays as it is. Keep this number for the same island or enter another seed.</small>
+        <label for="new-seed">Island seed</label>
         <div class="library-row"><input id="new-seed" type="number" min="0" max="4294967295" step="1" required placeholder="0 – 4294967295">
           <button class="primary" id="from-seed">New from seed</button></div>
-        <small>Same island, separate progress. Use Save World to keep a portable copy.</small>
-      </form>
+        </form>
+      </details>
     </dialog>
     <input id="world-file" type="file" accept=".json,application/json" hidden>
     <div id="title-foot" hidden><svg><use href="#i-pin"/></svg><span>Beach safari</span><i></i><span>Arrival Camp</span></div>
@@ -378,7 +389,7 @@
       </div>
       <div id="target-label" hidden></div><div id="sighting-bearing" hidden></div>
       <div class="location"><span class="eyebrow"><svg><use href="#i-pin"/></svg> Current location</span><strong id="area">Arrival Camp</strong></div>
-      <div id="instructions" class="instruction-strip"><span><svg><use href="#i-move"/></svg>Hold left to walk · Shift to run</span><span><svg><use href="#i-look"/></svg>Move to look</span><span><svg><use href="#i-charm"/></svg>Right-click to stun or heal</span></div>
+      <div id="instructions" class="instruction-strip"><span><svg><use href="#i-move"/></svg>Hold left to walk · Shift to run · Space to jump</span><span><svg><use href="#i-look"/></svg>Move to look</span><span><svg><use href="#i-charm"/></svg>Right-click to stun or heal</span></div>
       <div id="vitals"><div id="hearts" aria-label="Health"></div><div class="score-line"><span>Score</span><b id="score">0</b></div><div id="streak" title="Five correct letters in a row"></div></div>
     </div>
     <button id="board" class="glass helicopter-action" hidden>Board helicopter</button>

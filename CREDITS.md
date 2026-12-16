@@ -1,16 +1,18 @@
 ---
 id: alpha-dino-island-credits
-version: "0.3.1"
+version: "0.3.2"
 title: Alpha Dino Island asset credits
 type: credits
-summary: The artists, source models, licences and adaptations used by the game.
+summary: The artists, models, sounds, licences and adaptations used by the game.
 created: 2026-12-08 10:35 PM EST
-updated: 2026-12-15 11:48 PM EST
+updated: 2026-12-16 1:48 AM EST
 tags: [credits, models, licences]
 related: [alpha-dino-island-readme]
 ---
 
 # Alpha Dino Island asset credits
+
+The distant growl combines a public-domain [alligator bellow](https://commons.wikimedia.org/wiki/File:Alligatorbellow1.ogg) from the U.S. Fish and Wildlife Service with an [elephant trumpet](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) by தகவலுழவன் (Info-farmer), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The mix changes pitch and timing. The Parasaurolophus call is original synthesized audio. Both calls use filtering and echo to suggest distance and are creative interpretations of dinosaur voices.
 
 [Quetzalcoatlus by kenchoo](https://sketchfab.com/3d-models/quetzalcoatlus-9c11a18eabe740e2850a0ab1c4c90eba) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The game combines its four meshes, retains its base color map and skeleton, and adapts the animation for gliding, climbing and banking.
 
