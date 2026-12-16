@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-questions
-version: "0.8.0"
+version: "0.9.0"
 title: Questions
 type: plan
 summary: Playtest decisions for the procedural outing and later questions.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 10:40 PM EST
+updated: 2026-12-16 12:02 AM EST
 tags: [plan, questions, decisions, crowding, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold]
 ---
@@ -18,19 +18,20 @@ The user reviewed the editor and chose the [six-stage outing](now.md#first-miles
 <a id="review-the-editor"></a>
 ## Review the family walk
 
-- **Question:** Does roughly twice as many distinct dinosaurs over the same walk capture the desired change while keeping the opening quiet and the usual full turn at one or two? For the distance display, should the first measure be from the player to each animal, between two animals, or both?
-- **What it blocks:** The next gameplay change and acceptance of the [family outing](now.md#more-dinosaurs-and-more-letters-on-the-same-walk). Removing land biome preferences is settled. The distribution method and distance display still need review.
+**Which problem should the first trial address?** If children see animals they want to name, try [optional identification](#letters-for-healthy-animals) first. If they spend too long looking for a new animal, try the [proposed layout](../agents-workshop/notes/wildlife-design.md#what-would-make-me-change-course) first. That layout gives children more different initials to spot but still has crowded views. The choice determines the next [gameplay trial](now.md#more-dinosaurs-and-more-letters-on-the-same-walk).
 
-## Choose the priority animals
+<a id="choose-the-priority-animals"></a>
+The [animal improvements](animal-development.md) can continue independently. The art list carries no requirement to favour those animals in the wild.
 
-**Question.** Once the user selects 41 animals, should the first trial show only those animals or give them preference over the rest? Start with the 41 alone so the family can judge the improvements. Check [which letters and encounters they cover](now.md#try-the-audit-list) before filling any gaps. The [earlier group of 50](../agents-workshop/notes/animal-review.md) remains a reference.
+## Distances on screen
 
-**What it blocks.** The final selection for the playable trial and further work on individual animals. The walking model can use the full roster in the meantime.
+**Which distance should the grown-up see?** I recommend metres from the player to each visible animal so the family can judge whether to approach. Comparing two animals would require a way to select the pair. This choice affects only the [distance display](now.md#more-dinosaurs-and-more-letters-on-the-same-walk).
 
 ## Letters for healthy animals
 
-- **Question:** If the quieter island gives children too few chances to answer, should a healthy dinosaur offer an optional identification question? It would let a child play without injury or danger. Keeping the current rules preserves the distinction between observing and helping.
-- **What it blocks:** Only the proposed new interaction in [Keep letters easy to discover](next.md#keep-letters-easy-to-discover). Measure the gaps first.
+**Should the family be able to choose Identify on a healthy animal?** I recommend a trial on the existing island. Let the grown-up start or cancel the question. The animal stays healthy. A later rescue remains possible. Approval would cover the [interaction](next.md#keep-letters-easy-to-discover) alone.
+
+**Should it count toward the streak?** I recommend counting the first correct identification of each individual once, with no rescue points. That lets the child progress without injury or danger and prevents repeated credit for the same animal. This decision affects rewards and what a save must remember. [Rules and checks](../agents-workshop/notes/wildlife-simulation.md#proposed-family-interaction)
 
 ## Later simulation choices
 

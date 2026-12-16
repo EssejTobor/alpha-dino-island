@@ -1,16 +1,18 @@
 ---
 id: alpha-dino-island-credits
-version: "0.3.0"
+version: "0.3.1"
 title: Alpha Dino Island asset credits
 type: credits
 summary: The artists, source models, licences and adaptations used by the game.
 created: 2026-12-08 10:35 PM EST
-updated: 2026-12-15 9:57 PM EST
+updated: 2026-12-15 11:48 PM EST
 tags: [credits, models, licences]
 related: [alpha-dino-island-readme]
 ---
 
 # Alpha Dino Island asset credits
+
+[Quetzalcoatlus by kenchoo](https://sketchfab.com/3d-models/quetzalcoatlus-9c11a18eabe740e2850a0ab1c4c90eba) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The game combines its four meshes, retains its base color map and skeleton, and adapts the animation for gliding, climbing and banking.
 
 The rigs, mesh shapes and skin patterns of the 28 fossil-based dinosaurs were made for this game. The park architecture, climate and vegetation, helicopter, gauntlet, sound synthesis, interface and reserve insignia are original procedural work. The font stack uses fonts already installed on the player's computer.
 

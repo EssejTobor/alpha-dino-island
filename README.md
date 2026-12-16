@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.18.0"
+version: "0.19.1"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-15 11:30 PM EST
+updated: 2026-12-15 11:58 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -123,6 +123,10 @@ The Visitor Center opens the same [Dinosaur Studio](agents-workshop/tools/dinosa
 
 ## How the repository is organized
 
+For contributor work, start at [AGENTS.md](AGENTS.md). Open a new Codex session in the game folder. When entering from the ADF workspace or resuming an older session, read the game’s instructions directly. [Codex discovers instructions](https://developers.openai.com/codex/guides/agents-md/) along the path to its starting directory.
+
+Use [Game design and systems engineering](handbook/game-design.md) to develop a play idea, [Workflow](handbook/workflow.md#working-alongside-other-sessions) to share an assignment and [Plan history](archive/STANDARDS.md) to recover earlier decisions.
+
 Open the [interactive system map](agents-workshop/system-map/index.html#modules) to find the code for a change. Its crowding example follows the size of a patch of land, the animals placed there and the rule that wakes the nearest nine. The roster links each animal to its own folder. The tree describes the intended design. The [0.12.0 changes](plans/now.md) identify which parts, including animal spacing, still need gameplay work.
 
 ```
@@ -130,19 +134,24 @@ alpha-dino-island/
 │
 ├── index.html            The file you double-click to play, offline, with nothing to install.
 ├── README.md             What the game is, how to play it, and how the repository and the game are organized.
-├── AGENTS.md             What every agent reads first: where to start reading, and when to stop and ask
-│                         the user.
+├── AGENTS.md             Where to start, what to decide, how to coordinate work and what to hand over.
 ├── CLAUDE.md             Loads AGENTS.md for Claude Code.
 ├── CHANGELOG.md          Game releases and separately dated changes to how contributors work.
 ├── CREDITS.md            Every model made by someone else: its title, author, source, licence, and what
 │                         we changed. Ships with the game, as the models' licences require.
 ├── LICENSE               What others may do with the game's own code.
 │
+├── archive/              Contributor tools for coordinating shared edits and recovering plan history.
+│   ├── session.py        Check for intervening edits and preserve local drafts of the plans.
+│   ├── post-commit       Start the plan archive after a local game commit.
+│   └── plans.py          Index plan revisions and preserve retired sections.
+│
 ├── handbook/             HOW ALL WORK ON THE GAME IS DONE, for people and agents alike: the workflow from
 │   │                     idea to release, what finished looks like, how work is checked, how documents
 │   │                     and code are written. Written once for the whole repository, and updated as
 │   │                     we find better ways of working.
 │   ├── principles.md     How to make decisions when an example doesn't cover the case.
+│   ├── game-design.md    How to turn a play goal into a recommendation and test a proposed rule.
 │   ├── knowledge.md      How to preserve decisions, evidence and shared meanings across sessions.
 │   ├── workflow.md       How work moves from an idea to a release; working with the user and other sessions.
 │   ├── done.md           What finished looks like for each kind of work.
@@ -152,8 +161,8 @@ alpha-dino-island/
 │   ├── writing.md        How every document is written.
 │   └── code.md           How the game's code is written.
 │
-├── plans/                ALL WORK NOT YET FINISHED. On release, the items in now.md become the version's
-│   │                     entry in CHANGELOG.md, and now.md is rewritten for the next version.
+├── plans/                Current assignments, decisions and next steps. Accepted releases go in CHANGELOG.md.
+│   ├── animal-development.md   Animal work and the checks for each model.
 │   ├── now.md            Where to resume, what is authorized, what needs a decision and what has been checked.
 │   ├── next.md           The roadmap, including agreed work, recommended order and longer-term possibilities.
 │   ├── on-hold.md        Work the user has paused, with the reason when known.
@@ -239,7 +248,8 @@ alpha-dino-island/
     ├── playtests/        The user's screenshots and notes from playing, one dated folder per playtest, kept
     │                     beside later results so a fix can be compared with what prompted it.
     ├── checks/           Check results and test scripts: screenshots, recordings, results, and the saved
-    │                     worlds tests start from. These remain local.
+    │                     worlds tests start from. Private evidence remains local.
+    │   ├── test-plan-archive.py   Shared tests of plan history and concurrent edits.
     │   └── archive-update/  The public source-inventory.json records the 25 supplied models and their licences.
     ├── tools/            Dinosaur Studio, model preparation and portable game copies.
     ├── notes/            Written here while working: the coordination log between sessions, research.
@@ -247,7 +257,7 @@ alpha-dino-island/
 ```
 
 
-The main folders (`game/`, `game/world/`, `game/world/places/`, `game/world/wildlife/`, `game/engine/`, `plans/`, `handbook/` and `agents-workshop/`) each have a `STANDARDS.md`: the design of that part, saying what it is, how it must work, what good enough looks like, and how we check it. A folder without one follows the nearest standard above it. Original downloaded models stay outside the repository; only game-ready copies are in `game/`.
+The main folders (`game/`, `game/world/`, `game/world/places/`, `game/world/wildlife/`, `game/engine/`, `plans/`, `archive/`, `handbook/` and `agents-workshop/`) each have a `STANDARDS.md`: the design of that part, saying what it is, how it must work, what good enough looks like, and how we check it. A folder without one follows the nearest standard above it. Original downloaded models stay outside the repository; only game-ready copies are in `game/`.
 
 ## How the game is organized
 

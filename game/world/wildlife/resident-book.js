@@ -23,7 +23,7 @@
       if(r.encounter!==undefined && (!Object.hasOwn(I.encounters,r.encounter) ||
         r.slot>=3 || (r.encounter==="roaming")!==I.species[r.key].predator))return false;
       if(r.started!==undefined && typeof r.started!=="boolean")return false;
-      if(Boolean(I.species[r.key].aquatic)!==(r.slot>=3) || (r.slot>=3 && !Number.isFinite(r.swimPhase)))return false;
+      if(I.species[r.key].aerial || Boolean(I.species[r.key].aquatic)!==(r.slot>=3) || (r.slot>=3 && !Number.isFinite(r.swimPhase)))return false;
       if((r.status==="down" || r.status==="healed") && I.species[r.key].predator) return false;
       if((r.status==="retreat" || r.status==="stunned") && !I.species[r.key].predator) return false;
       ids.add(r.id);

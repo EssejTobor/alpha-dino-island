@@ -40,7 +40,7 @@ Every species folder is named after the animal, for example `triceratops/`, `tyr
 
 ## How we check
 
-- Compare the affected species folder with `_template/SPECIES.md`, item by item.
-- Visit affected biomes and compare species and group sizes with their folders. Distinguish a preferred habitat from a hard restriction. Record unmet design conditions separately from unexpected changes to the tested version.
-- For each affected eligible encounter, check the card against the species definition and report any gap. Try an observation-only animal such as [Plesiosaurus](species/plesiosaurus/SPECIES.md) and verify that watching it opens no question. [Identification of healthy animals](../../../plans/questions.md#letters-for-healthy-animals) remains undecided.
-- When changing how wildlife detail is selected, vary the drawing setting, start the same seed again, and confirm the same animals stand in the same places.
+- Compare each species folder with `_template/SPECIES.md`, item by item.
+- Visit each biome and compare species and group sizes with their folders. Distinguish a preferred habitat from a hard restriction. Record unmet design conditions separately from unexpected changes to the tested version.
+- For each eligible encounter, check the card against the species definition and report any gap. Try an observation-only animal such as [Plesiosaurus](species/plesiosaurus/SPECIES.md) and verify that watching it opens no question. [Identification of healthy animals](../../../plans/questions.md#letters-for-healthy-animals) remains undecided.
+- Change the drawing setting, start the same seed again, and confirm the same animals stand in the same places.

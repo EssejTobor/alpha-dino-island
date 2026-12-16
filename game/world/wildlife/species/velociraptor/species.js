@@ -1,6 +1,7 @@
 window.DinoIsland.speciesArt.raptor = "game/world/wildlife/species/velociraptor/model.js";
 window.DinoIsland.originalSpecies("raptor", "Velociraptor", "V", true, "plaza", .91, 3.65, 10, 1.92, .60, .27, 2.05, "raptor");
 window.DinoIsland.originalBuilds.raptor = {
+    display:[1.77,.18,.12],
     supports:{
       // Four stray vertices in the packaged mesh stretch a sliver off each hand.
       adjust(v,i,count){

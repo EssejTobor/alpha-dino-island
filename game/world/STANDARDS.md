@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-world-standards
-version: "0.4.0"
+version: "0.3.0"
 title: World standards
 type: standard
 summary: The standard for everything that physically exists in the game, and how the world builds itself from the seed.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-15 10:46 PM EST
+updated: 2026-12-08 5:39 PM EST
 tags: [standards, world, chunks, generation, terrain, biomes]
 related: [alpha-dino-island-game-standards, alpha-dino-island-world-places-standards, alpha-dino-island-world-wildlife-standards]
 ---
@@ -34,6 +34,6 @@ Neighbouring chunks join without seams because the land comes from one continuou
 
 ## How we check
 
-- When generation could change, [compare the affected features](../../handbook/verification.md#same-seed-same-world) in two worlds with the same seed.
+- Start two new worlds with the same seed and take screenshots from the same spots (camp, the helipad, Heron Lake). The screenshots match.
 - With the debug view showing chunk edges, walk across several edges and look for seams.
 - Search the game's code for a thing's name. Every place it is defined is inside that thing's folder.

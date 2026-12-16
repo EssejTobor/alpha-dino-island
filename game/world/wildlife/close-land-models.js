@@ -22,61 +22,7 @@
     for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
     return new Type(buf.buffer);
   }
-  // Project onto the supplied bind-space sockets, including single-material
-  // skins. The lens inherits the motion of the face and needs no extra mesh.
-  function finish(T,mat,profile,signals){
-    const eye=profile.eyeShell;
-    mat.onBeforeCompile=shader=>{
-      Object.assign(shader.uniforms,{
-        socket:{value:new T.Vector4(...eye.center,eye.radius)},
-        irisTint:{value:new T.Color(eye.iris)},rimTint:{value:new T.Color(eye.lid)},
-        closure:signals.blink,aim:signals.gaze
-      });
-      shader.vertexShader="varying vec3 bindPoint;\n"+shader.vertexShader.replace(
-        "#include <begin_vertex>","#include <begin_vertex>\nbindPoint=vec3(abs(position.x),position.yz);");
-      shader.fragmentShader=`
-        varying vec3 bindPoint;
-        uniform vec4 socket;
-        uniform vec3 irisTint,rimTint;
-        uniform float closure,aim;
-      `+shader.fragmentShader.replace("#include <color_fragment>",`
-        #include <color_fragment>
-        vec3 rel=(bindPoint-socket.xyz)/socket.w;
-        vec2 q=rel.zy;
-        float shell=(1.-smoothstep(.70,1.04,length(q*vec2(.88,1.15))))*(1.-smoothstep(1.,2.2,abs(rel.x)));
-        vec2 ray=q-vec2(.093*aim,-.025);
-        float r=length(ray);
-        float fiber=.88+.11*sin(37.*atan(ray.y,ray.x)+8.*r);
-        vec3 lens=mix(vec3(.006,.004,.002),irisTint*fiber*(.80-.73*ray.y),
-          smoothstep(.225,.27,r)*(1.-smoothstep(.47,.61,r)));
-        float gap=.53-.59*closure-.51*q.x*q.x;
-        float lid=1.-smoothstep(gap-.04,gap+.04,abs(q.y+.09*closure+.085*q.x));
-        float glint=1.-smoothstep(.042,.112,length(ray-vec2(.15,.145)));
-        float wet=shell*lid;
-        vec3 p=bindPoint;
-        float freckles=sin(p.y*96.+sin(p.z*72.))*sin(p.z*85.+p.x*42.);
-        diffuseColor.rgb*=1.+.065*freckles;
-        ${profile.sunburst?`
-          float band=sin(6.*p.z+2.*sin(3.*p.y)+p.x*4.);
-          float throat=1.-smoothstep(2.74,3.1,p.y+.09*sin(4.*p.z));
-          vec3 paint=mix(vec3(.084,.145,.089),vec3(.48,.21,.043),smoothstep(.21,.91,band));
-          paint=mix(paint,vec3(.59,.42,.22),throat*.68);
-          float face=smoothstep(3.12,3.56,p.z);
-          paint=mix(paint,vec3(.50,.27,.075),face*smoothstep(3.03,3.18,p.y));
-          paint=mix(paint,vec3(.065,.041,.023),smoothstep(3.98,4.09,p.z));
-          diffuseColor.rgb=mix(diffuseColor.rgb,paint*(.91+.14*freckles),.52+.27*face);
-        `:""}
-        diffuseColor.rgb=mix(diffuseColor.rgb,mix(rimTint*(.73+.31*q.y),lens,lid),shell);
-      `).replace("#include <emissivemap_fragment>",`
-        #include <emissivemap_fragment>
-        totalEmissiveRadiance+=wet*(glint*vec3(1.,.96,.84)+.26*lens);
-      `).replace("#include <roughnessmap_fragment>",`
-        #include <roughnessmap_fragment>
-        roughnessFactor=mix(.81,.19,wet);
-      `);
-    };
-    mat.customProgramCacheKey=()=>profile.sunburst?"sunburst-eye":"archive-eye";
-  }
+
   function resources(T,asset){
     if(asset.resources)return asset.resources;
     const d=asset.data,g=new T.BufferGeometry();
@@ -103,10 +49,42 @@
       a.resources?.g.dispose();a.resources?.maps.forEach(m=>m.dispose());a.resources?.materials.forEach(m=>m.dispose());library.delete(key);
     }
   }
+  // The actor stops immediately. Settle its last visible stride into the
+  // braced pose using display time only, then leave the skeleton untouched.
+  function settle(model){
+    const pose=model.animate;
+    let transition,previous,elapsed=0,lastRig;
+    model.animate=(time,speed,state,phase,terrain,frame)=>{
+      const bones=model.mesh.skeleton.bones;
+      if(state!=="stunned"||previous===undefined||time<previous||lastRig!==bones){
+        lastRig=bones;
+        transition=null;previous=time;
+        return pose(time,speed,state,phase,terrain);
+      }
+      const dt=frame??time-previous;
+      previous=time;
+      if(!transition){
+        const start=bones.map(b=>[b.position.clone(),b.quaternion.clone(),b.scale.clone()]);
+        pose(time,speed,state,phase,terrain);
+        transition=bones.map((b,i)=>[b,...start[i],b.position.clone(),b.quaternion.clone(),b.scale.clone()]);
+        elapsed=0;
+      }
+      if(elapsed>=.46)return;
+      elapsed+=Math.max(0,dt);
+      const u=Math.min(elapsed/.46,1),blend=u*u*(3-2*u);
+      for(const [b,p,q,s,end,turn,size] of transition){
+        b.position.lerpVectors(p,end,blend);
+        b.quaternion.slerpQuaternions(q,turn,blend);
+        b.scale.lerpVectors(s,size,blend);
+      }
+      if(u===1)transition=[];
+    };
+  }
   // Studio can inspect the full-resolution candidate without altering the island's asset selection.
   I.makeLandStudy=(T,key,variant)=>previous(T,key,variant);
   I.makeCreature=(T,key,variant)=>{
-    const model=previous(T,key,variant);
+    const model=previous(T,key,variant),spec=I.species[key];
+    if(spec?.predator&&!spec.aquatic&&model?.mesh?.skeleton)settle(model);
     if(!keys.has(key))return model;
     const mesh=model.mesh,geometry=mesh.geometry,material=mesh.material,release=model.dispose;
     // Asset loading may finish between animation and draw, or while the
@@ -115,7 +93,7 @@
     let lastPose;
     function refit(close){
       model.setLandGeometry?.(close);
-      if(lastPose)animate(...lastPose);
+      if(lastPose)animate(...lastPose.slice(0,5),0);
     }
     if(model.setLandGeometry)model.animate=(...args)=>{lastPose=args;animate(...args);};
     const profile=I.originalBuilds[key]||I.landDesigns[key];
@@ -133,7 +111,7 @@
       const {g,materials}=resources(T,asset);
       if(profile?.eyeShell)local=materials.map(source=>{
         const copy=source.clone();
-        finish(T,copy,profile,material.userData);
+        I.finishArchiveSkin(T,copy,profile,material.userData);
         const t=(variant??.5)-.5;
         copy.color.multiply(new T.Color(1+t*.18,1+t*.04,1-t*.17));
         return copy;

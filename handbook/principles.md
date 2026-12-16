@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-principles
-version: "0.2.0"
+version: "0.3.0"
 title: Principles
 type: standard
 summary: "How to choose a method and keep responsibilities recognizable across the game."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-15 7:52 PM EST
+updated: 2026-12-15 11:57 PM EST
 tags: [handbook, principles, structure, naming]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -29,5 +29,7 @@ Prefer the established name when it describes the same thing. Try explaining the
 Start with what the grown-up and child should be able to do together. Choose the smallest change that can demonstrate it. Keep working behavior unless the request changes it. A playable comparison can settle a question of feel when a trial is authorized.
 
 Specify the result, constraints and evidence. Prescribe a technique only when it affects those. If an existing pattern works, reuse it. Explain which need justifies a departure. Use [the decision rule](../AGENTS.md#decision-needed-flag) for questions of intent and authority.
+
+When two methods would work, prefer the one that leaves the next useful choice open. For instance, keep a resident’s identity independent of how much detail the browser can draw. The family can then turn down detail on a slower computer and still find the animal they remember. If an alternative would make a later choice costly or impossible, explain that consequence before committing to it.
 
 A useful correction helps the next contributor avoid the same mistake. Put the reason and the check where someone making a similar change will encounter them.

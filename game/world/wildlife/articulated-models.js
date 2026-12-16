@@ -1284,7 +1284,8 @@
         const frontLift=l.front?push*.055*(l.z-d.hip[0]):0;
         bones[l.hip].position.x=l.x+body.position.x+(l.z-d.hip[0])*body.rotation.y;
         bones[l.hip].position.z=l.z-l.x*body.rotation.y;
-        const offset=mesh.userData.archiveSource?d.padOffset??0:0;
+        const slope=Math.min(1,12*Math.hypot(foot.pitch,foot.roll));
+        const offset=mesh.userData.archiveSource?(d.padOffset??0)*slope:0;
         solve(foot,cy*wx-sy*wz,(foot.floor-base)/scale+foot.pad+lift+offset,sy*wx+cy*wz,angleOf(foot.yaw-yaw),
           foot.pitch+rollOff,foot.roll,l.h+sx*l.x+sz*l.z+(body.position.y-d.hipHeight-sz*d.hip[0])+frontLift);
       }

@@ -1,68 +1,50 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.13.1"
+version: "0.15.0"
 title: Now
 type: plan
-summary: Review the wildlife calculations, distance display and alphabet variety before the next gameplay change.
+summary: Review how a child finds animals and gets chances to answer letters before choosing the next gameplay trial.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 11:34 PM EST
+updated: 2026-12-16 12:02 AM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
 
 # Version 0.12.0
 
-**Review the [wildlife model](#more-dinosaurs-and-more-letters-on-the-same-walk) before changing gameplay.** The family found the six-stage build too sparse and repetitive. The current work covers calculations and a plan. The user wants to review the solution first. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release. Keep the existing geography, models, vehicles, alphabet rules and double-click offline launch.
+**Review the [wildlife proposal](../agents-workshop/notes/wildlife-design.md) before changing gameplay.** The family found the six-stage build too sparse and repetitive. Decide whether to try optional identification or change where animals appear first. [The comparison](#more-dinosaurs-and-more-letters-on-the-same-walk) explains what each would solve. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release. Keep the existing geography, models, vehicles, alphabet rules and double-click offline launch.
+
+**Working in parallel.** Check the [latest handoffs](../agents-workshop/notes/COORDINATION-LOG.md) and [shared editing steps](../handbook/workflow.md#working-alongside-other-sessions) before changing shared files. Keep [animal development](animal-development.md) separate from wildlife design. Update the affected plan when a decision changes the next action. Earlier drafts and committed revisions are in [Plan history](../archive/STANDARDS.md).
 
 **Visitor Center exhibit ready for review.** The family needed a way out of [Dinosaur Studio](../README.md#inspect-animals-in-dinosaur-studio) without hunting for the island tab. Walk inside from Beach Base and press **E** or choose **Open Dinosaur Studio**. Choose **Back to game** in Studio, then **Resume** on the island. Check how easily the family finds both the entrance and the exit. Keep the five Studio files in portable copies.
-
-Use [Verification](../handbook/verification.md) to scope new checks. The results below describe earlier work.
 
 **December 15 exit check.** Offline Chrome and Edge passed both entry routes and mouse and keyboard exit in the checkout and a clean portable copy. The same outing resumed in place with progress intact. A subsequent rescue earned 50 points. Opening Studio directly kept the exit hidden. Seed 42 screenshots and residents matched at camp, the helipad and Heron Lake in both browsers. Local checks are in `agents-workshop/checks/studio-return/`.
 
 **Animal development resumed.** Jesse selected [50 animals](animal-development.md) and a minimum of 90 points per animal. The [roster CSV](../agents-workshop/docs/Animal%20Model%20Ratings.csv) is the starting assessment. Retain Qianzhousaurus and reserve a separate 51st spot for Quetzalcoatlus.
 
-**Placement is separate.** Use only land residents in the [walk trial](#try-the-audit-list). Test swimmers separately and preserve the reward trigger. The starting evidence and scoring script `rank.mjs` are in `agents-workshop/checks/quality-audit-1215/`.
+**Placement is separate.** The art list sets improvement priorities. The [wildlife review](#more-dinosaurs-and-more-letters-on-the-same-walk) compares land encounters independently. The starting evidence and scoring script `rank.mjs` are in `agents-workshop/checks/quality-audit-1215/`.
 
 **Agreed direction, December 15.** A grown-up steers while a child spots dinosaurs and answers letters. Give them frequent, distinct encounters, time to look around and a peaceful return to camp. Start with a world generation editor. Prioritize spacing, recognizable animals, convincing movement and reliable saved worlds. Keep double-clicking `index.html` offline in Chrome and Edge. The December 8 commitments to deletion, pronunciation, inclusive wording and wildlife spacing still stand.
 
 ## More dinosaurs and more letters on the same walk
 
-**What the family asked for on December 15.** See roughly twice as many different dinosaurs while exploring. Give every letter a fair chance even when several species share an initial. Repeated A herbivores made exploration feel repetitive. Keep the peaceful arrival, the 31 m minimum at the start and room to look around. Never force a starting encounter. Keep land animals on suitable dry ground and aquatic animals in water. Remove biome preferences when choosing among land species. A future flying population is a separate design decision.
+**Review the [wildlife proposal](../agents-workshop/notes/wildlife-design.md).** The family found too few animals and kept meeting herbivores starting with A. Two different changes could help. A new layout could give the child more animals to spot. An optional **Identify** action could let the child choose a healthy animal for a letter question. We recommend trying Identify first if the family wants more chances to answer. If the walk itself feels empty, try placement first. Neither trial has approval.
 
-**Why the first review missed it.** A test counted nearby residents and checked for at least one playable encounter. It could pass while a child saw the same letter again and again. The earlier sample of 213 nearby land residents had 30 A and 3 N. These counts include animals hidden by cover. Changing the amount of land loaded cannot settle this question.
+**What Jesse settled on December 15.** Keep the terrain. Give the family a quiet arrival with no animal closer than 31 m, even behind cover. Allow an empty start. Avoid fixed species at every location, including the lake. Select land animals without biome preferences and check that their bodies fit on dry ground. Check swimming and flying separately. Preserve the special visitor’s reward trigger. Aim for varied initials without making predators more common just because fewer species share a letter.
 
-**How to judge the next layout.** Take the same walk on the same seeds. Count each individual once when first seen. Separately, stop and turn all the way around to check crowding. Track different letters seen, different letters a child can answer, how far the family travels between opportunities and how often the same species repeats. Compare fresh outings, then verify that a return trip preserves the same individuals. Test flight separately. Time and speed affect encounters per minute.
+**Why the first check missed the problem.** A sample of 213 nearby land residents included 30 A and 3 N. Some were hidden. A count of nearby animals and one reachable question could pass even if the child spent the walk seeing the same letter. Doubling the population was a suggestion to test. It could also bring back the crowding the family disliked.
+
+**Evidence from December 15.** After comparing layouts on 64 seeds, we tested one proposal on [48 different seeds](../agents-workshop/notes/wildlife-simulation.md#confirmation-on-different-worlds). With the original layout, Identify raised estimated chances to answer from 1.90 to 3.73 per main walk. Changing placement alone raised them to 2.48 and put more different initials ahead. The proposed layout also produced four or more animals in view for two seconds on three walks. It has yet to meet the crowding goal. These estimates leave the family’s response open.
+
+**Next action.** Resolve [which trial to run](questions.md#review-the-family-walk) and, if applicable, [how identification should work](questions.md#letters-for-healthy-animals). Compare one change at a time on matching seeds. Count distinct animals seen in a full turn and over the whole walk separately. Compare letters seen, letters within reach, repeats, threats and long gaps. Try a side trip, then return and check the same individuals. Ask what the child wanted to do next.
 
 **Distance display requested.** Use the space game's on-screen distances as the reference. Show metres beside visible animals as the family moves. Keep labels readable, avoid revealing covered animals and hide answers during a question. The proposed first readout measures from the player to the animal. A measurement between two selected animals would answer a different question. Confirm the measurement before changing the interface.
 
-**Working order.** Keep the decision, its reason, the proposed method and the evidence together here. First compare the numbers in a spreadsheet. Then agree on one change, try it in the game and let the family judge the result. A separate session can own the distance display. Keep placement and letter selection together so one person checks the combined outing. Use the [coordination log](../agents-workshop/notes/COORDINATION-LOG.md) to record ownership and shared changes. The user commits. Preserve the [animal development pause](questions.md#choose-the-priority-animals).
+<a id="what-the-walk-could-feel-like"></a>
+<a id="try-the-audit-list"></a>
+### Earlier walk and roster experiment
 
-### What the walk could feel like
-
-**Recommendation.** Give the family a different letter around each bend. Choose five places where a child could answer a question. Space out the remaining animals so the family can spot them from a distance. Rotate the least used letters that fit each encounter, then rotate the chosen species within that letter. Seven land species start with A and only Nigersaurus starts with N. Adding an eighth A should give the family another way to see A without making N rarer.
-
-**December 15 comparison.** I sampled the working build in offline Chrome on seeds 1–30. I followed the trail 408 m inland from camp, about 427 m including bends, and checked the view in every direction at 69 stops per walk. The trial uses the same terrain, opening sight lines and 82 m visibility check. Each individual counts once per walk.
-
-| What the family could see | Current walk | Trial with room for 12 |
-| --- | ---: | ---: |
-| Animals per walk | 6.2 | 12.0 |
-| Different letters per walk | 4.9 | 12.0 |
-| Stops with one or two animals | 85% | 81% |
-| Stops with three animals | 4.5% | 15% |
-| A and N sightings across 30 walks | 30 and 3 | 14 and 14 |
-
-The trial fits 359 sightings against 187 today. No sampled stop had more than three. Camp had zero or one. The nearest animal at the start was 34.6 m away across the sample. Raising the limit to 13 puts three animals in view at 22% of stops. Try 12 first and judge whether the extra groups of three feel crowded.
-
-**What the numbers leave open.** The game offered 2.2 possible questions per walk. The trial reserves five clear approaches within 27 m. Only playing can establish which questions actually work. The trial places three predators per walk, about the current share. Choosing a letter and then a species with equal chances would make 37% predators. Check how often predators approach the family as well as how many appear.
-
-### Try the audit list
-
-The local workbook is in `agents-workshop/checks/outing-math/outputs/01a27bdf-8165-76a2-8db6-be7a2f624bed/Wildlife.xlsx`. Enter **1** in **Roster → Pick** beside the [priority animals](questions.md#choose-the-priority-animals). With no picks the trial uses all 71 land species. **Review** counts missing letters and unfilled places. **Sites** shows each mismatch. **Walks** changes how many of the proposed places to use.
-
-One land animal per letter leaves 15 choices out of 41. Ten letters have both predators and grazers. A test group covering all 36 combinations plus five swimmers filled every place. The family can choose favourites first. Adjust the encounters to suit those choices. Swimmers need a separate water test.
-
-**Before changing the game.** Review the [walk and distance display](questions.md#review-the-family-walk) and test the actual list. The local files `measure.cjs`, `fit.mjs`, `cast.mjs` and `build.mjs` record the survey and calculations. They fit stationary animals to these walks. The game would need stable placements for each seed regardless of the route taken. Verify new seeds, side trips, body sizes, movement, flight and returning to saved worlds in the playable build before judging the result.
+On December 15, a trial fitted stationary animals to 30 known walks. It allowed 359 sightings against 187 in the working build. The local survey and calculations in `agents-workshop/checks/outing-math/` established what could fit along those paths. They could not tell us what a child would find on a different route through a world generated in advance. The twelve sightings and 41-animal test list from that exercise set no targets for the new design. [Animal development](animal-development.md) proceeds independently.
 
 ## First milestone — Tune a world and play it
 

@@ -1,7 +1,7 @@
 window.DinoIsland.speciesArt.brachio = "game/world/wildlife/species/brachiosaurus/model.js";
 window.DinoIsland.originalSpecies("brachio", "Brachiosaurus", "B", false, "valley", .83, 1.63, 12, .40, 4.25, 1.58, 16.1, "brachio");
 window.DinoIsland.originalBuilds.brachio = {
-    eyeShell:{center:[.4303,10.9385,6.6608],radius:.042,iris:0xf1af43,lid:0x866042},
+    eyeShell:{center:[.4303,10.9409,6.6584],midline:.2798,radius:.057,iris:0xf1af43,lid:0x866042},
     display:[.57,.13,.116],
     supports:{
       // Undo the slope baked into this particular packed mesh. The four

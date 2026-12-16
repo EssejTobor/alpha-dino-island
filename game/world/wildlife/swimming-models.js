@@ -14,9 +14,21 @@
     pose.rotation.order="YXZ";
     const shape=I.waterwayBuilds[key]?.shape;
     const paired=["longneck","pliosaur","turtle"].includes(shape);
-    const maxTurn=3.5+5/spec.length;
+    // Long bodies lead the bank before the tail swings round. Limit
+    // reversal speed even for shorter swimmers with a long jaw.
+    const maxTurn=Math.min(3.55,2.95+4/spec.length);
     let last,heading,height,x,z,phase,effort,stun,bite,bank,pitch,moving;
     const motion={};
+    const finish=I.swimmerEyes[key],signals={blink:{value:0},gaze:{value:0}};
+    let local;
+    if(finish){
+      local=model.mesh.material.map(source=>{
+        const copy=source.clone();
+        I.finishArchiveSkin(T,copy,finish,signals);
+        return copy;
+      });
+      model.mesh.material=local;
+    }
     model.animate=function(t,speed,state,offset=0){
       const dt=t-last,reset=last===undefined || dt<0 || dt>.35;
       const yaw=group.rotation.y,y=group.position.y;
@@ -53,17 +65,23 @@
       heading=yaw;height=y;x=group.position.x;z=group.position.z;last=t;
       const swell=t*(.82+.33/Math.sqrt(spec.length))+offset;
       const coast=Math.max(0,Math.sin(.52*swell+.23*Math.sin(swell*1.61)))**4;
-      const drive=effort*(1-(paired?.27:.36)*coast*clamp(1.37-effort,0,1));
+      const glide=state==="idle"?.8:paired?.39:.46;
+      const drive=effort*(1-glide*coast*clamp(1.37-effort,0,1));
       pose.position.y=spec.length*(.004*Math.sin(swell)-.009*stun);
       pose.rotation.z=bank+(paired?.014:.031)*Math.sin(phase)*drive+.54*stun;
       pose.rotation.x=pitch+.017*Math.sin(swell+.5)+.096*stun-.058*bite;
       if(paired)pose.position.y-=spec.length*.004*Math.sin(phase-.7)*drive;
-      motion.look=Math.max(0,Math.sin(.56*swell+.43*Math.cos(.83*swell)))**3*Math.sin(swell*.95)*(1-stun);
+      const inspect=Math.max(0,Math.sin(.66*swell+.43*Math.cos(.83*swell)))**2;
+      motion.look=inspect*Math.tanh(2.5*Math.sin(swell*.95))*(1-stun)*(1-bite);
+      motion.drift=(1-clamp(effort,0,1))*(1-stun);
+      pose.rotation.z+=motion.drift*.063*Math.sin(.82*swell);
+      pose.rotation.x-=motion.drift*.035*inspect;
       motion.phase=phase;motion.effort=drive;motion.stun=stun;motion.bite=bite;motion.bank=bank;
+      signals.gaze.value=motion.look;
       stroke(t,speed,state,offset,motion);
     };
     const dispose=model.dispose;
-    model.dispose=()=>{group.remove(pose);dispose();};
+    model.dispose=()=>{local?.forEach(m=>m.dispose());group.remove(pose);dispose();};
     return model;
   }
 

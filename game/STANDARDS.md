@@ -32,15 +32,13 @@ A family can keep its exported JSON worlds in `saved-worlds/` or choose another 
 
 ## Good enough
 
-- Preserve offline double-click play in Chrome and Edge without installation. [Verification](../handbook/verification.md) governs when to test each browser.
+- `index.html` opens the game in Chrome and in Edge with the network off and nothing installed.
 - A copy of the whole folder on another computer opens the same saved world, with everything as it was.
 - Every runtime file has a use. Standards, species definitions for contributors, templates, licences and local saves have separate purposes.
 - Each part of the game is in the folder the README's tree names for it, and in no other folder.
 
 ## How we check
 
-Choose from this and the folder standards according to [what could fail](../handbook/verification.md).
-
-- For startup, double-click `index.html` offline in Chrome and start a new world.
-- For cross-computer portability, copy the folder to another computer, open a saved world there, and compare it with the same world on the first computer.
-- For delivery, compare the [portable list](../agents-workshop/tools/game-files.cjs) with the entry page, scripts, on-demand art and required credits. Trace apparently unused files through the [project map](../README.md#how-the-repository-is-organized) and tools. A `SPECIES.md` or template can be required even when absent from the playable copy. Resolve purpose and [removal authority](../AGENTS.md#decision-needed-flag) before any deletion.
+- Turn the network off, double-click `index.html` in Chrome, and start a new world.
+- Copy the folder to another computer, open a saved world there, and compare it with the same world on the first computer.
+- Compare the [portable list](../agents-workshop/tools/game-files.cjs) with the entry page, scripts, on-demand art and required credits. Trace apparently unused files through the [project map](../README.md#how-the-repository-is-organized) and tools. A `SPECIES.md` or template can be required even when absent from the playable copy. Resolve purpose and [removal authority](../AGENTS.md#decision-needed-flag) before any deletion.

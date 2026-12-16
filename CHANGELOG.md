@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.7.1"
+version: "0.8.1"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-15 11:09 PM EST
+updated: 2026-12-15 11:59 PM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -14,17 +14,19 @@ related: [alpha-dino-island-readme]
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
 
+## Coordinating sessions and recovering plans — 2026-12-15
+
+[AGENTS.md](AGENTS.md) separates discussion, design, analysis, review, planning and implementation. The [design guide](handbook/game-design.md) makes contributors responsible for comparing approaches and checking their assumptions. [Shared editing](handbook/workflow.md#working-alongside-other-sessions) connects each handoff to an affected plan. The [archive](archive/STANDARDS.md) preserves local checkpoints and indexes committed changes to all five plans.
+
+Twelve tests passed, including overlapping edits, stale copies, recovery and repeat runs. Replay located seven earlier plan revisions. A second run left the log hashes unchanged. Checked the local hook’s syntax and ran the archive launcher separately to avoid triggering publication. A source walkthrough covered eight requests, including a discussion without edits, a numerical suggestion and an authorized implementation. These checks cover the instructions and tools. A new contributor’s interpretation still needs independent observation. The game version is unchanged.
+
 ## Single animal roster — 2026-12-15
 
 The [CSV](agents-workshop/docs/Animal%20Model%20Ratings.csv) ranks 83 models on appearance, movement and behavior. Checked the five subtotals, overall percentage, ties and written pronunciations for every row. The brief offline Chrome movement samples support comparison only. No animal or gameplay changes.
 
-## Scoped development checks — 2026-12-15
-
-[Verification](handbook/verification.md) uses the Studio exit as a focused Chrome example. Seed, letter and portable comparisons depend on what could break. The local runner selected Chrome once without copying or saving output in a simulated launch. No game changes or playtest in this pass.
-
 ## Animal quality audit — 2026-12-15
 
-The [audit workbook](agents-workshop/docs/Animal%20Quality%20Audit.xlsx) ranks all 83 entries and records the evidence behind 20 dimensions. The 41 core entries and nine proposed additions are for review. Checked the saved scores, ranks, filters, alphabet, completion rules and species lookups. Studio samples and prior motion tests leave full outings and some individual animation checks open. Gameplay, spawning, art and the release version are unchanged.
+The earlier `Animal Quality Audit.xlsx` ranked all 83 entries and recorded evidence across 20 dimensions. The workbook is unavailable in this checkout. See the [later ratings CSV](agents-workshop/docs/Animal%20Model%20Ratings.csv) for the surviving scores. The 41 core entries and nine proposed additions are for review. Checked the saved scores, ranks, filters, alphabet, completion rules and species lookups. Studio samples and prior motion tests leave full outings and some individual animation checks open. Gameplay, spawning, art and the release version are unchanged.
 
 ## Wildlife planning workbook — 2026-12-15
 

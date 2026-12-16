@@ -18,6 +18,7 @@
     wildlife.S = I.settings;
     wildlife.actors = [];
     wildlife.discovered = new Set();
+    const sky=I.createCoastalFlight(T,scene,park,wildlife.discovered);
     wildlife.capacity = wildlife.S.populationLimit-1; // Reserve the tenth place for the five-letter visitor.
     let thinkAt = 0;
     wildlife.lastCell = "";
@@ -32,10 +33,12 @@
       for(const key of saved?.discovered || []) wildlife.discovered.add(key);
       wildlife.book=I.makeResidentBook(park,seed,saved,placement);wildlife.random=I.random(seed^0xaa7219ef);thinkAt=time;
       wildlife.sync(player,time);
+      sky.reset(seed);sky.step(time,player);
     }
     wildlife.defenses = I.defenseBearings;
     function step(dt,time,player,protectedUntil) {
       const think=time>=thinkAt;
+      sky.step(time,player);
       wildlife.ageRescues(time,player);
       if(think || wildlife.lastCell!==park.chunkAt(player.x,player.z).key){
         wildlife.sync(player,time);thinkAt=time+.19;
@@ -67,7 +70,7 @@
         if(!a.active) continue;
         if(a.record.status==="stunned"){
           // Keep the actor clock and position frozen while presenting the stun.
-          a.model.animate(a.tick,0,"stunned",a.animPhase);
+          a.model.animate(a.tick,0,"stunned",a.animPhase,undefined,dt);
           continue;
         }
         if(a.state==="down") a.speed=0;

@@ -1054,7 +1054,7 @@
         const homeX=x+(cos*l.ballX+sin*homeZLocal)*scale,homeZ=z+(cos*homeZLocal-sin*l.ballX)*scale;
         if (reset||state==="stunned") {foot.x=homeX;foot.z=homeZ;foot.yaw=yaw;foot.swing=1;foot.wasStance=stance;}
         const separation=Math.hypot(foot.x-homeX,foot.z-homeZ)/scale;
-        const overdue=separation>stride*.47;
+        const overdue=separation>stride*(key==="raptor"?.38:.47);
         const settle=footSpeed<.015 && separation>pace*.13 && (d.supports?.brace||feet.every(other=>other.swing>=1));
         const supported=feet.every(other=>other.l.front!==l.front||other.swing>=1);
         if (!reset && supported && foot.swing>=1 && ((foot.wasStance&&!stance)||overdue||settle)) {
@@ -1070,7 +1070,10 @@
         let lift=0;
         const swinging=foot.swing<1;
         if (swinging) {
-          foot.swing=Math.min(1,foot.swing+dt/foot.duration);
+          // Do not leave a short leg reaching for a walking target when
+          // a chase begins mid-step. Finish the swing at running cadence.
+          const period=key==="raptor"?Math.min(foot.duration,.34*stride/Math.max(.01,footSpeed)):foot.duration;
+          foot.swing=Math.min(1,foot.swing+dt/period);
           const progress=smooth(.14,.86,foot.swing);
           foot.x=mix(foot.fromX,foot.toX,progress);foot.z=mix(foot.fromZ,foot.toZ,progress);
           foot.yaw=foot.fromYaw+signedAngle(foot.toYaw-foot.fromYaw)*progress;

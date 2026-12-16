@@ -20,7 +20,13 @@ Dino-Island-*.json
 
 # Local checks, their starting saves, screenshots, recordings and playtests.
 agents-workshop/checks/**
+!agents-workshop/checks/test-plan-archive.py
 !agents-workshop/checks/archive-update/
 !agents-workshop/checks/archive-update/source-inventory.json
 agents-workshop/playtests/*
 !agents-workshop/playtests/.gitkeep
+
+# Local plan history is rebuilt from this game’s Git commits.
+/archive/*.log
+/archive/__pycache__/
+/archive/sessions/

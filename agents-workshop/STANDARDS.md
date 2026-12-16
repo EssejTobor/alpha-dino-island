@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-agents-workshop-standards
-version: "0.11.0"
+version: "0.12.0"
 title: Agents workshop standards
 type: standard
 summary: Where contributors keep tools, private checks and the public images for the family README.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-15 10:51 PM EST
+updated: 2026-12-15 11:56 PM EST
 tags: [standards, workshop, agents, checks, playtests, notes, docs]
 related: [alpha-dino-island-handbook-verification]
 ---
@@ -16,7 +16,7 @@ related: [alpha-dino-island-handbook-verification]
 
 ## How work is done here
 
-- **`checks/`** holds local scripts and evidence. Prefer a direct [focused check](../handbook/verification.md). Reuse a suitable tool before writing one. Inspect older scripts first. They may copy the game, run a full journey or overwrite earlier results.
+- **`checks/`** holds check results and test scripts: screenshots, recordings, results, and the saved worlds tests start from. How each check is done is in `handbook/verification.md`.
 - **`playtests/`** holds the user's screenshots and notes from playing, one dated folder per playtest, such as `2026-12-05-beach-crowding/`, kept beside later results so a fix can be compared with what prompted it.
 - **`readme-images/`** holds pictures selected for the public family guide. For a click, use the supplied screenshot of the actual screen. Keep enough of the page for a reader to recognize it and point an arrow at the control. Keep private account details, personal paths and unrelated files out of view. Name the picture for the action, such as `github-download-zip.png`, and show it directly below that instruction in the [root README](../README.md#how-to-get-the-game-on-your-computer) with a relative path and descriptive alt text.
 - **`tools/`** holds scripts for building the game, named after what they do: packing downloaded models into game-ready copies, copying the game to a folder.
@@ -24,7 +24,7 @@ related: [alpha-dino-island-handbook-verification]
 - **`notes/`** holds what is written here while working: `COORDINATION-LOG.md`, where sessions record changes others may depend on, and research notes.
 - **`docs/`** holds reference material collected from outside, such as licence texts and legal pages. The repository is public, so only material that may be shared is kept.
 
-Saved worlds, local check scripts, test and playtest screenshots, recordings, measurements and family playtest notes stay on the developer’s machine. Git ignores these files, and the [portable file list](tools/playable-files.cjs) leaves the workshop out of the family’s copy. The [artist and licence inventory](checks/archive-update/source-inventory.json) is public source attribution for the models. It can be read alongside the [credits](../CREDITS.md).
+Saved worlds, personal check scripts, test and playtest screenshots, recordings, measurements and family playtest notes stay on the developer’s machine. Git ignores these files, and the [portable file list](tools/playable-files.cjs) leaves the workshop out of the family’s copy. The shared [plan archive tests](checks/test-plan-archive.py) use temporary fixtures and ship with the contributor tools. Generated [plan history](../archive/STANDARDS.md) stays local. The [artist and licence inventory](checks/archive-update/source-inventory.json) is public source attribution for the models. It can be read alongside the [credits](../CREDITS.md).
 
 Use the existing categories for new examples of an established kind. If a new responsibility is needed, follow [the decision rule](../AGENTS.md#decision-needed-flag).
 
@@ -36,6 +36,6 @@ Use the existing categories for new examples of an established kind. If a new re
 
 ## How we check
 
-- Check that changed files belong in their folders.
+- Go through each folder and confirm each file matches the folder's description above.
 - In the rendered README, check that each walkthrough image opens at the step it illustrates and that the written step makes sense on its own.
 - Use the applicable [documentation checks](../handbook/verification.md#documentation-checks).

@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-engine-standards
-version: "0.5.0"
+version: "0.4.0"
 title: Engine standards
 type: standard
 summary: The standard for the invisible machinery that makes the game run and never decides how it plays.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-15 10:46 PM EST
+updated: 2026-12-08 5:39 PM EST
 tags: [standards, engine, rendering, saving, dependencies]
 related: [alpha-dino-island-game-standards]
 ---
@@ -36,7 +36,7 @@ Code is named after what it does.
 
 ## How we check
 
-- For changes to quality controls, vary the setting, start the same seed again, and compare which animals stand where.
-- Read changed values in `engine/` and confirm they affect only speed, memory, drawing, sound or controls.
-- For changed libraries, look in `dependencies/`: each library has its licence beside it.
-- For persistence changes, save a world, close the game, reopen the world, and compare it with how it was left.
+- Change the quality setting, start the same seed again, and compare which animals stand where.
+- Read each number in `engine/` and confirm it affects only speed, memory, drawing, sound or controls.
+- Look in `dependencies/`: each library has its licence beside it.
+- Save a world, close the game, reopen the world, and compare it with how it was left.

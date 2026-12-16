@@ -4,6 +4,79 @@
   "use strict";
   const I=window.DinoIsland, textures=new WeakMap();
   const saturate=x=>Math.max(0,Math.min(1,x));
+  // Project onto the supplied bind-space sockets, including single-material
+  // skins. The lens inherits the motion of the face and needs no extra mesh.
+  I.finishArchiveSkin=function(T,mat,profile,signals){
+    const eye=profile.eyeShell;
+    mat.onBeforeCompile=shader=>{
+      Object.assign(shader.uniforms,{
+        midline:{value:eye.midline??0},socket:{value:new T.Vector4(...eye.center,eye.radius)},
+        irisTint:{value:new T.Color(eye.iris)},rimTint:{value:new T.Color(eye.lid)},
+        closure:signals.blink,aim:signals.gaze
+      });
+      shader.vertexShader="uniform float midline; varying vec3 bindPoint;\n"+shader.vertexShader.replace(
+        "#include <begin_vertex>","#include <begin_vertex>\nbindPoint=vec3(midline+abs(position.x-midline),position.yz);");
+      shader.fragmentShader=`
+        varying vec3 bindPoint;
+        uniform vec4 socket;
+        uniform vec3 irisTint,rimTint;
+        uniform float closure,aim;
+      `+shader.fragmentShader.replace("#include <color_fragment>",`
+        #include <color_fragment>
+        vec3 rel=(bindPoint-socket.xyz)/socket.w;
+        vec2 q=rel.zy;
+        float shell=(1.-smoothstep(.70,1.04,length(q*vec2(.88,1.15))))*(1.-smoothstep(1.,2.2,abs(rel.x)));
+        vec2 ray=q-vec2(.093*aim,-.025);
+        float r=length(ray);
+        float fiber=.88+.11*sin(37.*atan(ray.y,ray.x)+8.*r);
+        vec3 lens=mix(vec3(.006,.004,.002),irisTint*fiber*(.80-.73*ray.y),
+          smoothstep(.225,.27,r)*(1.-smoothstep(.47,.61,r)));
+        float gap=.53-.59*closure-.51*q.x*q.x;
+        float lid=1.-smoothstep(gap-.04,gap+.04,abs(q.y+.09*closure+.085*q.x));
+        float glint=1.-smoothstep(.042,.112,length(ray-vec2(.15,.145)));
+        float wet=shell*lid;
+        vec3 p=bindPoint;
+        float freckles=sin(p.y*96.+sin(p.z*72.))*sin(p.z*85.+p.x*42.);
+        diffuseColor.rgb*=1.+.065*freckles;
+        ${profile.tide? `
+          // Follow the small scales in the supplied hide with broken, pale saddles.
+          float h=smoothstep(.8,1.6,p.y);
+          float fold=2.2*sin(p.x*7.+p.z*3.)+.73*cos(9.*p.y+2.*p.z);
+          float ridge=smoothstep(.12,.89,sin(10.4*p.z+fold+4.*p.y));
+          float mask=h*(1.-smoothstep(2.,3.2,p.z));
+          diffuseColor.rgb*=1.+mask*(.19-.57*ridge);
+          diffuseColor.rgb+=mask*vec3(.088,.128,.114)*smoothstep(.58,.92,freckles+.24*ridge);
+        `:""}
+        ${profile.sunburst?`
+          float band=sin(6.*p.z+2.*sin(3.*p.y)+p.x*4.);
+          float throat=1.-smoothstep(2.74,3.1,p.y+.09*sin(4.*p.z));
+          vec3 paint=mix(vec3(.084,.145,.089),vec3(.48,.21,.043),smoothstep(.21,.91,band));
+          paint=mix(paint,vec3(.59,.42,.22),throat*.68);
+          float face=smoothstep(3.12,3.56,p.z);
+          paint=mix(paint,vec3(.50,.27,.075),face*smoothstep(3.03,3.18,p.y));
+          paint=mix(paint,vec3(.065,.041,.023),smoothstep(3.98,4.09,p.z));
+          float ridge=sin(46.*p.y+6.*p.z+.6*freckles);
+          float orbit=length(q*vec2(.44,.65));
+          paint*=1.-.24*exp(-.65*orbit*orbit);
+          paint+=vec3(.089,.048,.011)*smoothstep(.55,.95,ridge)*face;
+          vec2 nostril=(p.zy-vec2(4.10,2.973))/vec2(.043,.019);
+          nostril.y-=nostril.x*.28;
+          float seam=abs(p.y-2.816-.08*(p.z-3.83)-.038*cos(7.*p.z));
+          paint*=1.-.82*(1.-smoothstep(.54,1.,length(nostril)))*smoothstep(.064,.109,p.x);
+          paint*=1.-.77*(1.-smoothstep(.002,.012,seam))*smoothstep(3.68,3.91,p.z);
+          diffuseColor.rgb=mix(diffuseColor.rgb,paint*(.94+.22*freckles),.71+.25*face);
+        `:""}
+        diffuseColor.rgb=mix(diffuseColor.rgb,mix(rimTint*(.73+.31*q.y),lens,lid),shell);
+      `).replace("#include <emissivemap_fragment>",`
+        #include <emissivemap_fragment>
+        totalEmissiveRadiance+=wet*(glint*vec3(1.,.96,.84)+.26*lens);
+      `).replace("#include <roughnessmap_fragment>",`
+        #include <roughnessmap_fragment>
+        roughnessFactor=mix(.81,.19,wet);
+      `);
+    };
+    mat.customProgramCacheKey=()=>profile.tide?"tidal-eye":profile.sunburst?"sunburst-eye":"archive-eye";
+  };
   function hideTile(T) {
     if(textures.has(T))return textures.get(T);
     // One repeating cellular tile per renderer. Red is relief, green is

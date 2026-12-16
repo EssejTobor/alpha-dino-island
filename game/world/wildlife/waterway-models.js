@@ -277,7 +277,7 @@
     // nearly horizontal amphibian skull faces up. A fish's faces sideways.
     function face(side){
       const r=d.iris,z=d.eye;
-      const theta=croc?.86:newt?1.28:swift?.41:.46;
+      const theta=croc?.86:newt?1.16:swift?.41:.46;
       function onSkull(angle,z,out){
         const [mid,width,depth]=at(z);
         const c=power(Math.cos(angle)),v=power(Math.sin(angle)),a=Math.atan2(v*width,c*depth);
@@ -538,10 +538,11 @@
       neck.rotation.x=(Math.cos(wave*.72)*(long?.019:.023)-.03*Math.abs(focus))*(1-stun)+stun*.061-bite*.11;
     }
     bones[rig.head].rotation.y=.024*Math.sin(p*.49+1.2)*(1-stun)+look*(fish?.016:.095);
-    bones[rig.head].rotation.z=-bank*.26;
+    bones[rig.head].rotation.z=-bank*.26+look*(turtle?.13:long?.087:.048);
     bones[rig.head].rotation.x=.029*Math.sin(p*.65)+stun*.079+bite*.096;
     const gape=d.shape==="fish"?.134:turtle?.021:fish?.013:legs?.019:.028;
-    bones[rig.jaw].rotation.x=gape*(1+.47*Math.sin(p*.76))+.43*bite+.034*stun;
+    const inspect=Math.abs(look)*(turtle?.08:legs?.042:long?.067:.025);
+    bones[rig.jaw].rotation.x=gape*(1+.47*Math.sin(p*.76))+.43*bite+.034*stun+inspect;
     for(const {paddle,wrist,side,rear} of rig.paddles){
       // Front and rear hydrofoils pitch as they change direction. Closer
       // pairs follow sooner. The rear pair on a turtle steers through a
@@ -553,7 +554,8 @@
       const fold=legs?smooth(.8,1.36,effort):0;
       const fin=bones[paddle],tip=bones[wrist];
       const lift=turtle && !rear?wave+.19*Math.cos(2*angle):wave;
-      fin.rotation.z=side*(amp*lift*effort-.24*stun)+(fish?.61:.34)*bank;
+      const trim=(motion.drift||0)*(rear?.06:.16)*(1+.32*Math.sin(p*.47+side));
+      fin.rotation.z=side*(amp*lift*effort-.24*stun+trim)+(fish?.61:.34)*bank;
       fin.rotation.y=side*(returning*(legs?.36:fish?.063:.129)*effort*(1-fold)+.43*fold+.17*stun);
       fin.rotation.x=returning*(legs?.084:fish?.075:-.24)*effort;
       if(tip){

@@ -30,6 +30,7 @@
   function icon(el,key){el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';}
   document.querySelectorAll("[data-icon]").forEach(el=>icon(el,el.dataset.icon));
   const marks={
+    flier:"M2 4 22 8 36 17 39 9 37 4 44 7 56 9 44 11 44 17 61 7 79 3 61 14 52 23 44 25 46 33 40 29 35 33 36 25 28 24 19 15Z",
     hunter:"M2 14Q21 15 33 10Q44 5 54 10L61 5L68 4L75 8L77 13L70 14L74 16L63 15L58 18L55 25L53 20L48 19L43 24L47 34H40L41 31L36 23L33 32L36 35H26L31 23L31 17Q18 19 2 14",
     grazer:"M1 22Q16 19 25 11Q34 4 46 10L55 12L62 8L77 16L74 20L64 19L58 22L54 32H48L50 21L36 22L33 32H26L29 20Q16 24 1 22",
     long:"M2 24Q13 22 23 16Q39 5 49 13C57 17 60 1 69 1L77 4L74 7L69 6C61 10 62 21 54 21L54 34H48L46 23L37 24L34 34H28L29 22Q21 25 2 24",
@@ -63,8 +64,9 @@
     const stage=window.createStudioStage($("scene"));
     const all={...I.species,godzilla:{name:"Godzillasaurus",letter:"G",fictional:true,visitor:true}};
     const entries=Object.entries(all).sort((a,b)=>a[1].name.localeCompare(b[1].name));
-    const type=(id,s)=>s.visitor?"Visitor":I.speciesArt[id]&&!I.waterwayBuilds[id]?"Supplied":"Original";
+    const type=(id,s)=>s.visitor?"Visitor":s.aerial||I.speciesArt[id]&&!I.waterwayBuilds[id]?"Supplied":"Original";
     const art=(id,s)=>{
+      if(s.aerial)return "flier";
       const family=I.landDesigns[id]?.family;
       return s.aquatic?"swimmer":s.predator||s.visitor?"hunter":family==="sauropod"||id==="brachio"?"long":family==="frill"||id==="trike"?"frill":"grazer";
     };
@@ -91,8 +93,8 @@
       for(const [id,s] of entries){
         if(featured&&!showcase.has(id))continue;
         if($("scope").value==="priority"&&!priority(id,s))continue;
-        if($("scope").value==="archive"&&!I.speciesArt[id])continue;
-        if(kind==="land"&&(s.aquatic||s.visitor)||kind==="water"&&!s.aquatic||letter&&letter!==s.letter||model&&model!==type(id,s))continue;
+        if($("scope").value==="archive"&&!I.speciesArt[id]&&!s.aerial)continue;
+        if(kind==="land"&&(s.aquatic||s.visitor||s.aerial)||kind==="air"&&!s.aerial||kind==="water"&&!s.aquatic||letter&&letter!==s.letter||model&&model!==type(id,s))continue;
         const name=(s.name+" "+(I.fieldGuide?.[id]?.scientificName||"")).toLowerCase();
         if(!name.includes(query))continue;
         const btn=node("button",null,"animal");
@@ -138,9 +140,10 @@
       const num=(n,u)=>n==null?"":n+" "+u;
       fields($("gameData"),{"Model":type(key,spec),"Game length":num(spec.length,"m"),"Radius":num(spec.radius,"m"),
         "Target height":num(spec.reachHeight,"m"),"Habitat":spec.habitat,"Interaction":spec.interaction,
-        [spec.aquatic?"Swim":"Walk"]:num(spec.walkSpeed,"m/s"),"Fast":num(spec.runSpeed,"m/s")});
+        [spec.aerial?"Fly":spec.aquatic?"Swim":"Walk"]:num(spec.walkSpeed,"m/s"),"Fast":num(spec.runSpeed,"m/s")});
     }
     function poses(){
+      if(spec.aerial)return [["soar","Soar"],["flight","Wingbeats"],["glide","Glide"],["climb","Climb"]];
       if(spec.visitor)return [["still","Reference pose"],["visit","Visit"]];
       if(spec.aquatic)return [["swim","Swim"],["idle","Drift"],...(spec.predator?[["retreat","Retreat"],["stunned","Stunned"],["bite","Bite"]]:[])];
       const common=[["idle","Idle"],["calm","Relaxed"],["wander","Walk"],["alert","Alert"]];
@@ -156,7 +159,7 @@
       $("detail").querySelector('[value="candidate"]').hidden=!["rex","trike","raptor","brachio"].includes(id);
       $("detail").querySelector('[value="study"]').hidden=id!=="plesiosaurus";
       state=poses()[0][0];$("state").replaceChildren(...poses().map(([value,label])=>new Option(label,value)));
-      $("variant").disabled=!!spec.visitor;$("contact").disabled=!!spec.aquatic;
+      $("variant").disabled=!!spec.visitor;$("contact").disabled=!!(spec.aquatic||spec.aerial);
       for(const btn of speciesList.children)btn.setAttribute("aria-current",String(btn.dataset.key===key));
       preset("angle");play(!spec.visitor);info();$("guide").scrollTop=0;
       await rebuild(0);

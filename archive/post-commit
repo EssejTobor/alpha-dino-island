@@ -1,0 +1,16 @@
+#!/bin/sh
+# The existing local post-commit hook calls this before its publication steps.
+[ "$(git symbolic-ref -q HEAD)" = refs/heads/development ] || exit 0
+for state in rebase-merge rebase-apply; do
+    [ ! -d "$(git rev-parse --git-path "$state")" ] || exit 0
+done
+[ -f archive/plans.py ] || exit 0
+git diff --quiet --no-ext-diff HEAD^1 HEAD -- plans/ 2>/dev/null && exit 0
+
+runner=uv
+if ! command -v uv >/dev/null 2>&1 && [ -x "$HOME/.local/bin/uv.exe" ]; then
+    runner="$HOME/.local/bin/uv.exe"
+fi
+"$runner" run --project C:/Programming/ADF --locked python -B archive/plans.py ||
+    echo "Alpha Dino Island plan history incomplete. See archive/STANDARDS.md for --replay." >&2
+exit 0

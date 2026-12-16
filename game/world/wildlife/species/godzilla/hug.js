@@ -5,6 +5,23 @@
     const bones=new Map(rig.bones.map(b=>[b.name.replace(/_\d+$/,""),b]));
     const axis=new T.Quaternion(),rotation=new T.Euler(),world=new T.Quaternion();
     const joints=new Map();
+    // The exported pads are curved. Resolve the bottom of the moving skin
+    // instead of guessing a height from the stride phase or the ankle pivot.
+    const toeSurface=[],point=new T.Vector3(),local=new T.Matrix4();
+    function floorOffset(){
+      const parent=rig.root.parent,mesh=rig.mesh;
+      parent.updateWorldMatrix(true,true);
+      mesh.updateMatrixWorld(true);
+      local.copy(parent.matrixWorld).invert().multiply(mesh.matrixWorld);
+      const height=i=>mesh.getVertexPosition(i,point).applyMatrix4(local).y;
+      if(!toeSurface.length){
+        const n=mesh.geometry.attributes.position.count;
+        for(let i=0;i<n;i++)if(height(i)<.22)toeSurface.push(i);
+      }
+      let floor=Infinity;
+      for(const i of toeSurface)floor=Math.min(floor,height(i));
+      return Number.isFinite(floor)?-floor:0;
+    }
     function pose(name,x,y,z) {
       const b=bones.get(name);
       let j=joints.get(b);
@@ -22,6 +39,8 @@
     for(const [suffix] of sides)for(const name of ["hip","knee","foot","toe","collar","upperarm","lowerarm","hand","lid.T","lid.B"])
       pose("bip_"+name+"_"+suffix,0,0,0);
     const ease=x=>{const a=Math.max(0,Math.min(1,x));return a*a*(3-2*a);};
+    // Sample both feet before either is lifted by the first step.
+    floorOffset();
     return function(distance,remaining,hold) {
       const step=distance*3.65,run=ease(remaining/.8),open=ease((2.25-remaining)/1.75);
       const settle=ease(hold/.34),release=ease((hold-.76)/.32),reach=settle*(1-release);
@@ -29,11 +48,23 @@
       const glance=Math.sin(step-.46)*run;
       const blink=ease((hold-.22)/.14)*(1-ease((hold-.62)/.16));
       for(const [suffix,sign] of sides){
-        const lift=Math.max(0,sign*Math.cos(step-.36))*run;
-        pose("bip_hip_"+suffix,-.54*sign*swing-.28*lift-.09*reach,0,0);
-        pose("bip_knee_"+suffix,.71*lift+.18*reach,0,0);
-        pose("bip_foot_"+suffix,.44*sign*swing-.32*lift-.09*reach,0,0);
-        pose("bip_toe_"+suffix,.15*lift,0,0);
+        // During stance the pad travels back by exactly the distance
+        // covered. The other leg folds on its way to the next footprint.
+        const turn=Math.PI*2,cycle=(step/turn+(sign>0?0:.5)+.25)%1;
+        const u=Math.max(0,(cycle-.5)*2),lift=Math.sin(Math.PI*u)**2*run;
+        const swingProgress=ease((u-.13)/.74);
+        const stride=turn/3.65;
+        const shift=(.25-cycle+swingProgress)*stride*run;
+        // Solve the two links in the forward plane of the exported rig.
+        const forward=.089+shift,drop=.69-.078*run-.156*lift;
+        const length=Math.hypot(forward,drop),thigh=.489,shin=.390;
+        const joint=(a,b)=>Math.acos(Math.min(1,(length*length+a*a-b*b)/(2*length*a)));
+        const bearing=Math.atan2(forward,drop);
+        const hip=.704-bearing-joint(thigh,shin),knee=-.620-bearing+joint(shin,thigh);
+        pose("bip_hip_"+suffix,hip-.09*reach,0,0);
+        pose("bip_knee_"+suffix,knee-hip+.18*reach,0,0);
+        pose("bip_foot_"+suffix,-knee-.09*reach+.19*lift,0,0);
+        pose("bip_toe_"+suffix,-.19*lift,0,0);
         pose("bip_collar_"+suffix,0,-sign*.16*reach,0);
         pose("bip_upperarm_"+suffix,-.49-.58*open-.24*reach+sign*.31*swing,
           sign*(.14*open-.27*reach),sign*(.21+.55*open-.44*reach));
@@ -51,7 +82,7 @@
       pose("bip_tail",0,-.13*swing,0);
       pose("bip_tail_2",.046,-.13*glance,0);
       pose("bip_tail_5",0,-.15*Math.sin(step-1.14)*run+.08*reach,0);
-      return .043*run*Math.sin(step)**2-.017*reach;
+      return floorOffset();
     };
   }
   I.makeVisitorPose=hugPose;

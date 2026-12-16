@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-knowledge
-version: "0.1.0"
+version: "0.2.0"
 title: Knowledge
 type: standard
 summary: "How to recover the meaning of a request, preserve decisions and distinguish the world, its residents and the player’s progress."
 created: 2026-12-15 7:52 PM EST
-updated: 2026-12-15 7:58 PM EST
+updated: 2026-12-15 11:57 PM EST
 tags: [handbook, knowledge]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -30,6 +30,14 @@ For example, the [December 15 spacing proposal](../plans/now.md#animals-no-longe
 | What remains to decide or test? | The spacing rule and pass threshold are proposals. A family walk can reveal long gaps between letter opportunities even when the count looks good. |
 
 Check both directions. From the original, find each material decision, limit and reason in the resulting work. From the work, trace each requirement, example and claim of success back to its source. Look especially at acceptance conditions where a suggestion could become mandatory. Carry corrections through the dependent instructions and checks. For a request that includes implementation, follow the change through [the working game](workflow.md#from-idea-to-release).
+
+### What the original establishes
+
+Ask what the source was meant to settle. A list of favourite animals can tell an artist which models to improve. It says nothing about how often the child should meet each one. A screenshot approved for the size of a distance label can contain an invented distance. Keep the approved size. Get the measurement rule from the person or system responsible for the distance.
+
+When a correction arrives, find the next place someone could still act on the old advice. Check the summary, open question, example and test as well as the detailed instruction. If the family rejects a fixed first encounter, a test that still expects three particular animals will send the next programmer back to the rejected design. Keep the old result dated and change what the next check asks.
+
+When substantial original material exists only in chat and later work depends on the exact wording, keep the relevant passage with its date and context in an authorized [workshop note](../agents-workshop/STANDARDS.md). Respect privacy. A routine correction needs only the corrected account. For unfinished integration, leave a link to the source, the last point checked and the remaining question in [Now](../plans/now.md).
 
 ## Where knowledge belongs
 

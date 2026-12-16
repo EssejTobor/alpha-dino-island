@@ -1,13 +1,13 @@
 ---
 id: alpha-dino-island-plans-standards
-version: "0.6.0"
+version: "0.7.0"
 title: Plans standards
 type: standard
 summary: "How to resume an assignment, preserve choices and close work without losing the reasoning behind it."
 created: 2026-12-08 5:13 PM EST
-updated: 2026-12-15 7:54 PM EST
+updated: 2026-12-15 11:55 PM EST
 tags: [standards, plans, now, next, on-hold, questions, release]
-related: [alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold, alpha-dino-island-plans-questions, alpha-dino-island-handbook-workflow]
+related: [alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold, alpha-dino-island-plans-questions, alpha-dino-island-handbook-workflow, alpha-dino-island-plans-animal-development, alpha-dino-island-archive-standards]
 ---
 
 # Plans standards
@@ -22,6 +22,7 @@ A contributor returning without the conversation should be able to name the curr
 | [Next](next.md) | See the roadmap. Distinguish the user’s priorities from a recommended sequence or a longer-term possibility. Link to current work for context. |
 | [On hold](on-hold.md) | Locate deferred work and the reason if known. Keep it paused until the user resumes it. |
 | [Questions](questions.md) | Resolve choices the user needs to make. Identify what each affects, what can proceed and when a later choice becomes relevant. |
+| [Animal development](animal-development.md) | Resume work on the selected animals and check evidence for each one. Wildlife distribution has its own decisions. |
 
 ### Planning with the user
 
@@ -41,13 +42,24 @@ Give each item a descriptive heading. Use prose, a table or bullets to make the 
 
 Keep the detailed account in one place. Update the opening, order and affected links together when priorities change. Identify where the user’s answer changes the work. Keep the decision and reason there, then retire the answered question. Give each plan `type: plan` and its own document revision.
 
+### Keeping plans current
+
+When a document changes, ask what a contributor starting tomorrow would do differently. Follow the answer in the same assignment.
+
+1. **Record the decision once.** Keep the date, authority, scope and reason beside the rule or proposal. Link the source when available. Keep family observations, proposed solutions, accepted decisions and verified behavior distinct. A corrected example changes only what the correction establishes.
+2. **Update the affected item.** Keep the relevant part of [Now](now.md) accurate about the assignment, evidence, limits and next action. Link detailed work from its own plan. For parallel work, preserve each session’s separate outcome. A spelling fix can leave every plan accurate.
+3. **Follow the consequences.** Check Next for changed order, Questions for decisions that have been answered, On hold for work resumed or deferred and any affected specialist plan. Update only the entries whose meaning changed. Remove obsolete directions or label them as dated evidence. Follow incoming links before retiring a heading.
+4. **Check the handoff.** Read the opening and follow its links without the chat. Would a contributor know whether to discuss, test an idea or change the game? Check that the evidence supports that next action. Use [Workflow](../handbook/workflow.md#working-alongside-other-sessions) to coordinate edits and [Plan history](../archive/STANDARDS.md) to recover earlier wording.
+
+For example, a model passing a visual review changes the animal plan. It changes the population plan only if a separate decision links the two. A new playtest that changes the next wildlife experiment belongs in the wildlife item even if no game code changed.
+
 ### Closing an item
 
 Before the item leaves a plan, preserve useful decisions, reasons and checks where a future change could lose them. Carry remaining work and limits forward. Remove the closed entry and repair dependent links. A historical claim stays dated. Use [Workflow](../handbook/workflow.md#from-idea-to-release) for accepted releases and completed environment work. A small authorized correction can proceed directly without creating a milestone.
 
 ## Good enough
 
-The four plans distinguish active, later and paused work from unresolved decisions. An overview can link to an item without maintaining a second assignment. A reader knows what is authorized and what evidence would support completion.
+The plans distinguish active, later and paused work from unresolved decisions. An overview can link to an item without maintaining a second assignment. A reader knows what is authorized and what evidence would support completion.
 
 ## How we check
 

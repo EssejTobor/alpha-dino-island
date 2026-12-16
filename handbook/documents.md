@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-documents
-version: "0.5.0"
+version: "0.6.0"
 title: Documents
 type: standard
 summary: "Where guidance belongs, how to write folder standards and how to maintain document identity."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-15 7:58 PM EST
+updated: 2026-12-15 11:57 PM EST
 tags: [handbook, documentation, metadata, naming, versions, standards]
 related: [alpha-dino-island-handbook-writing, alpha-dino-island-handbook-verification]
 ---
@@ -73,7 +73,7 @@ Code files and model files do not carry this header. They are described by the `
 | `LICENSE` | What others may do with the game's own code (MIT). Licences for others' work sit with that work. |
 | `.gitignore`, `.gitattributes` | What git leaves out of the public repository (test results, recordings, downloaded source models), and how it stores line endings. |
 
-Use [Plans](../plans/STANDARDS.md) for unfinished work. Before retiring a document, preserve lasting decisions, repair links and check for other uses and authority to remove it. Git history can recover only committed versions.
+Use [Plans](../plans/STANDARDS.md) for unfinished work. Before retiring a document, preserve lasting decisions, repair links and check for other uses and authority to remove it. Follow [Plan history](../archive/STANDARDS.md#original-handoffs) to protect original material. Git history can recover only committed versions.
 
 ## Versions
 
@@ -93,6 +93,14 @@ A shared standard describes the part it governs. The nearest one above a folder 
 | **How work is done here** | What belongs together, who makes each decision and what depends on it? |
 | **Good enough** | What must hold and why would a plausible alternative fail? |
 | **How we check** | What should someone try, what would pass and whose judgment matters? |
+
+### Shared rules and individual cases
+
+Check where a future correction would have to go. If every animal definition would need the same edit, explain the rule in the shared standard. Each definition can then explain what distinguishes that animal and how to recognize a mistake. A template should lead the writer through decisions in the order they depend on one another. Remove the prompts from the finished account.
+
+For instance, establish how an animal moves before specifying the space it needs to turn. Explain how to check a long tail beside a tree. For an animal that swims, a useful check may instead depend on the depth of the water. Keep a deliberate absence when losing it would change play, such as a control that must stay unavailable while answering a letter question.
+
+### When responsibility changes
 
 Keep a shared rule in one place. Explain consequences and link across folders where a contributor could miss a dependency. Keep reasons, exceptions and examples that change the reader’s decision.
 

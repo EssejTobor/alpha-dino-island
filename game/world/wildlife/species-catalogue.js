@@ -6,6 +6,7 @@
   I.defenseBearings = Object.create(null);
   I.originalBuilds = Object.create(null);
   I.waterwayBuilds = Object.create(null);
+  I.swimmerEyes = Object.create(null);
   I.speciesArt = Object.create(null);
   I.originalSpecies = (key, name, letter, predator, habitat, walkSpeed, runSpeed, alertRange, turnRate, reachHeight, radius, length, model) => {
     catalogue[key] = Object.freeze({name, letter, predator, habitat, walkSpeed, runSpeed, alertRange, turnRate, reachHeight, radius, length, model, enabled: true, classification: "land dinosaur", diet: predator ? "carnivore" : "herbivore", interaction: predator ? "stun" : "rescue"});

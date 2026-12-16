@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-next
-version: "0.9.0"
+version: "0.10.0"
 title: Alpha Dino Island development roadmap
 type: plan
 summary: Six stages for a quiet arrival, varied wildlife and lasting worlds, followed by the longer-term game roadmap.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 10:40 PM EST
+updated: 2026-12-16 12:02 AM EST
 tags: [plan, next, roadmap, editor, wildlife, models, letters, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-questions]
 ---
@@ -16,7 +16,7 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 
 **Where we are.** [0.11.0](../CHANGELOG.md#0110--2026-12-08) is the last accepted build. Part A supplied the [editor](now.md#world-generation-editor-first). The user authorized all six stages of Part B. [Now](now.md#first-milestone--tune-a-world-and-play-it) tracks progress and evidence.
 
-**Next review.** The family found too few animals and too many repeated letters on the first walks. [Compare the proposed walk](now.md#what-the-walk-could-feel-like) with the current one and try the user’s 41 choices when the animal review is ready. Check water encounters separately. Flying animals remain a later possibility.
+**Next review.** [Choose which change to try first](questions.md#review-the-family-walk). Moving animals could make exploration more varied. Optional identification could let a child start a letter question with an animal they already like. The [simulation](../agents-workshop/notes/wildlife-design.md) favours trying identification first for more chances to answer. Neither change needs to wait for the [artwork](animal-development.md).
 
 ## Part B — The family outing
 
@@ -60,7 +60,7 @@ The release work below remains planned. The order of later milestones is a recom
 
 ## Keep letters easy to discover
 
-- **What:** Check encounter variety, notebook discovery and all 26 initials in `game/gameplay/` and `game/ui/`. If long gaps remain, try optional identification of healthy animals without changing their condition.
+- **What:** Check encounter variety, notebook discovery and all 26 initials in `game/gameplay/` and `game/ui/`. The proposed trial would let a child identify a healthy animal without changing its condition. Compare the same walks with and without this option before combining it with a new layout.
 - **Why:** The current roster covers the alphabet on land. A visible healthy grazer currently offers no letter question. Counting sightings alone can hide long gaps between chances to play.
 - **Blocked by a question:** Only the new interaction needs [a decision on healthy animals](questions.md#letters-for-healthy-animals).
 - **Done when:** Record a reachable encounter for each initial, compare time between playable questions on ordinary routes and check that pronunciation, streaks, rewards and the notebook reflect the agreed interactions.

@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-standards
-version: "0.2.0"
+version: "0.3.0"
 title: Handbook standards
 type: standard
 summary: "Which practice to use for a request, from interpreting a handoff to checking an offline game."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-15 7:52 PM EST
+updated: 2026-12-15 11:52 PM EST
 tags: [standards, handbook, workflow]
 related: [alpha-dino-island-agents-workshop-standards]
 ---
@@ -19,8 +19,10 @@ Start at [AGENTS.md](../AGENTS.md) for scope and authority. Use the question in 
 | What do you need to decide? | Guide |
 | --- | --- |
 | What should guide a choice the examples don’t cover? | [Principles](principles.md) |
+| How do I turn a play goal into a proposed rule and test the tradeoffs? | [Game design and systems engineering](game-design.md) |
 | What did the user settle, what does a term mean, and where does that understanding go? | [Knowledge](knowledge.md) |
 | How do I carry one request through several parts and leave work ready to resume? | [Workflow](workflow.md) |
+| Where can I recover a plan that changed while I worked? | [Plan history](../archive/STANDARDS.md) |
 | What would finish an investigation, change or release? | [Done](done.md) |
 | Which check could expose a mistake? What needs a family playtest? | [Verification](verification.md) |
 | Would another person catch something my checks could miss? | [Audit](audit.md) |

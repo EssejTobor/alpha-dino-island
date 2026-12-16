@@ -115,7 +115,7 @@ window.createStudioStage=function(canvas) {
     dots.setDrawRange(0,count);positions.needsUpdate=colours.needsUpdate=true;clearance=min;
   }
   function setupFloor(){
-    deck.position.set(0,spec.aquatic?center.y-Math.max(size.y*.8,span*.17):0,center.z);
+    deck.position.set(0,spec.aerial?-span*.49:spec.aquatic?center.y-Math.max(size.y*.8,span*.17):0,center.z);
     floor.scale.setScalar(span*10);
     shade.scale.set(Math.max(size.x*1.65,span*.3),size.z*.93,1);
     shade.position.y=.001;
@@ -202,7 +202,7 @@ window.createStudioStage=function(canvas) {
     if(ticket!==token)return;
     a.setGroundSampler?.(()=>0);
     lastTime=travel=0;
-    a.animate(0,0,spec.aquatic?"swim":"idle",variant*6.28);
+    a.animate(0,0,spec.aerial?"glide":spec.aquatic?"swim":"idle",variant*6.28);
     a.group.updateMatrixWorld(true);
     const bounds=new T.Box3().setFromObject(a.group,true);
     bounds.getCenter(center);bounds.getSize(size);
@@ -222,14 +222,14 @@ window.createStudioStage=function(canvas) {
   function preset(v){
     view=v;
     yaw=({front:0,side:Math.PI/2,back:Math.PI,angle:1.02,face:1.09})[view];
-    pitch=v==="front"?.045:v==="side"?.053:.134;
+    pitch=v==="front"?.045:v==="side"?.053:v==="face"&&I.waterwayBuilds[key]?.shape==="newt"?.92:.134;
     zoom=1;pan.set(0,0,0);
   }
   function draw(minimum=0){
     if(!model||!details)return;
     const a=model.group;
     a.updateMatrixWorld(true);target.copy(center);contacts();
-    let framing=Math.max(size.y*1.54,size.x*.87,span*.34,(size.z+.21*size.x)*1.23/camera.aspect);
+    let framing=Math.max(size.y*1.54,size.x*(spec.aerial?1.19:.87),span*.34,(size.z+.21*size.x)*1.23/camera.aspect);
     if(view==="face"){
       const skull=model.mesh.skeleton?.getBoneByName("skull");
       if(skull){
@@ -238,6 +238,12 @@ window.createStudioStage=function(canvas) {
         if(!spec.aquatic&&(I.originalBuilds[key]||I.landDesigns[key]&&!I.speciesArt[key]))
           target.addScaledVector(muzzle,faceRadius*.42);
       }else target.z+=size.z*.354;
+      const swimmer=I.waterwayBuilds[key];
+      if(swimmer&&skull){
+        const reach=(.5-(swimmer.headZ??swimmer.eye-.065))*spec.length;
+        target.addScaledVector(new V(0,0,1).applyQuaternion(skull.getWorldQuaternion(new T.Quaternion())),reach*.46);
+        faceRadius=Math.max(span*.088,reach*(swimmer.shape==="newt"?1.54:.77));
+      }
       // A transferred skull pivot can lie below a supplied animal's mouth.
       // Find the centre of the muzzle on the posed mesh instead.
       if(details.source&&!spec.aquatic){

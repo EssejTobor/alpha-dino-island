@@ -16,7 +16,7 @@
   };
 
   I.makeEncounters=(seed,rules)=>{
-    const land=Object.keys(I.species).filter(k=>I.species[k].enabled && !I.species[k].aquatic);
+    const land=Object.keys(I.species).filter(k=>I.species[k].enabled && !I.species[k].aquatic && !I.species[k].aerial);
     return function choose(cx,cz,biome,trail=false){
       // Separate streams keep a change in activity odds from rerolling species.
       const rand=I.siteRandom(seed,cx,cz,2);

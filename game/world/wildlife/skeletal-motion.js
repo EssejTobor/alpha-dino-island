@@ -241,7 +241,7 @@
       arms.forEach((arm,i)=>{
         const side=i?-1:1,wave=Math.sin(gait*tau+i*Math.PI);
         const tw=wave*load*(four?.13:.24),grip=guard*.70+reach*.91+.16*(1+Math.sin(time*1.19+i));
-        pose(arm.upper,-tw-reach*(four?.22:.53),side*(reach*.13+guard*.07),side*reach*.08);
+        pose(arm.upper,-tw-reach*(four?.22:.53)-(attention?.armLift??0),side*(reach*.13+guard*.07),side*reach*.08);
         pose(arm.elbow,tw*.56+reach*.12+(four?.03:.09)*breath,0,side*.03*wave);
         pose(arm.wrist,-grip*.105,side*(grip*.10+Math.sin(time*.97+i)*.055),side*tw*.25);
         arm.digits.forEach((digit,j)=>pose(digit,.18*grip+(j*.014)*breath,side*.03*grip,0));
