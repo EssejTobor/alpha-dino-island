@@ -55,7 +55,7 @@ window.DinoIsland.createEncounters = function (game) {
       e.message+=" +"+points+" points.";
       game.wildlife.point(a,game.aPoint);game.rayPulse(game.aPoint,"charm");game.equipment.sound("charm");
     }else{
-      e.message=a.spec.predator?(game.dive.active?"It will strike once and swim away when you continue.":"It will bite once and run when you return to the trail."):"Try again, ask Dad for a hint, or return to the trail.";
+      e.message=a.spec.predator?(game.dive.active?"It will strike once and swim away when you continue.":"It will bite once and run when you return to the trail."):"Try again, use a hint, or return to the trail.";
       game.equipment.sound("wrong");
     }
     e.message+=game.letterOutcome(correct);

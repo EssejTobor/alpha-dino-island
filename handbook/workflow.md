@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-workflow
-version: "0.6.0"
+version: "0.7.0"
 title: Workflow
 type: standard
 summary: "How to follow a request across the project, coordinate sessions and hand over a checked result."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-15 7:53 PM EST
+updated: 2026-12-15 10:46 PM EST
 tags: [handbook, workflow, plans, release, sessions]
 related: [alpha-dino-island-handbook-standards, alpha-dino-island-plans-standards]
 ---
@@ -28,9 +28,9 @@ Read a [handoff](knowledge.md#how-to-use-a-handoff) in full. Use the [decision r
 
 ## From idea to release
 
-1. **Define success.** Describe the family’s or contributor’s starting point, action and expected result. Identify one similar case that should behave differently. Capture a reference before changing anything that must be preserved.
+1. **Define success.** Describe the action and expected result. Use a contrasting case or capture a reference only if it could expose a plausible mistake.
 2. **Trace the work.** Find the decision in the actual implementation. Follow its effects across the [map](../README.md#how-the-repository-is-organized). For a rescue, trace the animal, letter result, reward and return to exploration. If the change affects what should persist, follow that same individual through saving and reopening.
-3. **Make and check the change.** Follow [Code](code.md) or [Documents](documents.md). Run the applicable [checks](verification.md), consider [independent review](audit.md) and resolve consequential failures. Recheck the combined result against [Done](done.md).
+3. **Make and check the change.** Follow [Code](code.md) or [Documents](documents.md). Run the applicable [checks](verification.md), consider [independent review](audit.md) and resolve consequential failures. Judge the result against [Done](done.md).
 4. **Get the judgment that matters.** Give the user a short way to try the affected experience and say what remains to judge. Keep playtest evidence local. Carry agreed corrections back into the work.
 5. **Release after acceptance.** Record why the version was made, what changed including small fixes, checks and limitations under `## <version> — <YYYY-MM-DD>` in the [changelog](../CHANGELOG.md). Update the game version in README text and the affected standards. [Close the items](../plans/STANDARDS.md#closing-an-item) and advance only the agreed work. Publication requires separate authorization.
 

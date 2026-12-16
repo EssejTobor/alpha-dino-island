@@ -1,9 +1,9 @@
 ---
 id: builds-alpha-dino-island-agents
-version: "0.3.0"
+version: "0.4.0"
 title: Alpha Dino Island
 created: 2026-12-06 8:23 AM EST
-updated: 2026-12-15 7:59 PM EST
+updated: 2026-12-15 10:46 PM EST
 related: []
 ---
 
@@ -17,7 +17,7 @@ A grown-up steers and a child spots dinosaurs and answers letters. Preserve offl
 2. Use the [project map](README.md#how-the-repository-is-organized), [game standard](game/STANDARDS.md) and the affected folder standards. A folder inherits the nearest standard above it. Check the running version or source before saying what works today. The map also describes intended behavior.
 3. Use the [handbook index](handbook/STANDARDS.md) for the work at hand. Follow a change across every affected part. When sharing work, [check the coordination log](handbook/workflow.md#working-alongside-other-sessions) and reread files immediately before editing.
 
-For a handoff or a planning request, recover [what was decided](handbook/knowledge.md) and follow [Plans](plans/STANDARDS.md). Use [Writing](handbook/writing.md) for project text, including proposals in chat. For implementation, state what would pass before changing behavior, follow [Code](handbook/code.md) and [check the combined result](handbook/verification.md).
+For a handoff or a planning request, recover [what was decided](handbook/knowledge.md) and follow [Plans](plans/STANDARDS.md). Use [Writing](handbook/writing.md) for project text, including proposals in chat. For implementation, state what would pass before changing behavior, follow [Code](handbook/code.md) and choose the [smallest check](handbook/verification.md) that establishes the result. Treat folder checks and previous runs as options, even when a change crosses folders.
 
 ## Decision needed flag
 

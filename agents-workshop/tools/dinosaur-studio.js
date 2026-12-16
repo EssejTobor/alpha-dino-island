@@ -1,7 +1,17 @@
 (() => {
   "use strict";
   const $=id=>document.getElementById(id);
+  if(new URLSearchParams(location.search).get("from")==="visitor-center"){
+    const back=$("back-to-game");
+    back.hidden=false;
+    back.onclick=()=>{
+      window.close();
+      // A browser can keep the tab open, for example after restoring a session.
+      if(!window.closed)window.alert("Switch to the Alpha Dino Island tab and choose Resume.");
+    };
+  }
   const icons={
+    back:"M20 12H4M11 5L4 12L11 19",
     clay:"M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2M12 2Q20 12 12 22M4 7Q12 12 20 7",
     contact:"M3 20H21M8 3V10Q8 13 13 14L18 15V17H5L4 13L5 3M16 4V11M13 8L16 11L19 8",
     star:"M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8Z",pair:"M2 5H10V19H2ZM14 5H22V19H14Z",
@@ -69,6 +79,12 @@
     const priority=(id,s)=>!s.fictional&&(s.aquatic||showcase.has(id)||extra.has(id)||I.speciesArt[id]);
     $("total").textContent=entries.length;
     for(const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ")$("letter").add(new Option(letter,letter));
+    const reset=$("clear-filters");
+    reset.onclick=()=>{
+      featured=false;pressed($("showcase"),false);
+      $("scope").value=$("query").value=$("letter").value=$("art").value="";
+      $("habitat").firstElementChild.click();
+    };
     function list(){
       const query=$("query").value.trim().toLowerCase(),letter=$("letter").value,model=$("art").value;
       speciesList.replaceChildren();
@@ -87,10 +103,8 @@
       }
       const count=speciesList.childElementCount;
       $("found").textContent=count===entries.length?Object.keys(I.species).length+" residents · 1 visitor":count+" of "+entries.length+" animals";
-      if(!count){
-        const reset=node("button","Clear filters");speciesList.append(node("p","No matches"),reset);
-        reset.onclick=()=>{featured=false;pressed($("showcase"),false);$("scope").value=$("query").value=$("letter").value=$("art").value="";$("habitat").firstElementChild.click();};
-      }
+      reset.hidden=!(featured||$("scope").value||query||letter||model||kind!=="all");
+      if(!count)speciesList.append(node("p","No matches"));
     }
     function info(){
       const g=I.fieldGuide?.[key],panel=$("guide");

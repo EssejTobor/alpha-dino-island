@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.16.1"
+version: "0.17.1"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-15 10:12 PM EST
+updated: 2026-12-15 10:45 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -80,15 +80,15 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 | **Right-click** on a dinosaur | Opens its letter question. Meat-eaters get stunned; hurt plant-eaters get healed. |
 | Type a letter **A–Z** | Answers the question. Typing another letter replaces it. |
 | **Enter** or the **OK** button | Checks the answer. Press Enter again to keep exploring. |
-| **Space**, or the **Dad hint** button | Shows the dinosaur's name, so the grown-up can say it out loud. |
+| **Space**, or the **Show hint** button | Shows the dinosaur's name, so the grown-up can say it out loud. |
 | **Esc** or **Pause** | Pauses the game and shows the map. |
-| House button | Takes you back to the beach. |
+| House button (**Return to Beach**) | Takes you back to the beach. |
 
 **Getting started:** a helicopter brings you to a beach. Choose **Skip arrival** to start right away. Look through the gate for your first dinosaur, then follow the trail inland.
 
 **Scoring:** a correct answer for a meat-eater earns 100 points and freezes it for five seconds. A wrong answer lets it take one bite before it runs away. A correct answer for a hurt plant-eater earns 50 points and gives back half a heart. Five correct letters in a row bring a surprise visitor.
 
-**Dinosaur Studio** is inside the Visitor Center. From the starting beach, turn left toward the glass building and walk through the lit doorway. Press **E** or click **Open Dinosaur Studio**. Your island pauses while the exhibit opens in another tab. Switch back to the island and choose **Resume** to keep exploring.
+**Dinosaur Studio** is inside the Visitor Center. From the starting beach, turn left toward the glass building and walk through the lit doorway. Press **E** or click **Open Dinosaur Studio**. Your island pauses while the exhibit opens in another tab. Choose **Back to game** at the top left of Studio, then **Resume** to keep exploring from the same spot.
 
 **The A–Z machine** near Beach Base offers a separate letter-matching game. Right-click the machine to play.
 

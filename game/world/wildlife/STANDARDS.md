@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-world-wildlife-standards
-version: "0.3.1"
+version: "0.4.0"
 title: Wildlife standards
 type: standard
 summary: The standard for how animals live together, and the standard every species folder meets.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-15 7:59 PM EST
+updated: 2026-12-15 10:46 PM EST
 tags: [standards, wildlife, species, habits, herds]
 related: [alpha-dino-island-world-standards]
 ---
@@ -40,7 +40,7 @@ Every species folder is named after the animal, for example `triceratops/`, `tyr
 
 ## How we check
 
-- Compare each species folder with `_template/SPECIES.md`, item by item.
-- Visit each biome and compare species and group sizes with their folders. Distinguish a preferred habitat from a hard restriction. Record unmet design conditions separately from unexpected changes to the tested version.
-- For each eligible encounter, check the card against the species definition and report any gap. Try an observation-only animal such as [Plesiosaurus](species/plesiosaurus/SPECIES.md) and verify that watching it opens no question. [Identification of healthy animals](../../../plans/questions.md#letters-for-healthy-animals) remains undecided.
-- Change the drawing setting, start the same seed again, and confirm the same animals stand in the same places.
+- Compare the affected species folder with `_template/SPECIES.md`, item by item.
+- Visit affected biomes and compare species and group sizes with their folders. Distinguish a preferred habitat from a hard restriction. Record unmet design conditions separately from unexpected changes to the tested version.
+- For each affected eligible encounter, check the card against the species definition and report any gap. Try an observation-only animal such as [Plesiosaurus](species/plesiosaurus/SPECIES.md) and verify that watching it opens no question. [Identification of healthy animals](../../../plans/questions.md#letters-for-healthy-animals) remains undecided.
+- When changing how wildlife detail is selected, vary the drawing setting, start the same seed again, and confirm the same animals stand in the same places.

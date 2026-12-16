@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.8.0"
+version: "0.12.1"
 title: Now
 type: plan
 summary: Review the wildlife calculations, distance display and alphabet variety before the next gameplay change.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 10:25 PM EST
+updated: 2026-12-15 11:09 PM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
@@ -14,9 +14,15 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha
 
 **Review the [wildlife model](#more-dinosaurs-and-more-letters-on-the-same-walk) before changing gameplay.** The family found the six-stage build too sparse and repetitive. The current work covers calculations and a plan. The user wants to review the solution first. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release. Keep the existing geography, models, vehicles, alphabet rules and double-click offline launch.
 
-**Visitor Center exhibit ready for review.** The user chose an in-world entrance to the full [Dinosaur Studio](../README.md#inspect-animals-in-dinosaur-studio). Walk inside from Beach Base and press **E**. Check how easily the family finds the entrance. Returning to the island uses **Resume**. Keep the five Studio files in portable copies.
+**Visitor Center exhibit ready for review.** The family needed a way out of [Dinosaur Studio](../README.md#inspect-animals-in-dinosaur-studio) without hunting for the island tab. Walk inside from Beach Base and press **E** or choose **Open Dinosaur Studio**. Choose **Back to game** in Studio, then **Resume** on the island. Check how easily the family finds both the entrance and the exit. Keep the five Studio files in portable copies.
 
-**Animal development paused.** The user requested a stopping point on December 15. Keep the existing roster and supplied art. The [proposed group of 50](../agents-workshop/notes/animal-review.md) covers every letter and includes 19 predators. Agree on the selection before further development. World work continues separately.
+Use [Verification](../handbook/verification.md) to scope new checks. The results below describe earlier work.
+
+**December 15 exit check.** Offline Chrome and Edge passed both entry routes and mouse and keyboard exit in the checkout and a clean portable copy. The same outing resumed in place with progress intact. A subsequent rescue earned 50 points. Opening Studio directly kept the exit hidden. Seed 42 screenshots and residents matched at camp, the helipad and Heron Lake in both browsers. Local checks are in `agents-workshop/checks/studio-return/`.
+
+**Animal assessment ready for review.** Use the [single roster CSV](../agents-workshop/docs/Animal%20Model%20Ratings.csv) for current model ratings. It supersedes the [earlier scoring method](../agents-workshop/docs/Animal%20Quality%20Audit.xlsx). The user chose 50 points for appearance and 50 for movement and behavior. Review short samples as estimates, particularly the visitor’s three ground intervals. The family owns selection separately. Keep animal development paused.
+
+**Selection remains open.** Once the family chooses, use only the land residents in the [walk trial](#try-the-audit-list). Test swimmers separately and preserve the reward trigger. No spawning change is authorized by this assessment. The local evidence and scoring script `rank.mjs` are in `agents-workshop/checks/quality-audit-1215/`.
 
 **Agreed direction, December 15.** A grown-up steers while a child spots dinosaurs and answers letters. Give them frequent, distinct encounters, time to look around and a peaceful return to camp. Start with a world generation editor. Prioritize spacing, recognizable animals, convincing movement and reliable saved worlds. Keep double-clicking `index.html` offline in Chrome and Edge. The December 8 commitments to deletion, pronunciation, inclusive wording and wildlife spacing still stand.
 
@@ -31,6 +37,32 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha
 **Distance display requested.** Use the space game's on-screen distances as the reference. Show metres beside visible animals as the family moves. Keep labels readable, avoid revealing covered animals and hide answers during a question. The proposed first readout measures from the player to the animal. A measurement between two selected animals would answer a different question. Confirm the measurement before changing the interface.
 
 **Working order.** Keep the decision, its reason, the proposed method and the evidence together here. First compare the numbers in a spreadsheet. Then agree on one change, try it in the game and let the family judge the result. A separate session can own the distance display. Keep placement and letter selection together so one person checks the combined outing. Use the [coordination log](../agents-workshop/notes/COORDINATION-LOG.md) to record ownership and shared changes. The user commits. Preserve the [animal development pause](questions.md#choose-the-priority-animals).
+
+### What the walk could feel like
+
+**Recommendation.** Give the family a different letter around each bend. Choose five places where a child could answer a question. Space out the remaining animals so the family can spot them from a distance. Rotate the least used letters that fit each encounter, then rotate the chosen species within that letter. Seven land species start with A and only Nigersaurus starts with N. Adding an eighth A should give the family another way to see A without making N rarer.
+
+**December 15 comparison.** I sampled the working build in offline Chrome on seeds 1–30. I followed the trail 408 m inland from camp, about 427 m including bends, and checked the view in every direction at 69 stops per walk. The trial uses the same terrain, opening sight lines and 82 m visibility check. Each individual counts once per walk.
+
+| What the family could see | Current walk | Trial with room for 12 |
+| --- | ---: | ---: |
+| Animals per walk | 6.2 | 12.0 |
+| Different letters per walk | 4.9 | 12.0 |
+| Stops with one or two animals | 85% | 81% |
+| Stops with three animals | 4.5% | 15% |
+| A and N sightings across 30 walks | 30 and 3 | 14 and 14 |
+
+The trial fits 359 sightings against 187 today. No sampled stop had more than three. Camp had zero or one. The nearest animal at the start was 34.6 m away across the sample. Raising the limit to 13 puts three animals in view at 22% of stops. Try 12 first and judge whether the extra groups of three feel crowded.
+
+**What the numbers leave open.** The game offered 2.2 possible questions per walk. The trial reserves five clear approaches within 27 m. Only playing can establish which questions actually work. The trial places three predators per walk, about the current share. Choosing a letter and then a species with equal chances would make 37% predators. Check how often predators approach the family as well as how many appear.
+
+### Try the audit list
+
+The local workbook is in `agents-workshop/checks/outing-math/outputs/01a27bdf-8165-76a2-8db6-be7a2f624bed/Wildlife.xlsx`. Enter **1** in **Roster → Pick** beside the [priority animals](questions.md#choose-the-priority-animals). With no picks the trial uses all 71 land species. **Review** counts missing letters and unfilled places. **Sites** shows each mismatch. **Walks** changes how many of the proposed places to use.
+
+One land animal per letter leaves 15 choices out of 41. Ten letters have both predators and grazers. A test group covering all 36 combinations plus five swimmers filled every place. The family can choose favourites first. Adjust the encounters to suit those choices. Swimmers need a separate water test.
+
+**Before changing the game.** Review the [walk and distance display](questions.md#review-the-family-walk) and test the actual list. The local files `measure.cjs`, `fit.mjs`, `cast.mjs` and `build.mjs` record the survey and calculations. They fit stationary animals to these walks. The game would need stable placements for each seed regardless of the route taken. Verify new seeds, side trips, body sizes, movement, flight and returning to saved worlds in the playable build before judging the result.
 
 ## First milestone — Tune a world and play it
 
@@ -83,21 +115,16 @@ The six stages below describe the December 15 build before the latest family fee
 - **What:** Agreed expansion for `game/engine/saving/` and `game/ui/`. Save and resume individual worlds, show and reuse a seed for a fresh comparison, and delete a selected world after confirmation. Retain portable export and reopen.
 - **Why:** The seed reconstructs original terrain. It cannot tell the family which animal they helped. The earlier menu could show a checkpoint that failed to reach disk.
 - **Implementation:** Bundle SQLite offline and keep each world's database in browser storage through IndexedDB. Store the world identity separately from its seed, generator version and settings. Save changes to residents including departures, player progress, vehicles and changed places. Keep the previous good checkpoint until the new write succeeds. Warn on failure and offer export. Keep existing files untouched and explain incompatible versions. Older saves may be retired under the December 8 decision.
-- **Done when:** After fully restarting both browsers offline, the same rescued individual, positions, vehicles and progress return. Reusing the seed makes an independent world. Cancelling deletion changes nothing. Confirming removes only that browser world, even after restart and pending writes. Exported copies survive. Test interrupted writes, unavailable storage, portable reopen and an extended outing for stalls and save growth.
+- **Done when:** After fully restarting Chrome offline, the same rescued individual, positions, vehicles and progress return. Reusing the seed makes an independent world. Cancelling deletion changes nothing. Confirming removes only that browser world, even after restart and pending writes. Exported copies survive. Test interrupted writes, unavailable storage, portable reopen and an extended outing for stalls and save growth.
 - **Evidence so far:** See Stage 5 above. Format 5 stores generator 3, catalogue 2 and the population settings. Existing files remain untouched and need the game version that created them. The old browser cache remains separate.
 
-**Remaining release work.** The two agreed items below can follow the first playtest. The [later roadmap](next.md) is separate.
+**December 15 interface changes.** The hint and retry messages now work for any family. Studio uses **Close-up** for model detail and offers **Clear filters** whenever a filter is active. The home controls say **Return to Beach**. Offline Chrome confirmed that clearing combined filters restored all 83 entries and that **View discoveries** changed to **Hide discoveries** while open, including after changing tracking.
 
-## "Player" instead of "Dad" everywhere
-
-- **What:** every word on screen, every name in the code and every document in the repository says "player" where it now says "Dad". The words on screen are in `game/ui/`; the change also touches every folder whose code or documents say "Dad".
-- **Why:** the game is open source and public, so it is for anyone who plays it, not one family.
-- **Done when:** a search of the whole repository for "Dad" finds nothing, apart from past entries in `CHANGELOG.md` and the coordination log in `agents-workshop/notes/`, which record what was true then.
-- **Evidence so far:** The accepted 0.11.0 build still uses the family-specific label on the hint. The [workflow](../handbook/workflow.md#working-with-the-user) defines the two roles for contributors.
+**Remaining release work.** Pronunciation can follow the first playtest. The [later roadmap](next.md) is separate.
 
 ## The dinosaur's name and how to say it, shown at once
 
-- **What:** each species folder in `game/world/wildlife/species/` says how its name is pronounced. The letter question card shows the dinosaur's name and how to say it the moment it opens, and the hint button (now labelled "Dad hint", opened with Space) is gone. The card is in `game/gameplay/letters/` and `game/ui/`.
+- **What:** each species folder in `game/world/wildlife/species/` says how its name is pronounced. The letter question card shows the dinosaur's name and how to say it the moment it opens, and the hint button (now labelled "Show hint", opened with Space) is gone. The card is in `game/gameplay/letters/` and `game/ui/`.
 - **Why:** the grown-up says the name out loud so the child can find its first letter, which is what the hint button was for. Needing a button press for every dinosaur adds a step to every question, and many names are hard to say without a pronunciation.
 - **Done when:** every species folder has its pronunciation, and every letter question opens with the name and pronunciation visible and no hint button.
 - **Evidence so far:** On December 15, [Studio](../agents-workshop/tools/dinosaur-studio.html) displayed the species-owned readings and facts for 79 real animals. The three fictional residents still need readings. Coordinate loading and display with the gameplay session. Pronunciation is still absent from the 0.11.0 cards. Start with the [question card](../game/ui/question-card.js) and [species template](../game/world/wildlife/species/_template/SPECIES.md).

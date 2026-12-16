@@ -86,6 +86,7 @@ window.DinoIsland.createNotebook = function (screen) {
     const caught=catalog.filter(([key])=>discovered.has(key));
     const real=caught.filter(([,s])=>!s.fictional), fiction=caught.filter(([,s])=>s.fictional);
     screen.el("journal").hidden=!browsing;
+    screen.el("open-notebook").textContent="View discoveries";
     screen.el("notebook-pages").hidden=true;screen.el("open-notebook").setAttribute("aria-expanded","false");
     screen.el("discovery-count").textContent=discovered.size+" / "+catalog.length+" discovered";
     selected=null;card.replaceChildren();list.replaceChildren();

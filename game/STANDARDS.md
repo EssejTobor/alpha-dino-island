@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-game-standards
-version: "0.5.2"
+version: "0.6.0"
 title: Game standards
 type: standard
 summary: The standard for everything that ships. How work in game/ is done, what good enough looks like, and how we check it.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-15 7:59 PM EST
+updated: 2026-12-15 10:46 PM EST
 tags: [standards, game, gameplay, ui, saved-worlds]
 related: [alpha-dino-island-world-standards, alpha-dino-island-engine-standards]
 ---
@@ -32,13 +32,15 @@ A family can keep its exported JSON worlds in `saved-worlds/` or choose another 
 
 ## Good enough
 
-- `index.html` opens the game in Chrome and in Edge with the network off and nothing installed.
+- Preserve offline double-click play in Chrome and Edge without installation. [Verification](../handbook/verification.md) governs when to test each browser.
 - A copy of the whole folder on another computer opens the same saved world, with everything as it was.
 - Every runtime file has a use. Standards, species definitions for contributors, templates, licences and local saves have separate purposes.
 - Each part of the game is in the folder the README's tree names for it, and in no other folder.
 
 ## How we check
 
-- Turn the network off, double-click `index.html` in Chrome and then in Edge, and start a new world.
-- Copy the folder to another computer, open a saved world there, and compare it with the same world on the first computer.
-- Compare the [portable list](../agents-workshop/tools/game-files.cjs) with the entry page, scripts, on-demand art and required credits. Trace apparently unused files through the [project map](../README.md#how-the-repository-is-organized) and tools. A `SPECIES.md` or template can be required even when absent from the playable copy. Resolve purpose and [removal authority](../AGENTS.md#decision-needed-flag) before any deletion.
+Choose from this and the folder standards according to [what could fail](../handbook/verification.md).
+
+- For startup, double-click `index.html` offline in Chrome and start a new world.
+- For cross-computer portability, copy the folder to another computer, open a saved world there, and compare it with the same world on the first computer.
+- For delivery, compare the [portable list](../agents-workshop/tools/game-files.cjs) with the entry page, scripts, on-demand art and required credits. Trace apparently unused files through the [project map](../README.md#how-the-repository-is-organized) and tools. A `SPECIES.md` or template can be required even when absent from the playable copy. Resolve purpose and [removal authority](../AGENTS.md#decision-needed-flag) before any deletion.

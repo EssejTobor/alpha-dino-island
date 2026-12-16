@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.5.0"
+version: "0.7.1"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-15 10:25 PM EST
+updated: 2026-12-15 10:44 PM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -149,3 +149,9 @@ related: []
 - 2026-12-15 10:03 PM EST · The [six gameplay stages](../../plans/now.md#first-milestone--tune-a-world-and-play-it) are ready for family review. The roadmap session updated [Part B](../../plans/next.md#part-b--the-family-outing). The family game and editor share generation. The working copy includes local sql.js and its licence in the portable manifest alongside the notebook guides. Check a new outing on foot and from the helicopter separately. Leave the paused animal review to its owner. The user controls staging, commits and acceptance.
 - 2026-12-15 10:12 PM EST · The user authorized a direct link to the existing full Studio from inside the Visitor Center only. Keep the gallery and its collision bounds together in [visitor-centre.js](../../game/world/places/visitor-centre/visitor-centre.js). The game pauses normally. The [portable list](../tools/game-files.cjs) now includes just the five Studio runtime files from the workshop. Chrome and Edge passed offline entry, launch, resume, exit and a subsequent letter in both copies. Local evidence is in `agents-workshop/checks/visitor-studio/`. The animal pause remains in effect.
 - 2026-12-15 10:25 PM EST · [Wildlife review](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) covers the mathematical model and planning documents. Family feedback supersedes land biome weighting. No gameplay or Studio changes in this pass. The six-stage build is the comparison point.
+- 2026-12-15 10:38 PM EST · The Visitor Center link in [index.html](../../index.html) adds `?from=visitor-center` so [Dinosaur Studio](../tools/dinosaur-studio.html) can show **Back to game** only for that route. The button closes the exhibit tab. The original island stays paused until **Resume**. Keep the direct Studio link and species fragments working independently. [Now](../../plans/now.md) records the offline checks.
+- 2026-12-15 10:40 PM EST · [Now](../../plans/now.md#try-the-audit-list) records the local wildlife workbook and its checks. The user is choosing 41 animals. [Questions](../../plans/questions.md#choose-the-priority-animals) keeps the roster choice open. [Next](../../plans/next.md#part-b--the-family-outing) reflects the decision to remove land biome preferences. The trial is a proposal. No gameplay or Studio edits in this review.
+- 2026-12-15 10:44 PM EST · [Quality audit](../docs/Animal%20Quality%20Audit.xlsx) covers 83 entries. The core 41 contain 29 land residents, 11 swimmers and one separate reward visitor. The proposed 50 contain 38 land residents. Neither list is an accepted spawning rule. See [Now](../../plans/now.md) before using the land walk trial. Animal development remains paused.
+- 2026-12-15 10:46 PM EST · [Verification](../../handbook/verification.md) now scopes checks to the change. Use Chrome for routine browser work. The Studio exit evidence is historical. No gameplay changes.
+- 2026-12-15 10:53 PM EST · Local `checks/browser.cjs` defaults to Chrome. `checks/check.cjs` defaults to opening the checkout. For Studio return, `checks/studio-return/family.cjs` now uses the checkout unless given `--portable`. The broader visit script still covers the earlier regression cases.
+- 2026-12-15 10:54 PM EST · In `checks/check.cjs`, add `--portable` for delivery checks. Set `ISLAND_PROOF_DIR` for reports and captures. Explicit visual modes still save their output.

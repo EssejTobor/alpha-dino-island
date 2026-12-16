@@ -150,6 +150,7 @@ body.wide aside {display:none}
   .player {gap:4px} footer {padding:10px} .caption {left:17px;top:17px}
 }
 @media(max-width:960px){
+  #back-to-game:not([hidden]) ~ .brand {display:none}
   main {grid-template-columns:190px minmax(0,1fr) 224px}
   .player select {padding-left:5px;font-size:12px} #state {min-width:85px}
   .animal svg {width:34px} .filters h2 {font-size:13px} #letter {width:62px}

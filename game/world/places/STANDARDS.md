@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-world-places-standards
-version: "0.3.0"
+version: "0.4.0"
 title: Places standards
 type: standard
 summary: The standard every place folder meets. Spots with a purpose, one folder each.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-08 5:39 PM EST
+updated: 2026-12-15 10:46 PM EST
 tags: [standards, places]
 related: [alpha-dino-island-world-standards]
 ---
@@ -29,5 +29,5 @@ Things that only visit or stand at a place keep their own folders. A parked vehi
 
 ## How we check
 
-- Start a new world and visit each place. Start a second world with the same seed and confirm each place is in the same spot.
+- For placement changes, check the affected place. If repeatability is at risk, use the [same seed](../../../handbook/verification.md#same-seed-same-world) again.
 - Stay in camp and watch: no animal lives there and no hunter comes in.

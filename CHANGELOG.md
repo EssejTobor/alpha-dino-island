@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.5.3"
+version: "0.7.1"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-15 10:12 PM EST
+updated: 2026-12-15 11:09 PM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,22 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Single animal roster — 2026-12-15
+
+The [CSV](agents-workshop/docs/Animal%20Model%20Ratings.csv) ranks 83 models on appearance, movement and behavior. Checked the five subtotals, overall percentage, ties and written pronunciations for every row. The brief offline Chrome movement samples support comparison only. No animal or gameplay changes.
+
+## Scoped development checks — 2026-12-15
+
+[Verification](handbook/verification.md) uses the Studio exit as a focused Chrome example. Seed, letter and portable comparisons depend on what could break. The local runner selected Chrome once without copying or saving output in a simulated launch. No game changes or playtest in this pass.
+
+## Animal quality audit — 2026-12-15
+
+The [audit workbook](agents-workshop/docs/Animal%20Quality%20Audit.xlsx) ranks all 83 entries and records the evidence behind 20 dimensions. The 41 core entries and nine proposed additions are for review. Checked the saved scores, ranks, filters, alphabet, completion rules and species lookups. Studio samples and prior motion tests leave full outings and some individual animation checks open. Gameplay, spawning, art and the release version are unchanged.
+
+## Wildlife planning workbook — 2026-12-15
+
+The [walk comparison](plans/now.md#what-the-walk-could-feel-like) records sightings, repeated letters and crowding across 30 seeds. The local workbook lets the family test its animal list before changing the game. Recalculation checks covered a full list, missing letters and a change in the number of animals per walk. Gameplay and the accepted version are unchanged.
 
 ## Visitor Center exhibit — 2026-12-15
 

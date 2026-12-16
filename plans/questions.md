@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-questions
-version: "0.7.0"
+version: "0.8.0"
 title: Questions
 type: plan
 summary: Playtest decisions for the procedural outing and later questions.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 10:25 PM EST
+updated: 2026-12-15 10:40 PM EST
 tags: [plan, questions, decisions, crowding, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold]
 ---
@@ -23,9 +23,9 @@ The user reviewed the editor and chose the [six-stage outing](now.md#first-miles
 
 ## Choose the priority animals
 
-**Question.** Which existing animals belong in the [priority 50](../agents-workshop/notes/animal-review.md)? The current proposal has every letter and 19 game predators. A majority would require at least seven swaps.
+**Question.** Once the user selects 41 animals, should the first trial show only those animals or give them preference over the rest? Start with the 41 alone so the family can judge the improvements. Check [which letters and encounters they cover](now.md#try-the-audit-list) before filling any gaps. The [earlier group of 50](../agents-workshop/notes/animal-review.md) remains a reference.
 
-**What it blocks.** The user paused further animal development. No species additions. The world work proceeds independently.
+**What it blocks.** The final selection for the playable trial and further work on individual animals. The walking model can use the full roster in the meantime.
 
 ## Letters for healthy animals
 

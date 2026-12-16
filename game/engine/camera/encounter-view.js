@@ -114,7 +114,7 @@ window.DinoIsland.createEncounterView = function (game) {
       }
     }
     // If a bend or a tree stops the camera slide, cut to a clear eye-level view.
-    // The shot has already landed. Dad stays at the firing position throughout.
+    // The shot has already landed. The player stays at the firing position throughout.
     if(bestScore<12){
       for(const scale of [1,.80,1.14]){
         for(const offset of [1.16,-1.16,1.50,-1.50,.86,-.86,1.80,-1.80]){

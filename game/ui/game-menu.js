@@ -85,12 +85,14 @@ window.DinoIsland.createGameMenu = function (game) {
       if(game.r.phase!=="paused" || game.r.prior!=="explore") return;
       const expanded=!game.$("notebook-pages").hidden;
       game.trackSightings=!game.trackSightings;game.trackedId=null;game.nextBearing=0;game.refreshNotebook();
-      if(expanded){game.$("notebook-pages").hidden=false;game.$("open-notebook").setAttribute("aria-expanded","true");}
+      if(expanded)game.$("open-notebook").click();
     });
     game.$("open-notebook").addEventListener("click",()=>{
       const button=game.$("open-notebook"),pages=game.$("notebook-pages");
       if(game.r.phase!=="paused" || game.r.prior!=="explore") return;
-      pages.hidden=!pages.hidden;button.setAttribute("aria-expanded",String(!pages.hidden));
+      pages.hidden=!pages.hidden;
+      button.textContent=pages.hidden?"View discoveries":"Hide discoveries";
+      button.setAttribute("aria-expanded",String(!pages.hidden));
     });
     game.$("quality").addEventListener("change",()=>{game.quality=game.$("quality").value;game.applyQuality();game.save("quality",game.quality);});
     game.$("sensitivity").addEventListener("input",()=>{game.sensitivity=Number(game.$("sensitivity").value)/100;game.save("sensitivity",game.sensitivity);});

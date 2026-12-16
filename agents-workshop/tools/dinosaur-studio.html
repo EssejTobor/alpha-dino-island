@@ -12,6 +12,7 @@
 </head>
 <body>
 <header>
+  <button id="back-to-game" class="accent" title="Close Studio and choose Resume on the island" hidden><i data-icon="back"></i>Back to game</button>
   <svg id="logo" viewBox="0 0 44 44" aria-hidden="true">
     <path fill="currentColor" d="M4 32 9 18 7 8l4-1 8 10 2-14h4l2 14 9-10 4 2-8 14-2 12-9 5-9-4 3-5Z"/>
     <path d="M13 24q10 4 18-3M20 24l1 8m3-9 1 9" fill="none" stroke="#202624" stroke-width="2.2"/>
@@ -42,6 +43,7 @@
           <option value="">All models</option><option>Original</option><option>Supplied</option><option>Visitor</option>
         </select>
       </div>
+      <button id="clear-filters" hidden>Clear filters</button>
     </div>
     <nav id="animals" aria-label="Select an animal"></nav>
     <div class="foot" id="found"></div>
@@ -88,7 +90,7 @@
         <select id="state" aria-label="Animation state"></select>
         <select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
         <div class="spacer"></div>
-        <select id="detail" aria-label="Model detail"><option value="near">Close</option><option value="far">Distant</option><option value="candidate" hidden>Candidate</option><option value="study" hidden>Earlier rig</option></select>
+        <select id="detail" aria-label="Model detail"><option value="near">Close-up</option><option value="far">Distant</option><option value="candidate" hidden>Candidate</option><option value="study" hidden>Earlier rig</option></select>
       </div>
     </footer>
     <div class="foot stats"><span id="performance"></span><span id="meshInfo"></span><span id="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</span></div>

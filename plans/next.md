@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-next
-version: "0.8.0"
+version: "0.9.0"
 title: Alpha Dino Island development roadmap
 type: plan
 summary: Six stages for a quiet arrival, varied wildlife and lasting worlds, followed by the longer-term game roadmap.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 9:42 PM EST
+updated: 2026-12-15 10:40 PM EST
 tags: [plan, next, roadmap, editor, wildlife, models, letters, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-questions]
 ---
@@ -16,13 +16,15 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 
 **Where we are.** [0.11.0](../CHANGELOG.md#0110--2026-12-08) is the last accepted build. Part A supplied the [editor](now.md#world-generation-editor-first). The user authorized all six stages of Part B. [Now](now.md#first-milestone--tune-a-world-and-play-it) tracks progress and evidence.
 
+**Next review.** The family found too few animals and too many repeated letters on the first walks. [Compare the proposed walk](now.md#what-the-walk-could-feel-like) with the current one and try the user’s 41 choices when the animal review is ready. Check water encounters separately. Flying animals remain a later possibility.
+
 ## Part B — The family outing
 
 Keep the existing island. Change how wildlife populates it. Most patches of land should stay empty. Judge crowding by counting distinct dinosaurs a player can see in one full turn. Repeat after walking 1 m and 10 m and outside the Visitor Center. A change in how much terrain the browser loads should leave the wildlife population intact.
 
 1. **Separate generation from individual animals.** Preserve the original scene while separating the rules that place animals from the records that remember them.
 2. **Give animals room.** Remove the three forced encounters. Every seed starts at least 31 m from the nearest animal. Favour one distant sighting and allow a quiet arrival with none. Check neighbouring locations together so a short walk cannot reveal a crowd.
-3. **Vary encounters.** Let habitat, available space and weighted chances determine whether the family finds a grazing, travelling or resting herbivore, a roaming predator or an injured grazer. A predator can move while camp remains safe.
+3. **Vary encounters.** Keep swimmers in water and land animals on suitable ground. Give every letter a chance across the island. The land biome should have no effect on which species appears. Vary the encounters among grazing, travelling and resting herbivores, roaming predators and injured grazers. A predator can move while camp remains safe.
 4. **Keep animals consistent.** Crossing a boundary, changing graphics settings or returning to a clearing should preserve each animal’s identity and condition. A cleared encounter should stay clear long enough to move on.
 5. **Remember the outing.** Reopen a world with the same rescued animal. Start a separate world from the same seed. Confirm deletion affects only the selected browser world and leaves exported copies intact.
 6. **Balance the walk.** Aim for one or two sightings on ordinary turns, occasional empty views and at most three unrelated animals. Measure the gaps between letter opportunities. The family judges whether the walk to Fern River and beyond stays enjoyable.

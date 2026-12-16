@@ -247,7 +247,7 @@
     <div class="brand"><svg class="mark"><use href="#i-mark"/></svg><span>ALPHA DINO<br><b>ISLAND</b></span></div>
     <div id="compass" class="on-field" aria-label="Compass heading"><span id="compass-left"></span><strong id="heading">N</strong><span id="compass-right"></span></div>
     <div class="tools">
-      <button id="field-home" class="tool" title="Return Home" aria-label="Return Home" hidden><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M6 9v12h5v-6h3v6h4V9"/></svg></button>
+      <button id="field-home" class="tool" title="Return to Beach" aria-label="Return to Beach" hidden><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M6 9v12h5v-6h3v6h4V9"/></svg></button>
       <button id="map-button" class="tool on-field" title="Park map and pause menu" aria-label="Park map"><svg><use href="#i-map"/></svg></button>
       <button id="mute" class="tool" title="Mute sound" aria-label="Mute sound"><svg><use id="sound-icon" href="#i-sound"/></svg></button>
       <button id="pause" class="tool on-field" title="Pause (Esc)" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
@@ -294,7 +294,7 @@
       <div id="vitals"><div id="hearts" aria-label="Health"></div><div class="score-line"><span>Score</span><b id="score">0</b></div><div id="streak" title="Five correct letters in a row"></div></div>
     </div>
     <button id="board" class="glass helicopter-action" hidden>Board helicopter</button>
-    <a id="open-studio" href="agents-workshop/tools/dinosaur-studio.html" target="_blank" rel="noopener" class="primary" hidden>
+    <a id="open-studio" href="agents-workshop/tools/dinosaur-studio.html?from=visitor-center" target="_blank" rel="noopener" class="primary" hidden>
       <kbd>E</kbd><span>Open Dinosaur Studio<small>New tab · Your island will pause</small></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4 9 15M10 5H4v15h15v-6"/></svg>
     </a>
@@ -315,10 +315,10 @@
       <div class="eyebrow"><span class="signal"></span>Dinosaur encounter</div>
       <h2>What letter starts this dinosaur’s name?</h2>
       <p id="hint-line" class="hint-line" aria-live="polite" hidden></p>
-      <p id="try-letter" aria-live="polite" hidden>Try another letter, or ask Dad for a hint.</p>
+      <p id="try-letter" aria-live="polite" hidden>Try another letter, or choose Show hint.</p>
       <label id="answer-label" for="answer">Type one letter on your keyboard.</label>
       <div id="dino-answer-home"></div>
-      <div class="link-row"><button id="hint" class="plain"><svg><use href="#i-key"/></svg>Dad hint <kbd>Space</kbd></button><button id="leave-animal" class="plain" hidden>Leave animal</button></div>
+      <div class="link-row"><button id="hint" class="plain"><svg><use href="#i-key"/></svg>Show hint <kbd>Space</kbd></button><button id="leave-animal" class="plain" hidden>Leave animal</button></div>
     </section>
     <section id="result" class="card field-card" role="dialog" aria-label="Encounter result" tabindex="-1" hidden>
       <div id="result-type" class="eyebrow"><span class="signal"></span>Encounter result</div>
@@ -341,7 +341,7 @@
       <label for="pace">Travel speed</label><select id="pace"><option value="expedition">Expedition</option><option value="stroll">Stroll</option></select>
       <label for="quality">Graphics detail</label><select id="quality"><option value="standard">Standard</option><option value="low">Low</option><option value="high">High</option></select>
       <button id="menu-sound" class="plain">Sound on</button><small id="storage-note" hidden>Best score lasts for this session.</small></div></div>
-      <div class="world-controls"><button id="home" class="plain">Return Home</button><button id="export-world" class="plain">Save World</button><button id="open-menu" class="plain">Open World</button><button id="choose-folder" class="plain" hidden>Choose save folder</button></div><small id="world-status" role="status"></small><small id="autosave-status" role="status"></small>
+      <div class="world-controls"><button id="home" class="plain">Return to Beach</button><button id="export-world" class="plain">Save World</button><button id="open-menu" class="plain">Open World</button><button id="choose-folder" class="plain" hidden>Choose save folder</button></div><small id="world-status" role="status"></small><small id="autosave-status" role="status"></small>
       <div id="journal">
         <div class="journal-line"><strong>Field notebook</strong><span id="discovery-count"></span></div>
         <div class="journal-line"><button id="open-notebook" class="plain" type="button" aria-expanded="false" aria-controls="notebook-pages">View discoveries</button><button id="track-sighting" class="plain" type="button" aria-pressed="false">Track a new sighting</button></div>
