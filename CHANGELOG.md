@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.14.2"
+version: "0.15.0"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 2:37 AM EST
+updated: 2026-12-16 12:03 PM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,12 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## A first look at the island — 2026-12-16
+
+The [GitHub welcome page](.github/README.md) shows a Brachiosaurus at Beach Base, a Stegosaurus letter question, a rescue, a flight, a dive and Dinosaur Studio. Families can download the ZIP directly or follow the [illustrated guide](README.md#how-to-get-the-game-on-your-computer). The root guide keeps the setup pictures and project map. It distinguishes the accepted release from the work included in the download.
+
+Local Markdown previews in Chrome at 880 and 360 pixels wide showed the title first on the welcome page, loaded the pictures in both guides and kept the contributor links expandable. The live GitHub layout still needs a check after publication. Gameplay is unchanged.
 
 ## Public game guide and project map — 2026-12-16
 

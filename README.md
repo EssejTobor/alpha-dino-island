@@ -1,26 +1,32 @@
 ---
 id: alpha-dino-island-readme
-version: "0.26.1"
+version: "0.27.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-16 2:36 AM EST
+updated: 2026-12-16 12:02 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
 
 # Alpha Dino Island
 
-A first-person dinosaur adventure for a parent and a young child to play together. You explore an island on foot, by helicopter and by submarine. When you meet a dinosaur, the child types the first letter of its name — **T** for *Tyrannosaurus*, **S** for *Stegosaurus* — and learns the alphabet along the way.
+A first-person dinosaur adventure for a parent and a young child to play together. Explore an island on foot, by helicopter and by submarine. When you face a predator or help an injured plant-eater, the child types the first letter of its name — **T** for *Tyrannosaurus*, **S** for *Stegosaurus*.
+
+![A Brachiosaurus beside the trail at Beach Base.](agents-workshop/readme-images/beach-brachiosaurus.jpg)
+
+**[Download Alpha Dino Island (ZIP)](https://github.com/EssejTobor/alpha-dino-island/archive/refs/heads/main.zip)** · [See the game](.github/README.md) · [Getting started](#how-to-get-the-game-on-your-computer) · [How to play](#how-to-play) · [Saving your world](#saving-your-world)
 
 The game runs in your web browser, but it does **not** need the internet, an account, or any installation. You download one folder and open one file.
 
-> **This is an early version (0.11.0).** It's playable, but there are still some issues. It needs a computer with a **mouse and keyboard**. Phones and tablets are not supported yet.
+> **This is an early version.** It needs a computer with a **mouse and keyboard**. Phones and tablets are not supported yet.
 
 ## How to get the game on your computer
 
 You do **not** need a GitHub account to download it.
+
+Already downloaded the ZIP? Go straight to [Step 2 — Unzip](#step-2--unzip).
 
 ### Step 1 — Download
 
@@ -118,7 +124,9 @@ To keep a world for good, or move it to another computer, open **Pause** and cho
 
 The game is plain web files: HTML, JavaScript and CSS. It runs entirely on your own computer, makes no internet connections, installs nothing, and collects nothing.
 
-[plans/](plans/) holds what is being built now and what comes next. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version. To work on the game, start with [AGENTS.md](AGENTS.md).
+## About the project
+
+The last accepted release is [0.11.0](CHANGELOG.md#0110--2026-12-08). The download includes [work in progress for 0.12.0](plans/now.md). See the [roadmap](plans/next.md) for what comes next and the [changelog](CHANGELOG.md) for what changed. To work on the game, start with [AGENTS.md](AGENTS.md).
 
 ## Compare wildlife layouts for playtesting
 
@@ -147,6 +155,7 @@ alpha-dino-island/
 │
 ├── index.html            The file you double-click to play, offline, with nothing to install.
 ├── README.md             What the game is, how to play it, and how the repository and the game are organized.
+├── .github/README.md     The welcome page GitHub shows first, with gameplay pictures and a download link.
 ├── AGENTS.md             Where to start, what to decide, how to coordinate work and what to hand over.
 ├── CLAUDE.md             Loads AGENTS.md for Claude Code.
 ├── CHANGELOG.md          Game releases and separately dated changes to how contributors work.
@@ -258,7 +267,7 @@ alpha-dino-island/
 │
 └── agents-workshop/      WHERE PEOPLE AND AGENTS BUILD, DOCUMENT AND CHECK THE GAME.
     ├── system-map/       The explainer of how the game works: what affects what.
-    ├── readme-images/    Public pictures for downloading, unzipping and opening the game.
+    ├── readme-images/    Public gameplay pictures and the illustrated download and setup steps.
     ├── playtests/        The user's screenshots and notes from playing, one dated folder per playtest, kept
     │                     beside later results so a fix can be compared with what prompted it.
     ├── checks/           Check results and test scripts: screenshots, recordings, results, and the saved
