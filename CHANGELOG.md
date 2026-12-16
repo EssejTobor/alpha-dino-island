@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.10.1"
+version: "0.11.0"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 12:43 AM EST
+updated: 2026-12-16 12:52 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,12 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Crosshair labels and helicopter return — 2026-12-16
+
+Children can name a healthy herbivore without starting a question. Center the crosshair on a land animal or the coastal flier to see its name, distance and whether it poses a threat. The initial limits are 30 m on foot and 150 m from the cockpit. Press **H** on foot to return beside the parked helicopter and board when ready.
+
+[Offline Chrome checks](plans/now.md#crosshair-and-helicopter-return) covered both views, looking away, H as a letter and returning beside the aircraft at Heron Lake. The family still needs to judge the ranges. This change is unreleased.
 
 ## Decisions requiring Jesse’s attention — 2026-12-16
 

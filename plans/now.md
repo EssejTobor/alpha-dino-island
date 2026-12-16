@@ -1,18 +1,18 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.15.4"
+version: "0.16.0"
 title: Now
 type: plan
 summary: New worlds offer more animals to discover. The family can try the revised wildlife placement and older saves keep their rules.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-16 12:43 AM EST
+updated: 2026-12-16 12:52 AM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
 
 # Version 0.12.0
 
-**December 16 playtest notes.** Jesse added [helicopter return, jumping, dinosaur labels and healing](next.md#december-16-playtest-requests) to the roadmap for later discussion. No implementation order was chosen.
+**Try the [crosshair and helicopter return](#crosshair-and-helicopter-return).** On foot, press **H** to stand beside the parked helicopter. Look at a healthy herbivore, then try spotting animals from above. Jesse will judge readability and range. [Jumping and both injury cues](next.md#december-16-playtest-requests) remain open.
 
 **Try a new world.** Jesse chose [more frequent and varied discoveries](#more-dinosaurs-and-more-letters-on-the-same-walk). Choose **New World** or **New from seed** for the revised placement. **Continue** preserves the older layout. Terrain, letter rules, models, vehicles and offline launch stay intact. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release.
 
@@ -57,7 +57,13 @@ More animals appeared ahead on 42 walks. Across the 48 new walks all 26 initials
 
 **Earlier experiment, December 15.** After comparing layouts on 64 seeds, we tested one proposal on [48 different seeds](../agents-workshop/notes/wildlife-simulation.md#confirmation-on-different-worlds). With the original layout, Identify raised estimated chances to answer from 1.90 to 3.73 per main walk. Changing placement alone raised them to 2.48 and put more different initials ahead. The proposed layout also produced four or more animals in view for two seconds on three walks. Those estimates apply to the earlier proposal. Use the December 16 checks above for the working game.
 
-**Distance display requested.** Use the space game's on-screen distances as the reference. Show metres beside visible animals as the family moves. Keep labels readable, avoid revealing covered animals and hide answers during a question. Use player-to-animal distance and test the [proposed 50 m range](next.md#recognize-dinosaurs-by-looking-at-them).
+### Crosshair and helicopter return
+
+**December 16 decision.** Jesse wants children to recognize animals without clicking, including healthy herbivores. Test **30 m on foot** and **150 m from the helicopter** in place of the earlier 50 m suggestion. The center crosshair shows one visible animal’s name, safety and distance to the point under the cursor in metres. Looking away clears the label. Letter questions and notebook credit keep their own rules.
+
+**H on foot** returns the player to the same spot used when stepping out, facing the parked aircraft. Boarding stays a separate choice. The helicopter can load land animals out to 150 m even at low altitude. Cover, haze and the active animal limit can still affect sightings.
+
+**Offline Chrome check.** Edmontosaurus showed as harmless without opening a question. Utahraptor showed in red and H entered a letter during its question. With the aircraft parked at Heron Lake, H returned the player beside it. After boarding and climbing, the centered crosshair showed Yutyrannus at 67 m. Looking away cleared the label. A separate test surface confirmed the two cutoffs and rejection of a blocked sight line. Try the ranges in different terrain and judge whether a child can read the moving label.
 
 <a id="what-the-walk-could-feel-like"></a>
 <a id="try-the-audit-list"></a>
@@ -86,7 +92,7 @@ The six stages below describe the December 15 build before the latest family fee
 - **Stage 4 ·  EST.** Active residents now follow position across terrain boundaries. A wider look-up keeps distant animals in view and nearby ones in full simulation. On seed 42 in offline Chrome the same injured animal survived rescue, repeated border crossings, lower quality, leaving the area and returning with its changed position. A separate missed rescue retired without a replacement. Nine detail tiles remained active. Reverse surveys matched across 32 seeds. See continuity2.cjs and stage4.json.
 - **Stage 5 · 2026-12-15 9:57 PM EST.** SQLite 3.49.1 is bundled via sql.js 1.13.0. Each outing has its own ID and IndexedDB image. Chrome and Edge both reopened seed 5 after full restarts, including the healed Oviraptor, changed score, supplies, pilot and Atlantic sub. Fresh starts and portable imports got separate IDs. Cancellation, confirmed deletion, late writes and an aborted transaction passed. Blocked storage still allowed export. A 5.2 km synthetic route grew to 556 cells, 130 animals and 48,012 bytes of JSON. Writes completed in 9.5–45.7 ms in this test. This measures elapsed time, not guaranteed frame rate. See saves5b.cjs and storage5b.cjs.
 - **Stage 6 · 2026-12-15 10:03 PM EST.** Moved some existing opportunities toward the walking trail. Paired the rolls for trail encounters to break up long runs of healthy sightings. A 408 m survey every 6 m found a target in reach on 30 of 30 seeds, up from 28. First opportunities ranged from 6 to 246 m. Nine moving walks found one to three eligible species each. None recorded intersecting body bounds between animals or player contact at the centre-radius check. This does not certify limb clearance. No attack occurred during 45 seconds at camp on each tested seed. In the combined portable copy, Chrome and Edge both scored O for 50 points on seed 5 and resumed play. Both repeated the offline restart and deletion checks.
-- **Flight and return.** As the aircraft climbs, wildlife viewing distance increases from 86 to 122 m. Ground population stays the same. On a 432 m seed 42 flight five distinct animal centres entered the camera view. Samples with a centre in frame rose from 14 to 22 out of 24. Haze or trees can still obscure them. Landing, boarding the submarine, diving and docking passed. The user judges whether the island feels too empty. See flight6.cjs, moving6.cjs, trail6.json and turns6b.cjs.
+- **Earlier flight and return check.** At the time, climbing increased wildlife viewing distance from 86 to 122 m. Ground population stays the same. On a 432 m seed 42 flight five distinct animal centres entered the camera view. Samples with a centre in frame rose from 14 to 22 out of 24. Haze or trees can still obscure them. Landing, boarding the submarine, diving and docking passed. The user judges whether the island feels too empty. See flight6.cjs, moving6.cjs, trail6.json and turns6b.cjs.
 
 ## World generation editor first
 

@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.20.0"
+version: "0.21.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-16 12:41 AM EST
+updated: 2026-12-16 12:52 AM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -77,6 +77,8 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 | Move the mouse | Turn to look around. Move back toward the center of the screen to go straight. |
 | Hold the **left** mouse button | Walk forward. Let go to stop. |
 | Hold **Shift** and the left mouse button | Run. |
+| Center the crosshair on an animal | See its name, distance and whether it is dangerous. Look up to 30 m away on foot or 150 m from the helicopter. |
+| **H** while on foot | Return beside the parked helicopter. Choose **Board helicopter** when you want to fly. |
 | **Right-click** on a predator or hurt plant-eater | See the animal’s full name and how to say it. Ask the child which letter comes first. |
 | Type a letter **A–Z** | Answers the question. Typing another letter replaces it. |
 | **Enter** or the **OK** button | Checks the letter and immediately returns you to the game. After a missed rescue, right-click the same animal to try again. |

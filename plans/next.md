@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-next
-version: "0.11.1"
+version: "0.12.0"
 title: Alpha Dino Island development roadmap
 type: plan
 summary: Six stages for a quiet arrival, varied wildlife and lasting worlds, followed by the longer-term game roadmap.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-16 12:43 AM EST
+updated: 2026-12-16 12:52 AM EST
 tags: [plan, next, roadmap, editor, wildlife, models, letters, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-questions]
 ---
@@ -20,22 +20,20 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 
 ## December 16 playtest requests
 
-Jesse asked to capture these for later. The order is open.
+The [crosshair and helicopter return](now.md#crosshair-and-helicopter-return) are ready for family review. Jumping and injury recognition remain for later discussion.
 
 ### Return to the helicopter and jump
 
-- **H** — After landing somewhere and exploring on foot, press H to return automatically to the helicopter where it landed.
+- **H** — Implemented. Return beside the parked helicopter on foot and choose whether to board.
 - **Space** — Jump while moving on foot. Jesse wants to be able to run up to a rock that blocks the way and jump over it.
 
 ### Recognize dinosaurs by looking at them
 
 Jesse found that healthy herbivores were easy to overlook. When the family cannot click on one, the child has no obvious way to learn its name or tell whether it is harmless.
 
-When the player looks at a visible dinosaur within range, show its name on the heads-up display (HUD) without requiring a click. Start with Jesse’s suggested **50 m** and test readability. Show the distance from the player to the animal in metres. The child should be able to tell whether the animal might chase or bite them.
+The [working build](now.md#crosshair-and-helicopter-return) now labels the animal under the crosshair on foot and in flight. Healthy herbivores show as harmless. Carnivores have red labels with a separate indication of danger.
 
-- **Herbivores** — Show the name with “Herbivore, harmless.” Include healthy animals.
-- **Carnivores** — Show the name and make the label red to signal danger.
-- **Healing** — Jesse also wanted healing back or a clearer way to recognize an animal that needs help. The playtest left open whether healing was unavailable or the family missed the opportunity.
+**Injured herbivores remain a separate discussion.** Jesse confirmed two needs. The HUD could tell the family which animal needs healing. The animal’s own posture and movement should also let a child recognize distress without reading. Discuss each layer before changing either. Healing already works in the checked rescue route.
 
 Seeing a name is separate from the proposed [letter question for healthy animals](#keep-letters-easy-to-discover).
 
