@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.14.1"
+version: "0.14.2"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 2:24 AM EST
+updated: 2026-12-16 2:37 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -16,7 +16,7 @@ Historical entries describe their released versions. Paths in code formatting id
 
 ## Public game guide and project map — 2026-12-16
 
-The [family guide](README.md#how-to-play) walks through a first encounter. The [project map](README.md#how-the-repository-is-organized) links to folder standards and follows a rescue from targeting to scoring. Checked the listed paths against the published repository and verified local links and image references.
+Restored the original [family guide](README.md#how-to-play) and [project map](README.md#how-the-repository-is-organized). Corrected the density note, docking instructions and descriptions of where the game handles wildlife, question cards, loading and saves.
 
 ## Wading across rivers — 2026-12-16
 
