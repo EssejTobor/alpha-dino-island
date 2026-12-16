@@ -31,6 +31,11 @@ window.DinoIsland.createControls = function (game) {
         return;
       }
       if(event.ctrlKey||event.altKey||event.metaKey) return;
+      if(game.r.phase==="explore" && k.toLowerCase()==="e" && !game.$("open-studio").hidden){
+        event.preventDefault();
+        if(!event.repeat)game.$("open-studio").click();
+        return;
+      }
       if((game.r.phase==="piloting" || game.r.phase==="submarine") && (k===" " || k.toLowerCase()==="l")){
         event.preventDefault();if(event.repeat || game.held.has(code)) return;
         game.held.add(code);if(k===" ") game.liftHeld=true;else if(game.dive.active) game.dockSub();else game.requestLanding();return;

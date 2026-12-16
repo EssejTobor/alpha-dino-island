@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.5.2"
+version: "0.5.3"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-15 10:03 PM EST
+updated: 2026-12-15 10:12 PM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,10 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Visitor Center exhibit — 2026-12-15
+
+Walk into the Visitor Center to [open Dinosaur Studio](README.md#inspect-animals-in-dinosaur-studio) by click or **E**. The island pauses and the full standalone exhibit opens in another tab. Offline Chrome and Edge passed the walk, exhibit, resume and letter checks from the checkout and a fresh portable copy. The gallery was accessible on seeds 5, 42 and 739. The accepted release remains 0.11.0.
 
 ## Wildlife and saved worlds playtest — 2026-12-15
 

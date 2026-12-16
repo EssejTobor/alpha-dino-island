@@ -1,24 +1,40 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.7.8"
+version: "0.8.0"
 title: Now
 type: plan
-summary: Six stages for a quiet procedural opening, varied wildlife, persistent worlds and family playtesting.
+summary: Review the wildlife calculations, distance display and alphabet variety before the next gameplay change.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 10:04 PM EST
+updated: 2026-12-15 10:25 PM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
 
 # Version 0.12.0
 
-**Part B is ready for family review.** On December 15 the user chose all six wildlife stages in sequence, with a report after each. The user commits. The [family walk](questions.md#review-the-family-walk) and a flight are next. The user found an earlier flight sparse. Compare them separately before changing the odds again. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release. Keep the existing geography, models, vehicles, alphabet rules and double-click offline launch.
+**Review the [wildlife model](#more-dinosaurs-and-more-letters-on-the-same-walk) before changing gameplay.** The family found the six-stage build too sparse and repetitive. The current work covers calculations and a plan. The user wants to review the solution first. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release. Keep the existing geography, models, vehicles, alphabet rules and double-click offline launch.
+
+**Visitor Center exhibit ready for review.** The user chose an in-world entrance to the full [Dinosaur Studio](../README.md#inspect-animals-in-dinosaur-studio). Walk inside from Beach Base and press **E**. Check how easily the family finds the entrance. Returning to the island uses **Resume**. Keep the five Studio files in portable copies.
 
 **Animal development paused.** The user requested a stopping point on December 15. Keep the existing roster and supplied art. The [proposed group of 50](../agents-workshop/notes/animal-review.md) covers every letter and includes 19 predators. Agree on the selection before further development. World work continues separately.
 
 **Agreed direction, December 15.** A grown-up steers while a child spots dinosaurs and answers letters. Give them frequent, distinct encounters, time to look around and a peaceful return to camp. Start with a world generation editor. Prioritize spacing, recognizable animals, convincing movement and reliable saved worlds. Keep double-clicking `index.html` offline in Chrome and Edge. The December 8 commitments to deletion, pronunciation, inclusive wording and wildlife spacing still stand.
 
+## More dinosaurs and more letters on the same walk
+
+**What the family asked for on December 15.** See roughly twice as many different dinosaurs while exploring. Give every letter a fair chance even when several species share an initial. Repeated A herbivores made exploration feel repetitive. Keep the peaceful arrival, the 31 m minimum at the start and room to look around. Never force a starting encounter. Keep land animals on suitable dry ground and aquatic animals in water. Remove biome preferences when choosing among land species. A future flying population is a separate design decision.
+
+**Why the first review missed it.** A test counted nearby residents and checked for at least one playable encounter. It could pass while a child saw the same letter again and again. The earlier sample of 213 nearby land residents had 30 A and 3 N. These counts include animals hidden by cover. Changing the amount of land loaded cannot settle this question.
+
+**How to judge the next layout.** Take the same walk on the same seeds. Count each individual once when first seen. Separately, stop and turn all the way around to check crowding. Track different letters seen, different letters a child can answer, how far the family travels between opportunities and how often the same species repeats. Compare fresh outings, then verify that a return trip preserves the same individuals. Test flight separately. Time and speed affect encounters per minute.
+
+**Distance display requested.** Use the space game's on-screen distances as the reference. Show metres beside visible animals as the family moves. Keep labels readable, avoid revealing covered animals and hide answers during a question. The proposed first readout measures from the player to the animal. A measurement between two selected animals would answer a different question. Confirm the measurement before changing the interface.
+
+**Working order.** Keep the decision, its reason, the proposed method and the evidence together here. First compare the numbers in a spreadsheet. Then agree on one change, try it in the game and let the family judge the result. A separate session can own the distance display. Keep placement and letter selection together so one person checks the combined outing. Use the [coordination log](../agents-workshop/notes/COORDINATION-LOG.md) to record ownership and shared changes. The user commits. Preserve the [animal development pause](questions.md#choose-the-priority-animals).
+
 ## First milestone — Tune a world and play it
+
+The six stages below describe the December 15 build before the latest family feedback. The [new review](#more-dinosaurs-and-more-letters-on-the-same-walk) supersedes its land habitat preference.
 
 - **What:** A family can arrive peacefully, discover animals on the way to Fern River and beyond, and resume their own outing. December 15 feedback replaces the forced predator and rescue with a procedural opening. Remove all three fixed starting animals. A new seed can start with no sighting. Favour one when suitable. Measure at least 31 m on the ground from arrival to the nearest animal centre, even behind cover.
 - **Why:** Trial B still showed five animals after walking 10 m on seed 42. Count distinct visible animals over a full turn, then repeat after walking. One nearby animal should have room to move without a competing encounter.
@@ -48,8 +64,8 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha
 
 ## Animals no longer crowd the player
 
-- **What:** Generate spaced wildlife sites with one stable owner per site, including empty sites. Prefer suitable species by habitat. The same seed, generation rules and coordinates produce the same original residents regardless of visit order. Preserve marine travel.
-- **Current tuning for review:** The seed chooses the offset of a staggered pattern. One in four ordinary cells can offer a site. Each of those sites has a 96% chance to proceed before checking neighbours, water, slope and obstacles. The preferred gap between centres is at least 62 m. The opening instead shares one 85% roll. Its distance and safety checks always apply. An opportunity can be hidden by cover. Landmark animals and water routes have their own rules.
+- **What:** Generate spaced wildlife sites with one stable owner per site, including empty sites. Keep physical suitability checks. The next design removes habitat weighting among land species. The same seed, generation rules and coordinates produce the same original residents regardless of visit order. Preserve marine travel.
+- **December 15 build before review:** The seed chooses the offset of a staggered pattern. One in four ordinary cells can offer a site. Each of those sites has a 96% chance to proceed before checking neighbours, water, slope and obstacles. The preferred gap between centres is at least 62 m. The opening instead shares one 85% roll. Its distance and safety checks always apply. An opportunity can be hidden by cover. Landmark animals and water routes have their own rules.
 - **Encounters:** The starting odds are 24% predator and 33% injured among grazers. Healthy grazers can travel, rest or graze. Adjacent pairs of trail opportunities sample different halves of the same distribution in seed-chosen order. These are tuning values. Family groups are off. The trial can test groups. Leave the terrain and the number of detailed tiles alone when adjusting wildlife.
 - **Why:** Filling local slots ignores neighbouring animals. An animal just across a boundary can affect the same view.
 - **Done when:** Test seeds 1–30 at camp and on the trail. Suggested sample of ten stops per seed at 30 m intervals from 90 to 360 m inland. Compare actual turns at Beach Base, the Visitor Center and on the walk. Repeat in reverse and at Low and Standard detail. Report gaps where the child cannot answer.

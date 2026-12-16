@@ -1,5 +1,59 @@
 window.DinoIsland.createVisitorCentre = function (world) {
   "use strict";
+  const centerX=-29, centerZ=44, yaw=1.16, facade=3.55, rail=.55, rear=-2.1, halfWidth=2.4;
+  const cs=Math.cos(yaw), sn=Math.sin(yaw);
+  function inStudioGallery(player) {
+    const dx=player.x-centerX, dz=player.z-centerZ;
+    const depth=dx*sn+dz*cs;
+    return depth>rail && depth<facade && Math.abs(dx*cs-dz*sn)<halfWidth;
+  }
+
+  function exhibit(s) {
+    // The visitor walks between the two wings. The back wall keeps the
+    // exhibit accessible only from the open entrance facing Beach Base.
+    const wing=8.9-halfWidth;
+    for(const side of [-1,1]){
+      const x=side*(halfWidth+wing/2);
+      s.box(x,1.8,-.5,wing,3.6,8,"#9d9681",0,world.rough);
+      s.block(x,-.7,wing,8.35,0,5.8);
+      s.box(side*halfWidth,1.75,.72,.14,3.5,5.8,world.darkWood);
+      for(let i=0;i<22;i++)s.box(side*2.325,1.76,-1.95+i*.255,.075,2.85,.218,world.timber);
+      for(const h of [.52,2.98])s.box(side*2.27,h,.7,.11,.065,5.7,world.amber);
+      s.box(side*2.36,1.61,facade,.2,3.22,.34,world.iron);
+      s.box(side*2.36,1.61,facade+.18,.064,2.55,.03,"#ffcb74",0,world.lamp);
+      s.box(side*1.92,.383,.89,.055,.018,5.65,world.amber);
+    }
+    s.box(0,1.8,rear-1.2,2*halfWidth,3.6,2.4,world.iron);
+    // Stop a continuous walk at a comfortable viewing distance. Keep the
+    // space behind the rail out of both walking and wildlife placement.
+    s.block(0,(rail-4.875)/2,2*halfWidth,rail+4.875,0,5.8);
+    for(const x of [-1.92,0,1.92])s.box(x,.68,rail-.06,.085,.65,.085,world.iron);
+    s.box(0,1.01,rail-.06,4.58,.1,.13,world.timber);
+    s.box(0,1.06,rail-.06,4.58,.012,.07,world.amber);
+    s.box(0,3.28,.7,4.8,.23,5.98,world.darkWood);
+    for(const z of [-1,.8,2.6])s.box(0,3.15,z,3.95,.055,.105,"#ffe2ab",0,world.lamp);
+    s.box(0,1.79,rear+.07,4.39,2.31,.16,world.timber);
+    s.box(0,1.79,rear+.17,4.27,2.19,.07,world.iron);
+    const poster=world.texture(1536,768,ctx=>{
+      const sky=ctx.createLinearGradient(0,0,1050,680);
+      sky.addColorStop(0,"#409987");sky.addColorStop(1,"#102d30");
+      ctx.fillStyle=sky;ctx.fillRect(0,0,1536,768);
+      ctx.fillStyle="#ffca73";ctx.beginPath();ctx.arc(329,341,221,0,world.TAU);ctx.fill();
+      const shape=(path,color)=>{ctx.fillStyle=color;ctx.fill(new Path2D(path));};
+      shape("M0 375L94 418L208 335L349 471L489 393L635 532L821 600L0 688Z","#417c6c");
+      shape("M0 480Q180 408 397 528T786 633L1100 768H0Z","#24584d");
+      shape("M0 512Q113 514 212 453C264 411 323 412 364 418C408 419 376 222 435 147Q451 120 482 128L522 152Q536 175 497 171L463 172C418 277 508 397 444 501L452 626L468 643H409L398 530L377 634H335L356 523Q318 533 284 521L260 601L277 629H219L217 537L178 633H126L181 497Q92 537 0 522Z","#102d30");
+      shape("M0 621Q267 568 575 647T1536 632V768H0Z","#102d30");
+      ctx.fillStyle="#ffcf84";ctx.font="bold 33px Segoe UI";ctx.fillText("BEACH BASE    /    INTERACTIVE EXHIBIT",664,184,788);
+      ctx.fillRect(667,221,89,7);
+      ctx.fillStyle="#fff3d7";ctx.font="800 147px Segoe UI";
+      ctx.fillText("Dinosaur",654,389);ctx.fillText("Studio",654,530);
+      ctx.fillStyle="#b8e9d4";ctx.font="500 42px Segoe UI";ctx.fillText("Choose an animal and look around.",664,685,797);
+    });
+    const screen=new world.T.Mesh(world.solidGeo.plane,new world.T.MeshBasicMaterial({map:poster}));
+    screen.position.set(...s.at(0,1.79,rear+.21));screen.rotation.y=yaw;
+    screen.scale.set(4.16,2.08,1);world.layer.add(screen);
+  }
   function bench(x, z, az) {
     const s = world.localSite(x, z, az);
     for (const a of [-.81, .81]) for (const c of [-.22, .22]) s.box(a, .23, c, .1, .46, .1, world.iron);
@@ -10,11 +64,9 @@ window.DinoIsland.createVisitorCentre = function (world) {
   }
 
   function lodge() {
-    const s = world.localSite(-29, 44, 1.16, 1.52);
-    const facade = 3.55;
+    const s = world.localSite(centerX, centerZ, yaw, 1.52);
     s.box(0, .15, 0, 19.6, .43, 9.7, world.concrete, 0, world.rough);
-    s.box(0, 1.65, -1, 17.5, 3.15, 6.8, "#9d9681", 0, world.rough);
-    s.block(0, -.7, 17.8, 8.35, 0, 5.8);
+    exhibit(s);
     const windowReflection = world.texture(768, 256, (ctx, w, h) => {
       const sky = ctx.createLinearGradient(0, 0, 0, h), rng = world.random(735);
       sky.addColorStop(0, "#90b0ad"); sky.addColorStop(.49, "#c1c8b2"); sky.addColorStop(1, "#506c62");
@@ -45,6 +97,10 @@ window.DinoIsland.createVisitorCentre = function (world) {
     for (let i = 0; i < 11; i++) {
       const a = -8.0 + i * 1.6;
       const cap = 3.92 + (1 - Math.abs((a + 1.2) / 11)) * 2.5;
+      if(Math.abs(a)<halfWidth){
+        s.box(a,(cap+3.18)/2,facade,1.58,cap-3.18,.18,glass[i%5],0,glazing);
+        continue;
+      }
       s.box(a, (cap + .89) / 2, facade, 1.55, cap - .89, .18, glass[i % 5], 0, glazing);
       s.box(a - .78, (cap + .32) / 2, facade + .11, .105, cap - .29, .14, world.iron);
       s.box(a, 2.49, facade + .11, 1.57, .105, .15, world.iron);
@@ -71,7 +127,7 @@ window.DinoIsland.createVisitorCentre = function (world) {
       const p = s.at(a, 0, 5.5); world.circle(p[0], p[2], .22, 1.52, 7.0);
     }
     s.box(0, 3.55, 5.53, 9.1, 1.37, .20, world.iron);
-    s.sign(0, 3.55, 5.66, 8.9, 1.23, "VISITOR CENTER", "FIELD GALLERY  /  BEACH BASE", {logo: true});
+    s.sign(0, 3.55, 5.66, 8.9, 1.23, "VISITOR CENTER", "DINOSAUR STUDIO  /  WALK INSIDE", {logo: true});
     for (const a of [-8.3, 7.8]) {
       const p = s.at(a, 0, 8.1), py = world.ground(p[0], p[2]);
       world.rod([p[0], py, p[2]], [p[0], py + 5.9, p[2]], .075, world.iron);
@@ -110,5 +166,5 @@ window.DinoIsland.createVisitorCentre = function (world) {
       item.head.scale.y = count ? 1.38 : 1;
     }
   }
-  return {lodge, relay, setRelayPower};
+  return {lodge, relay, setRelayPower, inStudioGallery};
 };

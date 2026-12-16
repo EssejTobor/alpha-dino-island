@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.16.0"
+version: "0.16.1"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-15 10:03 PM EST
+updated: 2026-12-15 10:12 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -88,7 +88,9 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 
 **Scoring:** a correct answer for a meat-eater earns 100 points and freezes it for five seconds. A wrong answer lets it take one bite before it runs away. A correct answer for a hurt plant-eater earns 50 points and gives back half a heart. Five correct letters in a row bring a surprise visitor.
 
-**The A–Z machine:** at the visitor center, right-click the **A–Z** machine for a letter-matching game.
+**Dinosaur Studio** is inside the Visitor Center. From the starting beach, turn left toward the glass building and walk through the lit doorway. Press **E** or click **Open Dinosaur Studio**. Your island pauses while the exhibit opens in another tab. Switch back to the island and choose **Resume** to keep exploring.
+
+**The A–Z machine** near Beach Base offers a separate letter-matching game. Right-click the machine to play.
 
 **Flying the helicopter:** walk to the red-and-white helicopter on the beach and choose **Board helicopter**. Hold **Space** to go up, **Shift + Space** to go down, and the left mouse button to fly forward. Press **L** to land.
 
@@ -118,7 +120,7 @@ The editor remembers the seed, selected layout and one named trial in this brows
 
 ## Inspect animals in Dinosaur Studio
 
-In a development checkout, open [Dinosaur Studio](agents-workshop/tools/dinosaur-studio.html) offline. Choose a species, drag to orbit and scroll to zoom. Choose **Live pair** to compare two animals or two poses, or **Compare** to pin a still frame. **Capture** saves the view. The [review guide](agents-workshop/notes/animal-review.md#how-to-review) explains the priority group, model controls and limits of a studio view. The workshop stays outside family play and saved worlds.
+The Visitor Center opens the same [Dinosaur Studio](agents-workshop/tools/dinosaur-studio.html) you can open directly offline. Choose a species, drag to orbit and scroll to zoom. Choose **Live pair** to compare two animals or two poses, or **Compare** to pin a still frame. **Capture** saves an image. Studio shows the full library, including surprises, and leaves your notebook and saved worlds alone. The [review guide](agents-workshop/notes/animal-review.md#how-to-review) explains the model controls.
 
 ## How the repository is organized
 
@@ -171,7 +173,7 @@ alpha-dino-island/
 │   │   │   │             builds itself, and sets the character of its surroundings.
 │   │   │   ├── camp/            Where every outing starts and ends. Calm: no animals live here.
 │   │   │   ├── helipad/         The helicopter pad; the view from it through the gate stays open.
-│   │   │   ├── visitor-centre/  The visitor centre and its A–Z machine.
+│   │   │   ├── visitor-centre/  Visitor Center gallery, Dinosaur Studio entrance and A–Z machines.
 │   │   │   ├── dock/            Where the submarine is boarded and returned.
 │   │   │   ├── trails/          Walking trails, signs and boardwalks.
 │   │   │   ├── tidegate-bridge/ Where walkers cross the waterway.

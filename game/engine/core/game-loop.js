@@ -23,6 +23,7 @@ window.DinoIsland.createGameLoop = function (game) {
       if(game.r.phase==="explore"){
         const hit=game.wildlife.target(game.camera);
         game.$("board").hidden=!game.pilot.canBoard(game.player);
+        game.$("open-studio").hidden=!game.park.inStudioGallery(game.player);
         const atBerth=game.dive.canBoard(game.player);
         game.$("board-sub").hidden=game.$("sub-berth-actions").hidden=!atBerth;
         if(atBerth && game.$("sub-hull").value!==game.dive.hull)game.$("sub-hull").value=game.dive.hull;

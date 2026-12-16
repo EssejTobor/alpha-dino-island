@@ -19,6 +19,11 @@ window.DinoIsland.createGameMenu = function (game) {
   }
 
   function connectMenus() {
+    // Let the browser follow the link while this tab stays at the exhibit.
+    game.$("open-studio").addEventListener("click",event=>{
+      if(game.r.phase!=="explore" || !game.park.inStudioGallery(game.player))event.preventDefault();
+      else pause();
+    });
     const actions={start:()=>game.start(true),skip:game.land,mute:game.soundToggle,"menu-sound":game.soundToggle,pause,"map-button":pause,resume,restart:async()=>{if(await game.leaveWorld()){game.worldId=null;game.start(false);}},
       replay:async()=>{if(await game.leaveWorld()){game.worldId=null;game.titleView();game.$("world-library").showModal();}},again:game.returnHome,hint:game.revealHint,ok:game.submit,continue:game.continueExploring,"leave-animal":game.continueExploring,"leave-relay":game.continueExploring};
     if(game.editorMode) actions.replay=()=>game.editor.show();

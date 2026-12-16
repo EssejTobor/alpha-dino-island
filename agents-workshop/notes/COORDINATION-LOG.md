@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.4.8"
+version: "0.5.0"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-15 10:03 PM EST
+updated: 2026-12-15 10:25 PM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -147,3 +147,5 @@ related: []
 - 2026-12-15 9:42 PM EST · The roadmap session owns the Part B expansion in plans/next.md. Keep decisions and six-stage progress in plans/now.md coordinated with it. Wildlife placement now uses population-sites.js and resident-placement.js with the ledger in resident-book.js. The opening can be empty.
 - 2026-12-15 9:56 PM EST · The user paused animal development to conserve usage. No additions. The [review record](animal-review.md) distinguishes the proposed 50, the 79 real guides and isolated studies. Keep supplied art active and include the species guides in portable copies. The notebook reads them on demand. Question cards and world work remain separate.
 - 2026-12-15 10:03 PM EST · The [six gameplay stages](../../plans/now.md#first-milestone--tune-a-world-and-play-it) are ready for family review. The roadmap session updated [Part B](../../plans/next.md#part-b--the-family-outing). The family game and editor share generation. The working copy includes local sql.js and its licence in the portable manifest alongside the notebook guides. Check a new outing on foot and from the helicopter separately. Leave the paused animal review to its owner. The user controls staging, commits and acceptance.
+- 2026-12-15 10:12 PM EST · The user authorized a direct link to the existing full Studio from inside the Visitor Center only. Keep the gallery and its collision bounds together in [visitor-centre.js](../../game/world/places/visitor-centre/visitor-centre.js). The game pauses normally. The [portable list](../tools/game-files.cjs) now includes just the five Studio runtime files from the workshop. Chrome and Edge passed offline entry, launch, resume, exit and a subsequent letter in both copies. Local evidence is in `agents-workshop/checks/visitor-studio/`. The animal pause remains in effect.
+- 2026-12-15 10:25 PM EST · [Wildlife review](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) covers the mathematical model and planning documents. Family feedback supersedes land biome weighting. No gameplay or Studio changes in this pass. The six-stage build is the comparison point.

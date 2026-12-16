@@ -1,25 +1,25 @@
 ---
 id: alpha-dino-island-plans-questions
-version: "0.6.2"
+version: "0.7.0"
 title: Questions
 type: plan
 summary: Playtest decisions for the procedural outing and later questions.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 10:03 PM EST
+updated: 2026-12-15 10:25 PM EST
 tags: [plan, questions, decisions, crowding, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold]
 ---
 
 # Questions
 
-The user reviewed the editor and chose the [six-stage outing](now.md#first-milestone--tune-a-world-and-play-it). The following decisions do not block that implementation.
+The user reviewed the editor and chose the [six-stage outing](now.md#first-milestone--tune-a-world-and-play-it). The first walk led to a [new wildlife review](now.md#more-dinosaurs-and-more-letters-on-the-same-walk).
 
 <a id="approve-the-first-outing"></a>
 <a id="review-the-editor"></a>
 ## Review the family walk
 
-- **Question:** Can the family enjoy a quiet arrival and still find enough chances to answer letters on the way inland? On a separate flight, is there enough wildlife to spot from above?
-- **What it blocks:** Acceptance of the [family outing](now.md#first-milestone--tune-a-world-and-play-it). The user found an early flight sparse. Recheck with the wider airborne view on a fresh seed 42 outing. Judge the gaps between playable discoveries on foot separately.
+- **Question:** Does roughly twice as many distinct dinosaurs over the same walk capture the desired change while keeping the opening quiet and the usual full turn at one or two? For the distance display, should the first measure be from the player to each animal, between two animals, or both?
+- **What it blocks:** The next gameplay change and acceptance of the [family outing](now.md#more-dinosaurs-and-more-letters-on-the-same-walk). Removing land biome preferences is settled. The distribution method and distance display still need review.
 
 ## Choose the priority animals
 

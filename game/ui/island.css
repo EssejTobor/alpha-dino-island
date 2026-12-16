@@ -23,6 +23,11 @@ body[data-phase=paused] #shade,body[data-phase=over] #shade{background:rgba(7,22
 .glass{padding:11px 15px;gap:17px;font-weight:600}
 #sub-berth-actions{white-space:nowrap}#sub-hull{color:#ffe8bd;background:#1d302e;font:inherit;cursor:pointer}#sub-berth-actions button{height:100%}
 .helicopter-action{position:fixed;left:50%;bottom:clamp(76px,13vh,124px);transform:translateX(-50%);color:#ffe8bd}
+#open-studio{position:fixed;left:50%;bottom:clamp(80px,13vh,124px);transform:translateX(-50%);text-decoration:none;white-space:nowrap;gap:14px;box-shadow:0 4px 18px #071e1880}
+#open-studio kbd{font-size:16px;color:inherit;border-color:#65421385;padding:5px 8px}
+#open-studio small{display:block;margin-top:2px;font-size:12px;font-weight:500}
+#open-studio svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+#open-studio:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}
 #flight-instruments,#dive-instruments{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:94vw;min-width:min(340px,94vw);background:#142b24ec;border:1px solid #afba9b99;border-radius:5px;color:#f2f2db}
 #dive-instruments{top:clamp(62px,9vh,94px);bottom:auto}
 @media(max-width:620px){#dive-instruments .pilot-guide{max-width:90vw;text-wrap:balance}}

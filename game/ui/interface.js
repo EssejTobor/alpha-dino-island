@@ -36,6 +36,7 @@
       el("field-home").hidden=name!=="explore" && name!=="piloting" && name!=="submarine";
       el("sub-berth-actions").hidden=true;el("board-sub").hidden=true;el("dive-instruments").hidden=name!=="submarine";
       el("board").hidden=true;el("flight-instruments").hidden=name!=="piloting";
+      el("open-studio").hidden=true;
       const display={title:["title","title-foot"],arrival:["flight"],submarine:["field"],explore:["field"],frame:["field"],question:["field","encounter"],result:["field","result"],relay:["relay"],paused:["menu"],over:["over"]};
       for(const id of panels) el(id).hidden=!(display[name]||[]).includes(id);
       el("answer-control").hidden=!(name==="question"||name==="relay");
