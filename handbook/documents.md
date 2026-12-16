@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-documents
-version: "0.7.0"
+version: "0.7.1"
 title: Documents
 type: standard
 summary: "Where guidance belongs, how to write folder standards and how to maintain document identity."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-16 12:12 AM EST
+updated: 2026-12-16 12:02 PM EST
 tags: [handbook, documentation, metadata, naming, versions, standards]
 related: [alpha-dino-island-handbook-writing, alpha-dino-island-handbook-verification]
 ---
@@ -17,6 +17,8 @@ Begin with the [reader’s question](knowledge.md#where-knowledge-belongs). Upda
 ## Metadata
 
 Every Markdown document starts with this header. The two instruction files are exceptions. Agents read `AGENTS.md` directly, and `CLAUDE.md` loads it with `@AGENTS.md`. Both keep their shorter headers.
+
+The [GitHub welcome page](../.github/README.md) wraps its complete header in an HTML comment so families see the game first. Read the YAML inside that comment when checking its revision. The [root README](../README.md) keeps its opening YAML for workspace discovery and owns the detailed instructions. Link to those steps from the welcome page so a change to the controls needs only one explanation.
 
 ```yaml
 ---
