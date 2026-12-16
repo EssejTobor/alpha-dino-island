@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-next
-version: "0.10.0"
+version: "0.11.1"
 title: Alpha Dino Island development roadmap
 type: plan
 summary: Six stages for a quiet arrival, varied wildlife and lasting worlds, followed by the longer-term game roadmap.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-16 12:02 AM EST
+updated: 2026-12-16 12:43 AM EST
 tags: [plan, next, roadmap, editor, wildlife, models, letters, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-questions]
 ---
@@ -16,7 +16,28 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 
 **Where we are.** [0.11.0](../CHANGELOG.md#0110--2026-12-08) is the last accepted build. Part A supplied the [editor](now.md#world-generation-editor-first). The user authorized all six stages of Part B. [Now](now.md#first-milestone--tune-a-world-and-play-it) tracks progress and evidence.
 
-**Next review.** [Choose which change to try first](questions.md#review-the-family-walk). Moving animals could make exploration more varied. Optional identification could let a child start a letter question with an animal they already like. The [simulation](../agents-workshop/notes/wildlife-design.md) favours trying identification first for more chances to answer. Neither change needs to wait for the [artwork](animal-development.md).
+**December 16 direction.** Jesse chose [more varied wildlife](now.md#more-dinosaurs-and-more-letters-on-the-same-walk) first. Optional identification stays deferred.
+
+## December 16 playtest requests
+
+Jesse asked to capture these for later. The order is open.
+
+### Return to the helicopter and jump
+
+- **H** — After landing somewhere and exploring on foot, press H to return automatically to the helicopter where it landed.
+- **Space** — Jump while moving on foot. Jesse wants to be able to run up to a rock that blocks the way and jump over it.
+
+### Recognize dinosaurs by looking at them
+
+Jesse found that healthy herbivores were easy to overlook. When the family cannot click on one, the child has no obvious way to learn its name or tell whether it is harmless.
+
+When the player looks at a visible dinosaur within range, show its name on the heads-up display (HUD) without requiring a click. Start with Jesse’s suggested **50 m** and test readability. Show the distance from the player to the animal in metres. The child should be able to tell whether the animal might chase or bite them.
+
+- **Herbivores** — Show the name with “Herbivore, harmless.” Include healthy animals.
+- **Carnivores** — Show the name and make the label red to signal danger.
+- **Healing** — Jesse also wanted healing back or a clearer way to recognize an animal that needs help. The playtest left open whether healing was unavailable or the family missed the opportunity.
+
+Seeing a name is separate from the proposed [letter question for healthy animals](#keep-letters-easy-to-discover).
 
 ## Part B — The family outing
 
@@ -39,7 +60,7 @@ The release work below remains planned. The order of later milestones is a recom
 | 2 · [Animals in motion](#improve-movement-across-the-roster) | Extend convincing movement and readable poses across the existing roster. | The child can distinguish a grazer, a threat and an animal needing help without a label. |
 | 3 · [Exploration](#give-each-environment-a-different-pace) | Expand the editor and the variety of terrain, cover and distant sightings. | A herd spotted from the air is still there after landing. Forest and meadow walks feel different. |
 | 4 · [Letter play](#keep-letters-easy-to-discover) | Check how often children get to answer and which letters they can find. | Every initial has a playable example. Address long gaps found on family walks. |
-| 5 · [Artwork](#a-real-model-for-every-dinosaur) and [Quetzalcoatlus](#add-quetzalcoatlus) | Replace stand-ins as models arrive, then introduce Quetzalcoatlus once its movement and habitat are settled. | Each new model passes the movement review and can be found in a repeatable world. |
+| 5 · [Artwork](#a-real-model-for-every-dinosaur) and [Quetzalcoatlus](#add-quetzalcoatlus) | Replace stand-ins as models arrive and preserve the coastal flight. | Each new model passes the movement review and can be found in a repeatable world. |
 | Later · [Variety](#extend-the-roster-when-the-existing-animals-play-well) and [simulation](#explore-a-deeper-simulation-later) | Consider more species, coordinated herds and territorial hunters. | Adopt only the additions that make repeat outings more fun. |
 
 **How to use this plan.** The current milestone and release checks live in [now.md](now.md). The sections below describe later work in recommended order. The model replacement goal and Quetzalcoatlus are agreed. About 100 residents including swimmers is a planning target after quality improves. Deeper simulation remains an option. [Paused work](on-hold.md) stays paused. Revisit the order after each family playtest.
@@ -60,9 +81,9 @@ The release work below remains planned. The order of later milestones is a recom
 
 ## Keep letters easy to discover
 
-- **What:** Check encounter variety, notebook discovery and all 26 initials in `game/gameplay/` and `game/ui/`. The proposed trial would let a child identify a healthy animal without changing its condition. Compare the same walks with and without this option before combining it with a new layout.
+- **What:** Check encounter variety, notebook discovery and all 26 initials in `game/gameplay/` and `game/ui/`. Keep the current letter rules while checking discovery.
 - **Why:** The current roster covers the alphabet on land. A visible healthy grazer currently offers no letter question. Counting sightings alone can hide long gaps between chances to play.
-- **Blocked by a question:** Only the new interaction needs [a decision on healthy animals](questions.md#letters-for-healthy-animals).
+- **Deferred.** If optional Identify returns, consider whether a first correct identification counts toward the streak and how saves prevent repeated credit. [Earlier proposal](../agents-workshop/notes/wildlife-simulation.md#proposed-family-interaction)
 - **Done when:** Record a reachable encounter for each initial, compare time between playable questions on ordinary routes and check that pronunciation, streaks, rewards and the notebook reflect the agreed interactions.
 
 ## A real model for every dinosaur
@@ -73,10 +94,7 @@ The release work below remains planned. The order of later milestones is a recom
 
 ## Add Quetzalcoatlus
 
-- **What:** Quetzalcoatlus joins the island, in a new species folder `game/world/wildlife/species/quetzalcoatlus/` copied from `_template/`. The user supplies the model.
-- **Why:** the user asked for it.
-- **Blocked by a question:** how it moves (flying, walking on the ground, or both) and where it lives are agreed with the user first. Flying would be a new habit no animal in the game has. See [the movement and habitat question](questions.md#how-does-quetzalcoatlus-move-and-where-does-it-live).
-- **Done when:** Quetzalcoatlus appears in the biomes its folder lists, its question card shows its name, how to say it and the letter Q, and its credit is in `CREDITS.md`.
+The [animal development work](animal-development.md) added coastal flight and Studio viewing. Keep the flight separate from land and water placement. Family acceptance remains open.
 
 ## Extend the roster when the existing animals play well
 
@@ -88,4 +106,4 @@ The release work below remains planned. The order of later milestones is a recom
 
 - **What:** Future option for `game/world/wildlife/`. Use persistent membership and home ranges for shared grazing, travelling, protecting an injured member and regrouping. Try territory, hunger and hunting decisions separately. Consider migration and population changes only after simpler behaviours work.
 - **Why:** These behaviours could sustain longer exploration. Children can enjoy the game sooner with expressive movement and simple predictable encounters.
-- **Done when:** Compare each behaviour on the same routes with it enabled and disabled. Keep it only if it adds recognizable activity while preserving family pacing, safe places and resident continuity after saving. [Death and world extent](questions.md#later-simulation-choices) remain undecided.
+- **Done when:** Compare each behaviour on the same routes with it enabled and disabled. Keep it only if it adds recognizable activity while preserving family pacing, safe places and resident continuity after saving. If this work resumes, consider whether fallen animals always remain rescuable or can die permanently.

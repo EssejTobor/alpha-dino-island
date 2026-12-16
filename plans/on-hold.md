@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-on-hold
-version: "0.2.2"
+version: "0.2.3"
 title: On hold
 type: plan
 summary: "Paused work and the reasons recorded for it."
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 7:55 PM EST
+updated: 2026-12-16 12:43 AM EST
 tags: [plan, on-hold, water-play, stage-5, species]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-questions]
 ---
@@ -21,7 +21,7 @@ Work the user has paused. None of it is built until the user takes it off hold. 
 
 ## Stage 5: the full open world
 
-- **What:** travel far enough to shift the local rendering origin while the seed, resident IDs, vehicles and saved positions stay stable. Page changed regions from disk, keep nearby terrain and animals bounded in memory, and retain the last valid checkpoint through migration. Check earlier worlds, distant crossings in both directions, and an ordinary family walk, flight and dive from the beach to the lake and home. Carry the saved world to a second physical computer and measure the trip on lower-powered hardware. Before resuming, settle [the extent of the world](questions.md#later-simulation-choices). The active-animal budget will depend on the [crowding redesign](now.md#animals-no-longer-crowd-the-player).
+- **What:** travel far enough to shift the local rendering origin while the seed, resident IDs, vehicles and saved positions stay stable. Page changed regions from disk, keep nearby terrain and animals bounded in memory, and retain the last valid checkpoint through migration. Check earlier worlds, distant crossings in both directions, and an ordinary family walk, flight and dive from the beach to the lake and home. Carry the saved world to a second physical computer and measure the trip on lower-powered hardware. When this work resumes, decide whether the island ends at a coastline or exploration can continue into new regions indefinitely. The active-animal budget will depend on the [crowding redesign](now.md#animals-no-longer-crowd-the-player).
 - **Why it is paused:** The original reason was not recorded.
 
 ## The 150-species push
