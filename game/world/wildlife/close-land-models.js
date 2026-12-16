@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const I=window.DinoIsland,previous=I.makeCreature;
-  const keys=new Set(["anky","baryonyx","brachio","carno","gallimimus","iguanodon","indoraptor","pachycephalosaurus","raptor","rex","stego","styracosaurus","titanosaurus","trike"]);
+  const keys=new Set(["anky","baryonyx","brachio","carno","gallimimus","iguanodon","indoraptor","pachycephalosaurus","raptor","rex","spino","stego","styracosaurus","titanosaurus","trike"]);
   const pending=new Map(),library=new Map();
   I.registerLandArt=(key,data)=>{library.set(key,{data,users:0,lastUse:performance.now(),resources:null});};
   function request(key){
@@ -38,7 +38,7 @@
       t.wrapS=t.wrapT=T.RepeatWrapping;return t;
     });
     const materials=d.mats.map(m=>new T.MeshStandardMaterial({
-      color:new T.Color().fromArray(m.color),map:maps[m.map]||null,roughness:.83,metalness:0,side:T.DoubleSide
+      color:new T.Color().fromArray(m.color),map:maps[m.map]||null,roughness:m.roughness??.83,metalness:0,side:T.DoubleSide
     }));
     asset.resources={g,maps,materials};asset.source=d.file;asset.data=null;
     return asset.resources;
@@ -86,7 +86,7 @@
     previous(T,key,variant):supplied(T,key,variant);
   I.makeArchiveStudy=supplied;
   function supplied(T,key,variant){
-    const model=previous(T,key,variant),spec=I.species[key];
+    const model=key==="spino"?I.createSpino(T,resources):previous(T,key,variant),spec=I.species[key];
     const profile=I.originalBuilds[key]||I.landDesigns[key];
     if(spec?.predator&&(profile?.display||profile?.attention)&&model?.mesh?.skeleton)settle(model);
     if(!keys.has(key))return model;

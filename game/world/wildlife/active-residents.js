@@ -38,6 +38,7 @@ window.DinoIsland.createActiveResidents = function (wildlife) {
       speed:0,tick:0,nextThink:time+1+variant*2,until:0,goal:null,prey:null,wounds:r.wounds,
       animPhase:variant*6.28,attack:null,facing:null,retreatFrom:null,turnSpeed:0,meal:false,detourTime:0,
       braceUntil:0,nextBrace:0};
+    if(a.key==="spino")a.shore=wildlife.I.createSpinoShore(wildlife,a);
     if(spec.aquatic)wildlife.I.wakeSwimmer(wildlife.park,a);
     a.distant=!spec.aquatic && !wildlife.I.residentRange(r,player).moving;
     if(!spec.aquatic && !a.distant)wildlife.I.beginEncounter(wildlife,a,time);

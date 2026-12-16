@@ -113,9 +113,9 @@
       const label=g?.classification|| (spec.visitor?"Reward visitor":spec.fictional?"Fictional resident":spec.classification);
       $("name").textContent=spec.name;$("className").textContent=label;
       $("say").textContent=g?.pronunciation||"";
-      const check={trike:"Watch tail clearance as the hind legs straighten.",brachio:"Check support at speed and neck sway.",
+      const check={spino:"Try River crossing to watch the feet tuck and the tail take over.",trike:"Watch tail clearance as the hind legs straighten.",brachio:"Check support at speed and neck sway.",
         rex:"Inspect toe release and jaw alignment.",raptor:"Check foot lift during quick changes of direction.",
-        styracosaurus:"Inspect knee flexion on the recovery step.",spino:"Check sail flex and tail balance on turns.",
+        styracosaurus:"Inspect knee flexion on the recovery step.",
         allosaurus:"Use slow walking as the reference for foot contact.",plesiosaurus:"Compare flipper timing with the earlier study."};
       $("review").textContent=spec.aerial?"Watch the wings fold on the upstroke and extend into a glide.":(spec.visitor?"Visit study":spec.fictional?"Fictional resident":priority(key,spec)?"In review":"Further work pending")+" · "+
         (check[key]||(spec.visitor?"Preview the gesture in place. Check distance and timing in play.":spec.aquatic?"Inspect banking and propulsion at both speeds.":
@@ -147,6 +147,7 @@
       if(spec.visitor)return [["still","Reference pose"],["visit","Visit"]];
       if(spec.aquatic)return [["swim","Swim"],["idle","Drift"],...(spec.predator?[["retreat","Retreat"],["stunned","Stunned"],["bite","Bite"]]:[])];
       const common=[["idle","Idle"],["calm","Relaxed"],["wander","Walk"],["alert","Alert"]];
+      if(key==="spino")common.push(["wade","Wade"],["swim","Swim"],["cross","River crossing"]);
       return common.concat(spec.predator?[["stalk","Stalk"],["chase","Run"],["warn","Warning"],["strike","Strike"],["recover","Recover"],["feed","Feed"],["bite","Bite"],["stunned","Stunned"],["retreat","Retreat"]]:
         [["graze","Graze"],["defend","Brace"],["flee","Flee"],["flinch","Flinch"],["hurt","Hurt → flee"],["down","Fallen"],["rescue","Rescue"]]);
     }

@@ -137,7 +137,29 @@ window.createStudioStage=function(canvas) {
     }
     if(helper)helper.visible=options.bones;
   }
+  // A translucent surface lets families see both the sail and the kick.
+  let water;
+  function showWater(depth,t){
+    if(!water&&depth>0){
+      const sheet=document.createElement("canvas");sheet.width=sheet.height=512;
+      const c=sheet.getContext("2d"),wash=c.createRadialGradient(256,256,0,256,256,256);
+      wash.addColorStop(0,"#57c7cf99");wash.addColorStop(.72,"#218e9db0");wash.addColorStop(1,"#379caa00");
+      c.fillStyle=wash;c.fillRect(0,0,512,512);
+      c.strokeStyle="#ccf9ff70";
+      for(let n=0;n<65;n++){
+        const x=256+165*Math.cos(n*4.1)*Math.sqrt(n/65),y=256+175*Math.sin(n*4.1)*Math.sqrt(n/65);
+        c.beginPath();c.ellipse(x,y,4+n%10,1,0,0,Math.PI);c.stroke();
+      }
+      const map=new T.CanvasTexture(sheet);map.colorSpace=T.SRGBColorSpace;
+      water=new T.Mesh(new T.PlaneGeometry(16,24),new T.MeshBasicMaterial({map,transparent:true,side:T.DoubleSide,depthWrite:false}));
+      water.rotation.x=-Math.PI/2;scene.add(water);
+    }
+    if(!water)return;
+    water.visible=depth>0;
+    water.position.set(.05*Math.sin(t),depth*model.group.scale.x,.16*Math.cos(t*1.5));
+  }
   function release(){
+    if(water)water.visible=false;
     if(helper){scene.remove(helper);helper.dispose();helper=null;}
     if(!model)return;
     // The local art loader can return a shared material on the next selection.
@@ -303,6 +325,15 @@ window.createStudioStage=function(canvas) {
     toggle(k,v){options[k]=v;display();},
     pose(t,v,state,phase){
       if(!model)return;
+      if(key==="spino"){
+        const {draft,cruise}=I.spinoWater;
+        const progress=Math.min(1,Math.max(0,.55-.78*Math.cos(t*Math.PI/4)));
+        const depth=state==="swim"?draft:state==="wade"?draft*.43:state==="cross"?draft*progress:0;
+        const swim=I.spinoWater.blend(depth);
+        model.setWater(depth,swim);showWater(depth,t);
+        if(["swim","wade","cross"].includes(state))v=spec.walkSpeed+(cruise-spec.walkSpeed)*swim;
+        trace.visible=options.contact&&!swim;
+      }
       // Give the island foot solver real forward travel on a level path.
       // Only the display is recentered, after the planted feet are solved.
       if(model.setGroundSampler){

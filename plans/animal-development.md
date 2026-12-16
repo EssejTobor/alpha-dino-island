@@ -1,17 +1,29 @@
 ---
 id: alpha-dino-island-plans-animal-development
-version: "0.2.0"
+version: "0.3.0"
 title: Animal development
 type: plan
 summary: Improve the chosen 50 while preserving offline play and the family’s preferred artwork.
 created: 2026-12-15 11:34 PM EST
-updated: 2026-12-16 12:17 AM EST
+updated: 2026-12-16 12:54 PM EST
 related: [alpha-dino-island-plans-now]
 ---
 
 # Animal development
 
 The child should recognize the animal by its silhouette, see it look around and feel its weight as it moves. Jesse chose the 50 below on December 15. He kept Qianzhousaurus and approved Quetzalcoatlus as number 51 in the wild and in Studio. Preserve the visitor’s reward sequence and the existing land and water encounters.
+
+## Spinosaurus on land and in water
+
+On December 16 Jesse chose Spinosaurus alone for a new visual and behavior pass. He wants recognizable, detailed animals in actual play. The earlier scores below describe an earlier build and cannot establish visual parity with the preferred supplied animals.
+
+Use the [water sculpt](../CREDITS.md) at both distances. Its original pose had a curled tail and asymmetric limbs. The [packer](../agents-workshop/tools/pack-spinosaurus.cjs) fits the art to a shared standing pose. Rebuild only from `spinosaurus Water.glb` in the model archive with Node, meshoptimizer 0.24.0 and ffmpeg. Monster’s separate download is marked CC BY-NC-ND and contributed no art. Players need only the local game files.
+
+The [shoreline controller](../game/world/wildlife/species/spinosaurus/shore.js) keeps the same land slot and home. It chooses a crossing or an out-and-back swim when water is nearby. Check the whole animal on a slope. Following the height under the hips alone let the chest cut through a steep bank. The current rig samples the footprint, lifts the chest and draws the claws back. The field guide keeps the scientific uncertainty about swimming separate from these play choices.
+
+**December 16 verification.** In offline Chrome on seed 42, an isolated Spinosaurus starting 13 m west of the channel at z = −6 crossed water 9.33 m deep and reached the opposite bank. A midstream resident save restored the same ID, position and swimming posture. Both targeting directions, stun, retreat, pursuit of a wader and the ocean boundary passed. Studio loaded six textures, 27 joints and 98,452 close or 17,180 distant triangles. The portable list includes both models.
+
+Local evidence is in `agents-workshop/checks/spino-crossing/`. See `final.cjs`, `checkstudio.cjs` and `final440.jpg`. The steep exit still showed one sampled forelimb point roughly 21 cm inside the slope. Recheck that bank if refining claw contact. This check covered one channel and a controlled resident, without changing spawn frequency. Jesse can judge the appearance in Studio and the wild.
 
 ## Working order
 

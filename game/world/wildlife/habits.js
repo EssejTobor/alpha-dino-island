@@ -1,6 +1,7 @@
 window.DinoIsland.createHabits = function (wildlife) {
   "use strict";
   function roam(a,time) {
+    if(a.shore?.roam(time))return;
     if(wildlife.random()<.52) {
       a.state=a.spec.predator?"idle":"graze";a.goal=null;
     } else {

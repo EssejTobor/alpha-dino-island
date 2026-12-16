@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.15.1"
+version: "0.15.2"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 12:17 PM EST
+updated: 2026-12-16 12:54 PM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,12 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Spinosaurus crosses inland water — 2026-12-16
+
+Spinosaurus now uses [Julian Johnson-Mortimer’s artwork](CREDITS.md) up close and at a distance. The same resident walks, wades, swims and climbs ashore. Find Wade, Swim and River crossing in Dinosaur Studio. Population settings and the S question stay the same.
+
+Offline Chrome checks covered a crossing, a midstream save and reload, targeting above and below water, a stun and retreat, and pursuit of a wading player. See the [animal plan](plans/animal-development.md#spinosaurus-on-land-and-in-water) for the remaining steep-bank limit.
 
 ## A first look at the island — 2026-12-16
 

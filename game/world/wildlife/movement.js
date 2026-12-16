@@ -2,6 +2,7 @@ window.DinoIsland.createMovement = function (wildlife) {
   "use strict";
   function canStep(a,yaw,distance) {
     const x=a.position.x+Math.sin(yaw)*distance,z=a.position.z+Math.cos(yaw)*distance;
+    if(a.shore)return a.shore.step(x,z);
     return wildlife.park.walkable(x,z,wildlife.radius(a)) && !(a.spec.predator && wildlife.park.isSafe(x,z));
   }
 
@@ -67,7 +68,13 @@ window.DinoIsland.createMovement = function (wildlife) {
     let desired=a.facing;
     if(a.goal){
       const dx=a.goal.x-a.position.x,dz=a.goal.z-a.position.z,d=Math.hypot(dx,dz);
-      if(d<.65){a.goal=null; if(a.state==="wander") a.state=a.spec.predator?"idle":"graze";}
+      if(d<.65){
+        a.goal=null;
+        if(a.state==="wander"){
+          a.state=a.spec.predator?"idle":"graze";
+          if(a.shore?.depth)a.nextThink=0;
+        }
+      }
       else {
         desired=passingHeading(a,Math.atan2(dx,dz));
         a.detourTime-=dt;
@@ -79,7 +86,8 @@ window.DinoIsland.createMovement = function (wildlife) {
           }
         }
         const fast=a.state==="chase"||a.state==="flee"||a.state==="retreat"||a.state==="warn";
-        speed=(fast?a.spec.runSpeed:a.spec.walkSpeed)*a.temper*Math.max(0,Math.cos(wildlife.turnDelta(desired-a.yaw)));
+        const walk=a.shore?a.spec.walkSpeed+(wildlife.I.spinoWater.cruise-a.spec.walkSpeed)*a.shore.swim:a.spec.walkSpeed;
+        speed=(fast?a.spec.runSpeed:walk)*a.temper*Math.max(0,Math.cos(wildlife.turnDelta(desired-a.yaw)));
       }
     }
     if(desired!==null){
@@ -92,14 +100,16 @@ window.DinoIsland.createMovement = function (wildlife) {
       else a.yaw=yaw;
     } else a.turnSpeed=0;
     a.speed+=(speed-a.speed)*Math.min(1,dt*5);
-    const advance=a.speed*dt;
+    if(a.shore)a.shore.speed=a.speed>0?a.speed*a.shore.pace(a.yaw):0;
+    const advance=(a.shore?.speed??a.speed)*dt;
     if(advance>.0005){
       const x=a.position.x+Math.sin(a.yaw)*advance,z=a.position.z+Math.cos(a.yaw)*advance;
       if(!closesOnPlayer(a,player,x,z,a.yaw) && hasBodyRoom(a,x,z) && canStep(a,a.yaw,advance)){
         a.position.set(x,wildlife.park.ground(x,z),z);
-      } else {a.speed=0;a.nextThink=0;}
+      } else {a.speed=0;if(a.shore)a.shore.speed=0;a.nextThink=0;}
     }
     a.group.rotation.y=a.yaw;
+    if(a.shore&&(advance>.0005||a.turnSpeed))a.shore.place();
   }
   return {locomote,playerContact};
 };
