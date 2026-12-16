@@ -2,6 +2,8 @@
   "use strict";
   const $=id=>document.getElementById(id);
   const icons={
+    clay:"M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2M12 2Q20 12 12 22M4 7Q12 12 20 7",
+    contact:"M3 20H21M8 3V10Q8 13 13 14L18 15V17H5L4 13L5 3M16 4V11M13 8L16 11L19 8",
     star:"M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8Z",pair:"M2 5H10V19H2ZM14 5H22V19H14Z",
     split:"M4 4H20V20H4ZM12 2V22M7 8L9 10M7 12L9 14M7 16L8 17",
     camera:"M3 7H7L9 4H15L17 7H21V20H3ZM16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13",
@@ -63,6 +65,8 @@
     let paired,partner,matched=false,featured=false;
     const showcase=new Set(("anky brachio carno diplodocus edmontosaurus falcarius gallimimus herrerasaurus iguanodon jobaria kentrosaurus lambeosaurus maiasaura nigersaurus oviraptor parasaurolophus qianzhousaurus rajasaurus stego rex utahraptor raptor wendiceratops xenoceratops yutyrannus zuul trike spino").split(" "));
     const speciesList=$("animals");
+    const extra=new Set(["therizinosaurus","apatosaurus","corythosaurus","dilophosaurus","deinonychus"]);
+    const priority=(id,s)=>!s.fictional&&(s.aquatic||showcase.has(id)||extra.has(id)||I.speciesArt[id]);
     $("total").textContent=entries.length;
     for(const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ")$("letter").add(new Option(letter,letter));
     function list(){
@@ -70,6 +74,8 @@
       speciesList.replaceChildren();
       for(const [id,s] of entries){
         if(featured&&!showcase.has(id))continue;
+        if($("scope").value==="priority"&&!priority(id,s))continue;
+        if($("scope").value==="archive"&&!I.speciesArt[id])continue;
         if(kind==="land"&&(s.aquatic||s.visitor)||kind==="water"&&!s.aquatic||letter&&letter!==s.letter||model&&model!==type(id,s))continue;
         const name=(s.name+" "+(I.fieldGuide?.[id]?.scientificName||"")).toLowerCase();
         if(!name.includes(query))continue;
@@ -83,7 +89,7 @@
       $("found").textContent=count===entries.length?Object.keys(I.species).length+" residents · 1 visitor":count+" of "+entries.length+" animals";
       if(!count){
         const reset=node("button","Clear filters");speciesList.append(node("p","No matches"),reset);
-        reset.onclick=()=>{featured=false;pressed($("showcase"),false);$("query").value=$("letter").value=$("art").value="";$("habitat").firstElementChild.click();};
+        reset.onclick=()=>{featured=false;pressed($("showcase"),false);$("scope").value=$("query").value=$("letter").value=$("art").value="";$("habitat").firstElementChild.click();};
       }
     }
     function info(){
@@ -91,6 +97,13 @@
       const label=g?.classification|| (spec.visitor?"Reward visitor":spec.fictional?"Fictional resident":spec.classification);
       $("name").textContent=spec.name;$("className").textContent=label;
       $("say").textContent=g?.pronunciation||"";
+      const check={trike:"Watch tail clearance as the hind legs straighten.",brachio:"Check support at speed and neck sway.",
+        rex:"Inspect toe release and jaw alignment.",raptor:"Check foot lift during quick changes of direction.",
+        styracosaurus:"Inspect knee flexion on the recovery step.",spino:"Check sail flex and tail balance on turns.",
+        allosaurus:"Use slow walking as the reference for foot contact.",plesiosaurus:"Compare flipper timing with the earlier study."};
+      $("review").textContent=(spec.visitor?"Visit study":spec.fictional?"Fictional resident":priority(key,spec)?"In review":"Further work pending")+" · "+
+        (check[key]||(spec.visitor?"Preview the gesture in place. Check distance and timing in play.":spec.aquatic?"Inspect banking and propulsion at both speeds.":
+          I.speciesArt[key]?"Check the close rig against the distant silhouette.":I.landDesigns[key]?.face?"Inspect the cheek, throat and shoulders in clay.":"Review anatomy and materials up close."));
       const head=node("div",null,"letter"),text=node("div");
       text.append(node("h2",spec.name),node("small",g?.pronunciation||label));
       head.append(node("b",spec.letter),text);panel.replaceChildren(head);
@@ -114,14 +127,14 @@
         [spec.aquatic?"Swim":"Walk"]:num(spec.walkSpeed,"m/s"),"Fast":num(spec.runSpeed,"m/s")});
     }
     function poses(){
-      if(spec.visitor)return [["still","Reference pose"]];
+      if(spec.visitor)return [["still","Reference pose"],["visit","Visit"]];
       if(spec.aquatic)return [["swim","Swim"],["idle","Drift"],...(spec.predator?[["retreat","Retreat"],["stunned","Stunned"],["bite","Bite"]]:[])];
       const common=[["idle","Idle"],["calm","Relaxed"],["wander","Walk"],["alert","Alert"]];
       return common.concat(spec.predator?[["stalk","Stalk"],["chase","Run"],["warn","Warning"],["strike","Strike"],["recover","Recover"],["feed","Feed"],["bite","Bite"],["stunned","Stunned"],["retreat","Retreat"]]:
         [["graze","Graze"],["defend","Brace"],["flee","Flee"],["flinch","Flinch"],["hurt","Hurt → flee"],["down","Fallen"],["rescue","Rescue"]]);
     }
     function play(value){
-      running=value&&!spec.visitor;
+      running=value&&state!=="still";
       icon($("play").firstElementChild,running?"pause":"play");$("play").setAttribute("aria-label",running?"Pause":"Play");
     }
     async function select(id){
@@ -129,7 +142,7 @@
       $("detail").querySelector('[value="candidate"]').hidden=!["rex","trike","raptor","brachio"].includes(id);
       $("detail").querySelector('[value="study"]').hidden=id!=="plesiosaurus";
       state=poses()[0][0];$("state").replaceChildren(...poses().map(([value,label])=>new Option(label,value)));
-      for(const id of ["variant","state","speed","seek","play","rewind","step"])$(id).disabled=!!spec.visitor;
+      $("variant").disabled=!!spec.visitor;$("contact").disabled=!!spec.aquatic;
       for(const btn of speciesList.children)btn.setAttribute("aria-current",String(btn.dataset.key===key));
       preset("angle");play(!spec.visitor);info();$("guide").scrollTop=0;
       await rebuild(0);
@@ -149,6 +162,11 @@
       const min=paired?.ready&&matched?Math.max(partner.framing,stage.framing):0;
       if(paired?.ready){partner.sync(stage);partner.draw(min);}
       stage.draw(min);
+      const y=stage.clearance,readout=$("clearance");readout.hidden=y==null;
+      if(y!=null){
+        readout.dataset.outside=String(y<-.015||y>.025);
+        readout.textContent="Lowest point "+(100*y).toFixed(1)+" cm · green −1.5 to 2.5 · red below";
+      }
     }
     function advance(t){
       while(t-time>1/60){time+=1/60;pose(time);}
@@ -168,7 +186,8 @@
         if(!m||serial!==ticket)return;
         const dist=x=>x.toFixed(2)+" m";
         fields($("measure"),{"Length":dist(m.length),"Height":dist(m.height),"Width":dist(m.width),
-          "Triangles":m.triangles.toLocaleString(),"Bones":m.bones,"Materials":m.materials,"Mesh buffers":(m.bytes/1048576).toFixed(2)+" MiB"});
+          "Triangles":m.triangles.toLocaleString(),"Bones":m.bones,"Materials":m.materials,"Mesh buffers":(m.bytes/1048576).toFixed(2)+" MiB",
+          "Texture maps":m.textures,"Model setup":Math.round(m.loadMs)+" ms","Source file":m.source});
         $("lodNote").textContent=detail==="candidate"?"Studio sculpt for review. Close shows the supplied island model.":m.adaptive?"Close and Distant use the island’s detail switch.":"The same model is used at all viewing distances.";
         $("detail").disabled=!m.adaptive&&key!=="plesiosaurus";
         $("detail").querySelector('[value="far"]').disabled=!m.adaptive;
@@ -185,7 +204,8 @@
         if(running)advance(time+Math.min(.1,(now-last)/1000)*Number($("speed").value));
         draw();if(!sample)sample=now;frames++;
         if(now-sample>=1000){
-          $("performance").textContent=Math.round(1000*frames/(now-sample))+" fps";
+          $("performance").textContent=Math.round(1000*frames/(now-sample))+" fps · "+((now-sample)/frames).toFixed(1)+" ms";
+          fields($("resources"),{"Renderer textures":stage.memory.textures,"Geometries":stage.memory.geometries});
           frames=0;sample=now;
         }
       }else{sample=now;frames=0;}
@@ -194,7 +214,7 @@
     $("showcase").onclick=()=>{
       featured=!featured;pressed($("showcase"),featured);list();speciesList.scrollTop=0;
     };
-    $("query").oninput=$("letter").onchange=$("art").onchange=()=>{list();speciesList.scrollTop=0;};
+    $("query").oninput=$("letter").onchange=$("scope").onchange=$("art").onchange=()=>{list();speciesList.scrollTop=0;};
     for(const btn of $("habitat").children)btn.onclick=()=>{kind=btn.dataset.kind;choose($("habitat"),"kind",kind);list();speciesList.scrollTop=0;};
     for(const btn of document.querySelectorAll("[data-panel]"))btn.onclick=()=>{
       const id=btn.dataset.panel;choose(btn.parentNode,"panel",id);
@@ -205,7 +225,7 @@
     $("closer").onclick=()=>stage.magnify(1.24);$("farther").onclick=()=>stage.magnify(1/1.24);
     $("fit").onclick=()=>preset("angle");
     $("light").onchange=()=>{stage.light($("light").value);partner?.light($("light").value);};
-    for(const name of ["grid","person","bones","wire","expand"])$(name).onclick=()=>{
+    for(const name of ["grid","person","bones","wire","clay","contact","expand"])$(name).onclick=()=>{
       if(active.has(name))active.delete(name);else active.add(name);
       const on=active.has(name);pressed($(name),on);
       if(name==="expand")document.body.classList.toggle("wide",on);
@@ -251,7 +271,7 @@
       try{
         partner ||= window.createStudioStage($("partner"));
         partner.light($("light").value);
-        for(const k of ["grid","person","bones","wire"])partner.toggle(k,active.has(k));
+        for(const k of ["grid","person","bones","wire","clay","contact"])partner.toggle(k,active.has(k));
         // Restart from the same initial pose and use identical time steps.
         await rebuild(time%cycle);
       }catch(e){if(paired===ref){endPair();$("notice").textContent=e.message;console.error(e);}}

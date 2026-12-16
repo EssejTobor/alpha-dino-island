@@ -101,6 +101,7 @@ window.studioSources = [
   "game/world/wildlife/skeletal-motion.js",
   "game/world/wildlife/hybrid-models.js",
   "game/world/wildlife/skinned-models.js",
+  "game/world/wildlife/species/godzilla/hug.js",
   "game/world/wildlife/species/mosasaurus/model.js",
   "game/world/wildlife/waterway-models.js",
   "game/world/wildlife/species/tylosaurus/model.js",

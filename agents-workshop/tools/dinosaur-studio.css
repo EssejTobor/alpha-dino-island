@@ -67,6 +67,11 @@ kbd {border:1px solid #38423e;min-width:18px;text-align:center;border-radius:4px
 .toolbar label i {margin-left:4px;color:var(--accent)}
 .toolbar button:hover {background:#313b36}
 .toolbar button[aria-pressed=true] {background:#393a2f;color:var(--accent)}
+#clearance {position:absolute;bottom:72px;left:15px;padding:7px 12px;border-radius:5px;background:#10221fdd;color:#b4f5cc;font:12px/1.5 Consolas,monospace;pointer-events:none}
+#clearance[data-outside=true]{color:#ffd197}
+#review {border-left:2px solid var(--accent);padding-left:12px}
+#scope {width:100%}
+@media(max-width:1080px){.toolbar button{width:25px}.toolbar{gap:2px;padding:0 5px}}
 #viewport {position:relative;overflow:hidden;min-height:0;isolation:isolate;background:#48534d;--cut:50%}
 canvas {display:block}
 #scene,#reference,#still {position:absolute;inset:0;width:100%;height:100%}

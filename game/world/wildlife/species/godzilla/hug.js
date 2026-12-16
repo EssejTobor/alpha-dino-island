@@ -16,24 +16,47 @@
       b.quaternion.copy(world.copy(j.inverse).multiply(axis).multiply(j.parent)).multiply(j.rest);
     }
     // Capture all rest frames before posing a parent. Rotations use the source model's Y-up, +Z-forward space.
-    for(const name of ["hip_l","hip_r","knee_l","knee_r","upperarm_l","upperarm_r","lowerarm_l","lowerarm_r","head","tail","tail_2"]){
+    const sides=[["l",1],["r",-1]];
+    for(const name of ["spine_0","spine_2","neck","neck_2","head","jaw","tail","tail_2","tail_5"])
       pose("bip_"+name,0,0,0);
-    }
-    return function(t,reach) {
-      const swing=Math.sin(t*11)*(1-reach);
-      for(const [suffix,sign] of [["l",1],["r",-1]]){
-        pose("bip_hip_"+suffix,-.36*sign*swing,0,0);
-        pose("bip_knee_"+suffix,.33*Math.max(0,sign*swing),0,0);
-        pose("bip_upperarm_"+suffix,-.91-.46*reach,0,sign*(.49-.16*reach));
-        pose("bip_lowerarm_"+suffix,-.28,-sign*(.06+.56*reach),0);
+    for(const [suffix] of sides)for(const name of ["hip","knee","foot","toe","collar","upperarm","lowerarm","hand","lid.T","lid.B"])
+      pose("bip_"+name+"_"+suffix,0,0,0);
+    const ease=x=>{const a=Math.max(0,Math.min(1,x));return a*a*(3-2*a);};
+    return function(distance,remaining,hold) {
+      const step=distance*3.65,run=ease(remaining/.8),open=ease((2.25-remaining)/1.75);
+      const settle=ease(hold/.34),release=ease((hold-.76)/.32),reach=settle*(1-release);
+      const squeeze=Math.sin(reach*Math.PI*.73),swing=Math.sin(step)*run;
+      const glance=Math.sin(step-.46)*run;
+      const blink=ease((hold-.22)/.14)*(1-ease((hold-.62)/.16));
+      for(const [suffix,sign] of sides){
+        const lift=Math.max(0,sign*Math.cos(step-.36))*run;
+        pose("bip_hip_"+suffix,-.54*sign*swing-.28*lift-.09*reach,0,0);
+        pose("bip_knee_"+suffix,.71*lift+.18*reach,0,0);
+        pose("bip_foot_"+suffix,.44*sign*swing-.32*lift-.09*reach,0,0);
+        pose("bip_toe_"+suffix,.15*lift,0,0);
+        pose("bip_collar_"+suffix,0,-sign*.16*reach,0);
+        pose("bip_upperarm_"+suffix,-.49-.58*open-.24*reach+sign*.31*swing,
+          sign*(.14*open-.27*reach),sign*(.21+.55*open-.44*reach));
+        pose("bip_lowerarm_"+suffix,-.30-.09*open-.14*squeeze,-sign*(.10+.65*reach),0);
+        pose("bip_hand_"+suffix,.23+.18*reach,-sign*.24*reach,sign*.26*squeeze);
+        pose("bip_lid.T_"+suffix,.42*blink,0,0);
+        pose("bip_lid.B_"+suffix,-.19*blink,0,0);
       }
-      pose("bip_head",.03*Math.sin(t*8)-.08*reach,0,.025*Math.sin(t*5));
-      pose("bip_tail",0,.09*Math.sin(t*6),0);
-      pose("bip_tail_2",.05,.11*Math.sin(t*6-.7),0);
+      pose("bip_spine_0",.035*run+.025*reach,.107*swing,.055*glance);
+      pose("bip_spine_2",-.065*reach,.036*glance,-.047*glance);
+      pose("bip_neck",.053+.046*squeeze,-.095*swing,0);
+      pose("bip_neck_2",.04-.04*reach,.19*reach,0);
+      pose("bip_head",.101-.09*reach+.03*run*Math.sin(2*step),-.041*glance,.23*reach);
+      pose("bip_jaw",-.16-.095*open+.04*run*Math.sin(2*step),0,0);
+      pose("bip_tail",0,-.13*swing,0);
+      pose("bip_tail_2",.046,-.13*glance,0);
+      pose("bip_tail_5",0,-.15*Math.sin(step-1.14)*run+.08*reach,0);
+      return .043*run*Math.sin(step)**2-.017*reach;
     };
   }
+  I.makeVisitorPose=hugPose;
   I.createHugVisitor=function(T,scene,park) {
-    let group=null,skin=null,animate=null,active=false,waiting=false,clock=0,hug=0,wantsSpawn=false;
+    let group=null,skin=null,animate=null,active=false,waiting=false,clock=0,hug=0,wantsSpawn=false,distanceRun=0;
     function clear(){
       active=false;waiting=false;wantsSpawn=false;clock=0;hug=0;
       if(group)group.visible=false;
@@ -58,7 +81,7 @@
       }
       group.visible=true;group.position.set(x,park.ground(x,z),z);
       group.rotation.y=Math.atan2(p.x-x,p.z-z);
-      clock=0;hug=0;animate(0,0);
+      clock=0;hug=0;distanceRun=0;animate(0,Math.hypot(p.x-x,p.z-z)-1.38,0);
     }
     function start() {
       if(active)return false;
@@ -72,16 +95,21 @@
       if(wantsSpawn){place(p);wantsSpawn=false;}
       clock+=dt;
       const dx=p.x-group.position.x,dz=p.z-group.position.z,d=Math.hypot(dx,dz);
-      if(!hug&&d>1.38&&clock<2.2){
-        const step=Math.min(d-1.38,dt*3.2);
+      const remaining=Math.max(0,d-1.38);
+      if(!hug&&remaining>.001&&clock<2.2){
+        const step=Math.min(remaining,dt*Math.min(3.2,1+clock*11,.72+remaining*4));
         const x=group.position.x+step*dx/d,z=group.position.z+step*dz/d;
-        if(park.walkable(x,z,.2))group.position.set(x,park.ground(x,z)+.032*Math.abs(Math.sin(clock*11)),z);
+        if(park.walkable(x,z,.2)){
+          group.position.set(x,park.ground(x,z),z);
+          distanceRun+=step;
+        }
         group.rotation.y=Math.atan2(dx,dz);
       }else{
         hug+=dt;
-        if(hug>.52){clear();return;}
+        if(hug>1.08){clear();return;}
       }
-      animate(clock,Math.min(1,hug/.26));
+      const left=hug?0:Math.max(0,Math.hypot(p.x-group.position.x,p.z-group.position.z)-1.38);
+      group.position.y=park.ground(group.position.x,group.position.z)+animate(distanceRun,left,hug);
     }
     return {start,update,clear,get active(){return active;},dispose(){clear();if(skin){skin.dispose();scene.remove(group);}}};
   };

@@ -1,6 +1,7 @@
 (window.DinoIsland.fieldGuide ||= {})["brachio"] = Object.freeze({
-  "scientificName": "Brachiosaurus",
+  "scientificName": "Brachiosaurus altithorax",
   "pronunciation": "BRAK-ee-oh-SORE-us",
+  "pronunciationVariant": "BRAK-ee-uh-SORE-us",
   "meaning": "Arm lizard",
   "classification": "Sauropod dinosaur",
   "period": "Late Jurassic",
@@ -13,12 +14,14 @@
   "features": "High shoulders, long front legs and a towering neck",
   "facts": [
     "Its front legs were longer than its back legs.",
-    "Imagine reaching the treetops without climbing!",
-    "It swallowed leaves without chewing them."
+    "Trace the slope from its high shoulders down to its hips.",
+    "That long neck let it reach leaves high in the trees."
   ],
-  "grownUp": "No complete Brachiosaurus skeleton has turned up. Artists often use bones from its African relative Giraffatitan to help fill in the gaps.",
+  "grownUp": "The original Colorado skeleton includes an upper arm and a thigh bone, so we can compare their lengths. Much of the neck is missing. Reconstructions often draw on Giraffatitan, a close relative from Africa.",
   "sources": [
     ["Natural History Museum · pronunciation and facts", "https://www.nhm.ac.uk/discover/dino-directory/brachiosaurus.html"],
-    ["US National Park Service · Morrison landscapes", "https://www.nps.gov/subjects/fossils/the-morrison-formation.htm"]
+    ["US National Park Service · Morrison landscapes", "https://www.nps.gov/subjects/fossils/the-morrison-formation.htm"],
+    ["Taylor · bones of the two giants", "https://www.miketaylor.org.uk/dino/pubs/taylor2009/"],
+    ["Cambridge Dictionary · pronunciation variant", "https://dictionary.cambridge.org/pronunciation/english/brachiosaurus"]
   ]
 });

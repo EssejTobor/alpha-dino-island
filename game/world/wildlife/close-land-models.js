@@ -54,10 +54,20 @@
     const model=previous(T,key,variant);
     if(!keys.has(key))return model;
     const mesh=model.mesh,geometry=mesh.geometry,material=mesh.material,release=model.dispose;
+    // Asset loading may finish between animation and draw, or while the
+    // game is paused on a question. Repose immediately at the same tick.
+    const animate=model.animate;
+    let lastPose;
+    function refit(close){
+      model.setLandGeometry?.(close);
+      if(lastPose)animate(...lastPose);
+    }
+    if(model.setLandGeometry)model.animate=(...args)=>{lastPose=args;animate(...args);};
     let used=null,loading=false,near=false,disposed=false,failed=false;
     function uninstall(){
       if(!used)return;
       mesh.geometry=geometry;mesh.material=material;delete mesh.userData.archiveSource;
+      if(!disposed)refit(false);
       used.users--;used.lastUse=performance.now();used=null;trim();
     }
     function install(asset){
@@ -65,6 +75,7 @@
       if(disposed||!near||used){queueMicrotask(trim);return;}
       const {g,materials}=resources(T,asset);
       used=asset;asset.users++;mesh.geometry=g;mesh.material=materials;mesh.userData.archiveSource=asset.source;
+      refit(true);
     }
     model.setViewDistance=(distance,quality)=>{
       const range=quality==="low"?19:quality==="high"?46:34;

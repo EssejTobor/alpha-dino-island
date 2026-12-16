@@ -1,5 +1,5 @@
 (window.DinoIsland.fieldGuide ||= {})["plesiosaurus"] = Object.freeze({
-  "scientificName": "Plesiosaurus",
+  "scientificName": "Plesiosaurus dolichodeirus",
   "pronunciation": "PLEE-see-oh-SORE-us",
   "meaning": "Near lizard",
   "classification": "Marine reptile · plesiosaur",
@@ -11,11 +11,11 @@
   "habitat": "Jurassic seas",
   "features": "Long neck, small head, four flippers and a short tail",
   "facts": [
-    "Count four flippers, two in front and two behind.",
-    "Its neck was about as long as its body and tail together.",
+    "Can you count the four flippers? Two in front, two behind.",
+    "Its neck stretched about as far as its body and tail put together.",
     "Mary Anning found one with nearly all its bones in place!"
   ],
-  "grownUp": "Anning’s 1823 discovery was so unusual that one scientist wondered if two animals had got mixed up. Finding the bones still joined helped show that the long neck belonged there.",
+  "grownUp": "In 1823 Mary Anning found a long row of neck bones leading to a tiny head. The proportions were so surprising that one scientist wondered if two fossils had been joined together. The position of the bones helped settle the puzzle.",
   "sources": [
     ["Charlton-on-Otmoor School · pronunciation", "https://charlton-on-otmoor.sch.life/Files/Download/3718f5f5-3660-4b49-8c4e-90b69b2aa923/93938fa8-0f24-480d-9183-791809a7ae78/Dinosaur%20names.pdf#page=5"],
     ["Natural History Museum · size and diet", "https://www.nhm.ac.uk/discover/what-is-a-plesiosaur.html"],

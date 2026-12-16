@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.4.2"
+version: "0.4.8"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-15 8:57 PM EST
+updated: 2026-12-15 10:03 PM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -141,3 +141,9 @@ related: []
 - 2026-12-15 8:44 PM EST · The 79 real residents have field-guide.js records keyed by the live catalogue in DinoIsland.fieldGuide. The workshop loads these independently. Before touching the shared question card, agree with the gameplay session on when to load the records and how to handle the fictional residents. No letter, placement, interaction, population, save or timer decisions changed here. Regenerate the workshop list with `node agents-workshop/tools/studio-roster.cjs` after changing entry dependencies or adding guides.
 - 2026-12-15 8:50 PM EST · The user clarified that both visual fidelity and motion must hold. Supersedes the land switch at 8:44 PM. Restore supplied close artwork for rex, trike, brachio and raptor while keeping the motion improvements. Use Studio for side-by-side candidate review. The best local artwork sets the visual standard. Check anatomy independently. Do not promote a candidate on rigging or appearance alone.
 - 2026-12-15 8:57 PM EST · The user paused further animal development for [review of the assignment](dinosaur-studio.md). Keep the four supplied close models active. Full-detail studies are available under Candidate in the workshop. Game artwork and motion in this working copy are unaccepted. Read [the contact and deformation findings](dinosaur-studio.md#findings-and-limits) before tuning spacing around a visibly floating or sunken animal. No changes to placement, score, family card, saved-world format or the existing special visit. Family play and the world editor remain separate from the workshop.
+- 2026-12-15 9:34 PM EST · The user resumed visual development in a separate session with the revised assignment. The 8:57 PM pause has ended. Keep the protected game at `agents-workshop/checks/studio/baseline/` untouched. Use `studio/supplied.jpg` and `studio/review.html` under those checks to find the supplied close artwork. The user endorsed the close rex, trike, brachio and raptor. Verify `archiveSource` and decoded textures after the [close loader](../../game/world/wildlife/close-land-models.js) runs. Studio Candidate and Distant are separate views. See `studio-motion/movement-review-2026-12-15.json` for the Allosaurus foot contact reference and open movement regressions. The new session owns further corrections.
+- 2026-12-15 9:34 PM EST · Visual work covers animal factories, poses, species art, guides and Studio. The notebook will load the species-owned field guides on demand from the portable files. Keep `DinoIsland.fieldGuide[key]` available for the gameplay session. Question cards, saves, spawning, interactions, visitor triggers and the world editor stay with their current owners. Checks use a separate study copy, the shipped model factories and isolated browser storage.
+- 2026-12-15 9:36 PM EST · The user authorized the [six wildlife stages](../../plans/now.md#first-milestone--tune-a-world-and-play-it). This session owns land population, resident activation, editor, world saves and world menu. Adding classic scripts to index.html. Keep Studio and notebook changes separate. Compare the combined entry before delivery.
+- 2026-12-15 9:42 PM EST · The roadmap session owns the Part B expansion in plans/next.md. Keep decisions and six-stage progress in plans/now.md coordinated with it. Wildlife placement now uses population-sites.js and resident-placement.js with the ledger in resident-book.js. The opening can be empty.
+- 2026-12-15 9:56 PM EST · The user paused animal development to conserve usage. No additions. The [review record](animal-review.md) distinguishes the proposed 50, the 79 real guides and isolated studies. Keep supplied art active and include the species guides in portable copies. The notebook reads them on demand. Question cards and world work remain separate.
+- 2026-12-15 10:03 PM EST · The [six gameplay stages](../../plans/now.md#first-milestone--tune-a-world-and-play-it) are ready for family review. The roadmap session updated [Part B](../../plans/next.md#part-b--the-family-outing). The family game and editor share generation. The working copy includes local sql.js and its licence in the portable manifest alongside the notebook guides. Check a new outing on foot and from the helicopter separately. Leave the paused animal review to its owner. The user controls staging, commits and acceptance.

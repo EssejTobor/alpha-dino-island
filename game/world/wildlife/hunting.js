@@ -98,7 +98,7 @@ window.DinoIsland.createHunting = function (wildlife) {
     }
     // Close rivals can drive one another off. Hunting normally targets a
     // herbivore. A conflict never earns points or starts a letter question.
-    const rival=nearbyVisible(a,b=>b.spec.predator && !b.tutorial && b.spec.length<a.spec.length*.7 &&
+    const rival=nearbyVisible(a,b=>b.spec.predator && b.spec.length<a.spec.length*.7 &&
       b.state!=="retreat" && b.state!=="warn" && b.state!=="strike",reach(a)+.55);
     const previous=a.prey;
     const tracking=previous?.active && previous.id===a.preyId && !previous.resolved && previous.state!=="down" &&

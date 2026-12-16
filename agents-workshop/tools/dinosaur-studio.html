@@ -32,6 +32,10 @@
         <button data-kind="land" aria-pressed="false">Land</button>
         <button data-kind="water" aria-pressed="false">Water</button>
       </div>
+      <select id="scope" aria-label="Review group">
+        <option value="">Entire library</option><option value="priority">Priority · 50 real animals</option>
+        <option value="archive">Supplied artwork · 22</option>
+      </select>
       <div class="row">
         <select id="letter" aria-label="Initial letter"><option value="">A – Z</option></select>
         <select id="art" aria-label="Model type">
@@ -48,6 +52,8 @@
         <option value="day">Soft daylight</option><option value="warm">Golden hour</option><option value="island">Island light</option><option value="rim">Night study</option>
       </select></label>
       <div class="spacer"></div>
+      <button id="clay" title="Unpainted clay study" aria-label="Unpainted clay" aria-pressed="false"><i data-icon="clay"></i></button>
+      <button id="contact" title="Show contact with level ground" aria-label="Ground contact" aria-pressed="false"><i data-icon="contact"></i></button>
       <button id="grid" title="Metre grid" aria-label="Metre grid" aria-pressed="false"><i data-icon="grid"></i></button>
       <button id="person" title="1.70 m human for scale" aria-label="Show person for scale" aria-pressed="false"><i data-icon="person"></i></button>
       <button id="wire" title="Wireframe" aria-label="Wireframe" aria-pressed="false"><i data-icon="wire"></i></button>
@@ -71,6 +77,7 @@
       </div>
       <button id="scaleLock" aria-pressed="false" title="Display both animals at the same distance" hidden>Match scale</button>
       <output id="notice" role="status">Preparing models…</output>
+      <output id="clearance" hidden></output>
     </div>
     <footer>
       <div class="timeline"><input id="seek" type="range" min="0" max="8" step=".01" value="0" aria-label="Animation time in seconds"><output id="elapsed">0.00 s</output></div>
@@ -93,12 +100,14 @@
     </div>
     <article id="guide"></article>
     <article id="model" hidden>
+      <h3>Visual review</h3><p id="review"></p>
       <h3>In the game</h3><dl id="gameData"></dl>
       <h3>Individual</h3>
       <label for="variant">Colour and size <output id="individual"></output></label>
       <input id="variant" type="range" min="0" max="100" step="1" value="50">
       <p>Rebuild this animal using the same variation input as the island. Some models have a fixed skin.</p>
       <h3>Inspection</h3><dl id="measure"></dl>
+      <dl id="resources"></dl>
       <p>Dimensions enclose the model in its starting pose. The island uses separate distances for targeting and movement.</p>
       <p id="lodNote"></p><p>Use Compare to pin the current frame. Then change the pose, model or lighting and drag the divider. Capture saves both sides. Live pair keeps a second animal moving on the same clock. Pick another animal or pose on the right. Match scale uses the same camera distance for both animals.</p>
     </article>

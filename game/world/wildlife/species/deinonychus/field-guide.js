@@ -1,5 +1,5 @@
 (window.DinoIsland.fieldGuide ||= {})["deinonychus"] = Object.freeze({
-  "scientificName": "Deinonychus",
+  "scientificName": "Deinonychus antirrhopus",
   "pronunciation": "dye-NON-ih-kus",
   "meaning": "Terrible claw",
   "classification": "Dinosaur · dromaeosaur",
@@ -16,9 +16,10 @@
     "It could lift that claw clear of the ground.",
     "Its long tail helped it balance."
   ],
-  "grownUp": "The second part of its scientific name, antirrhopus, refers to balance. Try following the tail as the front half of the animal moves.",
+  "grownUp": "How did it use those curved claws? One idea comes from hawks. They hold on to prey with their feet and use their wings for balance. The shapes of the toes suggest Deinonychus may also have used its feet to grip.",
   "sources": [
     ["Natural History Museum · pronunciation and facts", "https://www.nhm.ac.uk/discover/dino-directory/deinonychus.html"],
-    ["Columbia University · Cloverly fossil sites", "https://rainbow.ldeo.columbia.edu/courses/v1001/clover16.html"]
+    ["Columbia University · Cloverly fossil sites", "https://rainbow.ldeo.columbia.edu/courses/v1001/clover16.html"],
+    ["PLOS ONE · comparing fossil feet with birds", "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0028964"]
   ]
 });

@@ -2,37 +2,35 @@
 window.DinoIsland.openWorldEditor = function (game) {
   "use strict";
   const {I,T,park,S}=game;
-  const storageKey="alpha-dino-island.editor.v1";
-  const initial={...I.placementDefaults,stride:4};
-  const limits={stride:[0,6],gap:[0,40],predators:[0,100],groups:[0,100],size:[2,3]};
+  const storageKey="alpha-dino-island.editor.v2";
+  const initial={...I.placementDefaults,stride:6};
+  const limits=I.populationLimits;
   const camp={x:park.start.x,z:park.start.z};
   const state={seed:42,variant:{...initial},side:0,point:{...camp},name:"Trial",stored:true};
   const validSeed=n=>Number.isInteger(n) && n>=0 && n<=4294967295;
   try{
     const saved=JSON.parse(localStorage.getItem(storageKey));
-    if(saved && saved.version===1 && validSeed(saved.seed) && [0,1].includes(saved.side)
+    if(saved && saved.version===2 && validSeed(saved.seed) && [0,1].includes(saved.side)
       && typeof saved.name==="string" && saved.name.length<=22 &&
-      Object.entries(limits).every(([key,[min,max]])=>{
-        const n=saved.variant?.[key];return Number.isInteger(n)&&n>=min&&n<=max;
-      })){
-      Object.assign(state,{seed:saved.seed,side:saved.side,name:saved.name,variant:saved.variant});
+      I.validPopulationSettings(saved.variant)){
+      Object.assign(state,{seed:saved.seed,side:saved.side,name:saved.name,variant:{...initial,...saved.variant}});
     }
   }catch{state.stored=false;}
   function remember(){
     const {seed,side,name,variant}=state;
     try{
-      localStorage.setItem(storageKey,JSON.stringify({version:1,seed,side,name,variant}));
+      localStorage.setItem(storageKey,JSON.stringify({version:2,seed,side,name,variant}));
       state.stored=true;
     }catch{state.stored=false;}
   }
 
   function sample(settings){
     const book=I.makeResidentBook(park,state.seed,null,settings);
-    for(const chunk of park.activeChunks())book.visit(chunk);
     const {x,z}=state.point;
     const eye=new T.Vector3(x,park.ground(x,z)+S.eye,z);
-    const choices=Array.from(book.records.values(),r=>({r,distance:Math.hypot(r.x-x,r.z-z)}));
-    const awake=I.nearestResidents(choices,game.wildlife.capacity);
+    const choices=book.around(x,z).map(r=>I.residentRange(r,state.point));
+    const awake=I.nearestResidents(choices.filter(a=>a.within),game.wildlife.capacity);
+    choices.sort((a,b)=>a.distance-b.distance);
     const animals=choices.map(({r,distance})=>{
       const spec=I.species[r.key];
       const active=awake.has(r);

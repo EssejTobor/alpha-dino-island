@@ -1,5 +1,5 @@
 (window.DinoIsland.fieldGuide ||= {})["amargasaurus"] = Object.freeze({
-  "scientificName": "Amargasaurus",
+  "scientificName": "Amargasaurus cazaui",
   "pronunciation": "uh-MARG-oh-SORE-us",
   "meaning": "Amarga lizard",
   "classification": "Sauropod dinosaur",
@@ -11,13 +11,13 @@
   "diet": "Plants",
   "range": "Argentina",
   "habitat": "A region of river channels and swamps",
-  "features": "Paired tall spines along the neck and back",
+  "features": "Two rows of tall bony spines above a relatively short neck",
   "facts": [
     "Can you follow both rows of spines?",
     "The ones above its neck were extra tall.",
     "Those tall spikes grew right out of the neck bones."
   ],
-  "grownUp": "The bones are real, but the skin around them is harder to picture. A covering stretched between the spines is one possible reconstruction.",
+  "grownUp": "Looking inside the bony spines, researchers found a pattern that supports a sail of soft tissue between them. Separate horn coverings seem less likely. We still don’t know the sail’s exact outline or colour.",
   "sources": [
     ["Natural History Museum · pronunciation and facts", "https://www.nhm.ac.uk/discover/dino-directory/amargasaurus.html"],
     ["Western Australian Museum · alternative size and date", "https://visit.museum.wa.gov.au/boolabardip/amargasaurus-cazaui"],

@@ -1,30 +1,31 @@
 ---
 id: alpha-dino-island-plans-questions
-version: "0.5.0"
+version: "0.6.2"
 title: Questions
 type: plan
-summary: Editor review before the family outing and choices that can wait for later playtests.
+summary: Playtest decisions for the procedural outing and later questions.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 8:57 PM EST
+updated: 2026-12-15 10:03 PM EST
 tags: [plan, questions, decisions, crowding, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold]
 ---
 
 # Questions
 
-The user chose to execute Part A and then Part B on December 15. The editor and the animal quality brief have independent reviews. The remaining choices can wait.
+The user reviewed the editor and chose the [six-stage outing](now.md#first-milestone--tune-a-world-and-play-it). The following decisions do not block that implementation.
 
 <a id="approve-the-first-outing"></a>
-## Review the editor
+<a id="review-the-editor"></a>
+## Review the family walk
 
-- **Question:** Does the [editor](../README.md#compare-wildlife-layouts-for-playtesting) give enough control to tune the opening walk? Compare A and B on seed 42 at Beach Base and Canopy Trail. Try both from camp. The recommendation is to start the walk with B’s wider spacing and tune it during play. Both layouts still have the three old opening animals.
-- **What it blocks:** Feedback on [Part A](now.md#world-generation-editor-first) comes before [Part B](now.md#first-milestone--tune-a-world-and-play-it). The trial settings remain adjustable. Accepting the release comes after the family playtest.
+- **Question:** Can the family enjoy a quiet arrival and still find enough chances to answer letters on the way inland? On a separate flight, is there enough wildlife to spot from above?
+- **What it blocks:** Acceptance of the [family outing](now.md#first-milestone--tune-a-world-and-play-it). The user found an early flight sparse. Recheck with the wider airborne view on a fresh seed 42 outing. Judge the gaps between playable discoveries on foot separately.
 
-## Review the animal quality brief
+## Choose the priority animals
 
-**Question.** Does the [rewritten assignment](../agents-workshop/notes/dinosaur-studio.md) capture the intended standard for both appearance and movement? The supplied close artwork is the agreed visual starting point. The recommendation is to isolate the [known motion regressions](now.md#recognizable-movement-and-recovery) first, then prove one complete Triceratops rescue on the supplied model before tackling another family.
+**Question.** Which existing animals belong in the [priority 50](../agents-workshop/notes/animal-review.md)? The current proposal has every letter and 19 game predators. A majority would require at least seven swaps.
 
-**What it blocks.** The user asked to stop before another animal development session. Approval of a pilot leaves acceptance of the result and wider rollout separate. The world editor review can proceed independently.
+**What it blocks.** The user paused further animal development. No species additions. The world work proceeds independently.
 
 ## Letters for healthy animals
 

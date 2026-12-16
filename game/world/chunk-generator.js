@@ -216,7 +216,7 @@
       get watershed(){return world.terrain.watershed;},waterAt: world.waterAt,waterClear:world.clearSight,hullFloor: world.hullFloor,underwater: world.underwater,setSubmarineShell:shell=>{world.submarineShell=shell;},
       flightStream: world.flightStream,flightFloor: world.flightFloor,landingSite: world.landingSite,validLanding: world.validLanding,setAircraftShell:mesh=>{world.aircraftShell=mesh;},
       setParkedAircraft:p=>{world.parkedAircraft=p?{x:p.x,z:p.z,yaw:p.yaw||0}:null;},
-      isSafe, area, animate: world.animate, setQuality: world.setQuality, setRelayPower: world.setRelayPower, chunkSize:world.tileSize, reset, stream: world.stream,
+      isSafe, area, siteSolids:world.siteSolids, animate: world.animate, setQuality: world.setQuality, setRelayPower: world.setRelayPower, chunkSize:world.tileSize, reset, stream: world.stream,
       chunkAt:(x,z)=>world.terrain.chunkAt(x,z), activeChunks:()=>Array.from(world.chunks.values(),({cx,cz,key})=>({cx,cz,key})),
       routeAt:z=>world.terrain.routeAt(z),biome:(x,z)=>world.terrain.biome(x,z), terrainStats:()=>({seed:world.terrain.seed,
         chunks:world.chunks.size, detailedArea:world.chunks.size*world.tileSize**2, solids:world.boxes.length+world.obstacles.length,

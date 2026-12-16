@@ -1,6 +1,7 @@
 window.DinoIsland.addSwimmer("Archelon", 4.1, .81, false, "marine turtle", "omnivore", "ocean");
 window.DinoIsland.waterwayBuilds.archelon = {shape:"turtle",top:0x324448,light:0xf1cd96,flank:0x999358,
-  eye:.406,iris:.014,fore:.165,hind:-.217,span:.388,rearSpan:.164,beat:1.72,
+  markings:[8,0.15,0.52],
+  tail:[-.36,-.418],irisTone:0xb99051,eye:.406,iris:.015,fore:.165,hind:-.217,span:.388,rearSpan:.164,beat:1.72,
   body:[[-.50,-.008,.0001,.0001],[-.405,.012,.028,.018],[-.358,.011,.069,.036],
     [-.31,.007,.178,.065],[-.21,.011,.266,.109],[-.036,.016,.288,.129],[.121,.014,.274,.116],
     [.206,.006,.212,.084],[.256,.005,.106,.061],[.295,.004,.061,.048],

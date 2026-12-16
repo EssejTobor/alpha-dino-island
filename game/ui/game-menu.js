@@ -19,7 +19,8 @@ window.DinoIsland.createGameMenu = function (game) {
   }
 
   function connectMenus() {
-    const actions={start:()=>game.start(true),skip:game.land,mute:game.soundToggle,"menu-sound":game.soundToggle,pause,"map-button":pause,resume,restart:()=>game.start(false),replay:()=>{game.checkpoint();game.worldId=null;game.titleView();},again:game.returnHome,hint:game.revealHint,ok:game.submit,continue:game.continueExploring,"leave-animal":game.continueExploring,"leave-relay":game.continueExploring};
+    const actions={start:()=>game.start(true),skip:game.land,mute:game.soundToggle,"menu-sound":game.soundToggle,pause,"map-button":pause,resume,restart:async()=>{if(await game.leaveWorld()){game.worldId=null;game.start(false);}},
+      replay:async()=>{if(await game.leaveWorld()){game.worldId=null;game.titleView();game.$("world-library").showModal();}},again:game.returnHome,hint:game.revealHint,ok:game.submit,continue:game.continueExploring,"leave-animal":game.continueExploring,"leave-relay":game.continueExploring};
     if(game.editorMode) actions.replay=()=>game.editor.show();
     for(const [id,fn] of Object.entries(actions)) game.$(id).addEventListener("click",fn);
     game.$("sub-hull").onchange=()=>{
@@ -36,12 +37,37 @@ window.DinoIsland.createGameMenu = function (game) {
       game.$("export-world").onclick=game.exportWorld;
       game.$("choose-folder").hidden=typeof window.showDirectoryPicker!=="function";
       game.$("choose-folder").onclick=async()=>{try{await game.files.chooseDirectory();await game.saveToFolder(game.checkpoint(false));}catch{game.notice("Use Save World to download a portable copy.");}};
-      game.$("continue-world").onclick=()=>{try{game.restore(game.files.list().find(w=>w.worldId===game.$("world-list").value));}catch(error){game.notice(error.message);}};
+      const library=game.$("world-library"),list=game.$("world-list");
+      const status=game.$("library-status"),seed=game.$("new-seed");
+      game.$("saved-worlds").onclick=()=>{game.worldMenu();library.showModal();};
+      game.$("close-library").onclick=()=>library.close();
+      list.onchange=()=>{seed.value=list.selectedOptions[0].dataset.seed;};
+      game.$("seed-form").onsubmit=event=>{
+        event.preventDefault();
+        library.close();game.start(true,Number(seed.value));
+      };
+      game.$("continue-world").onclick=async()=>{
+        const id=list.value;
+        try{
+          const data=await game.database.read(id);
+          if(library.open && list.value===id){game.restore(data);library.close();}
+        }catch{status.textContent="Could not open this world. Try a portable copy.";}
+      };
+      game.$("delete-world").onclick=async()=>{
+        const id=list.value;
+        if(!id || !window.confirm("Delete "+list.selectedOptions[0].textContent+" from this browser? Portable copies will stay."))return;
+        game.$("world-choices").hidden=true;
+        try{
+          await game.database.remove(id);await game.worldMenu("World deleted from this browser.");
+        }catch{await game.worldMenu("Could not delete the selected world.");}
+      };
       game.$("open-title").onclick=game.$("open-menu").onclick=()=>game.$("world-file").click();
-      game.$("world-file").onchange=async event=>{const file=event.target.files[0];event.target.value="";if(!file)return;try{if(file.size>32*1024*1024)throw Error("This file exceeds the world size limit.");const data=JSON.parse(await file.text());game.files.validate(data,w=>game.wildlife.validateSave(w));if(game.worldId) game.checkpoint();game.restore(data);game.notice("Opened portable checkpoint "+data.checkpoint+".");}catch(error){game.notice("Could not open world. "+error.message);}};
+      game.$("world-file").onchange=async event=>{const file=event.target.files[0];event.target.value="";if(!file)return;try{if(file.size>32*1024*1024)throw Error("This file exceeds the world size limit.");const data=JSON.parse(await file.text());game.files.validate(data,w=>game.wildlife.validateSave(w));if(!await game.leaveWorld())return;game.restore(data,true);game.notice("Opened portable checkpoint "+data.checkpoint+".");}catch(error){game.notice("Could not open world. "+error.message);}};
     }
     game.$("retry-rescue").onclick=()=>{const e=game.r.encounter;if(game.r.phase!=="result" || !e || e.success || e.actor.spec.predator) return;e.locked=false;e.hinted=false;e.retry=false;game.wildlife.engage(e.actor);game.showQuestion();};
-    window.addEventListener("pagehide",()=>{game.checkpoint(false);});
+    window.addEventListener("pagehide",()=>{
+      if(game.worldId && !game.editorMode)game.database.closing(game.checkpoint(false));
+    });
     game.$("lamps").addEventListener("click",event=>{
       if(game.r.phase!=="relay" || !event.target.dataset.letter) return;
       game.r.relay.target=event.target.dataset.letter;game.r.relay.answer="";game.r.relay.message="";

@@ -1,5 +1,5 @@
 (window.DinoIsland.fieldGuide ||= {})["titanosaurus"] = Object.freeze({
-  "scientificName": "Titanosaurus",
+  "scientificName": "Titanosaurus indicus",
   "pronunciation": "tie-TAN-oh-SORE-us",
   "meaning": "Titan lizard",
   "classification": "Sauropod dinosaur · disputed genus",
@@ -8,13 +8,13 @@
   "diet": "Likely plants, based on relatives",
   "range": "India",
   "habitat": "The wider region had rivers and seasonally dry plains",
-  "features": "The original description relied on tail bones",
+  "features": "Known from too few distinctive bones to reconstruct its whole body confidently",
   "facts": [
+    "The first fossils came from India.",
     "Two tail bones helped give this dinosaur its name.",
-    "The fossils came from India.",
-    "A whole group of giant dinosaurs shares part of that name!"
+    "A whole group of long-necked dinosaurs shares part of that name!"
   ],
-  "grownUp": "Scientists doubt that the original bones identify a distinct genus. Titanosauria is still a useful name for the wider group. The animal shown here is an interpretation, and its true size is uncertain.",
+  "grownUp": "Those two tail bones look too much like bones from other dinosaurs to identify a distinct genus with confidence. Titanosauria is still a useful name for the wider group. The size and appearance of the game animal are artistic choices.",
   "sources": [
     ["DinoSpeak · pronunciation and name", "https://www.dinospeak.com/titanosaurus/"],
     ["University of Michigan · original bones", "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/41259/C31-1.pdf?sequence=2#page=5"],

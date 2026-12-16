@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-credits
-version: "0.2.0"
+version: "0.3.0"
 title: Alpha Dino Island asset credits
 type: credits
 summary: The artists, source models, licences and adaptations used by the game.
 created: 2026-12-08 10:35 PM EST
-updated: 2026-12-15 8:53 PM EST
+updated: 2026-12-15 9:57 PM EST
 tags: [credits, models, licences]
 related: [alpha-dino-island-readme]
 ---
@@ -19,6 +19,8 @@ The creature shapes use the Natural History Museum’s reconstructions as propor
 The expansion adds 20 fossil-based animals and two fictional creatures from the Jurassic World films. The crests, frills, skulls, tail shapes and armor of the real dinosaurs reference the institutions cited below. Color, soft tissue and specific movements are reconstructions for this park. Xenoceratops has diagnostic fossil frill material. Its complete body is reconstructed.
 
 The December 15 working studies add original procedural skin and feather shading, detail levels and movement for island rigs. Supplied close models for Tyrannosaurus rex, Velociraptor, Brachiosaurus and Triceratops keep the artwork credited below. Their island animation and distant shapes can differ from the supplied files. Each real animal’s field guide lists its educational sources.
+
+The December 15 portraits, eyelids, limb contours, swimming refinements and adapted poses are original work on the existing roster. References include [Witmer on nostril placement](https://people.ohio.edu/witmerl/Downloads/2001_Witmer_nostrils.pdf), [regional scale variation](https://www.nature.com/articles/s42003-022-03062-z), [Qianzhousaurus](https://www.nature.com/articles/ncomms4788) and [Edmontosaurus skin preservation](https://news.uchicago.edu/story/uchicago-paleontologists-unveil-duck-billed-dinosaur-mummies). Iris colours, soft tissues and display patterns are artistic interpretations. No new third-party assets were added. Verify the underlying rights to existing third-party game artwork before redistribution.
 
 ## Supplied Jurassic World models
 
@@ -82,3 +84,7 @@ Three.js r187 is distributed under the MIT license, copyright 2010–2026 Three.
 ## Anatomy references
 
 [American Museum of Natural History](https://www.amnh.org/explore/news-blogs/velociraptor-feather-evidence) · [Parasaurolophus](https://www.nhm.ac.uk/discover/dino-directory/parasaurolophus.html) · [Iguanodon](https://www.nhm.ac.uk/discover/dino-directory/iguanodon.html) · [Giganotosaurus](https://australian.museum/learn/dinosaurs/fact-sheets/giganotosaurus-carolinii/) · [Diplodocus](https://www.nhm.ac.uk/discover/dino-directory/diplodocus.html) · [Edmontosaurus](https://www.nhm.ac.uk/discover/dino-directory/edmontosaurus.html) · [Falcarius](https://geology.utah.gov/popular/dinosaurs-fossils/falcarius-utahensis/) · [Natural History Museum directory](https://www.nhm.ac.uk/discover/dino-directory) · [Yutyrannus](https://australian.museum/learn/dinosaurs/fact-sheets/yutyrannus-huali/) · [Zuul](https://www.rom.on.ca/blogs/introducing-zuul-destroyer-shins-generator-science)
+
+## Offline saved worlds
+
+[sql.js 1.13.0](https://github.com/sql-js/sql.js/tree/v1.13.0) supplies the local JavaScript build of SQLite 3.49.1. The game includes the [unmodified library](game/engine/dependencies/sql-asm-1.13.0.js) and its [MIT licence](game/engine/dependencies/SQL-JS-LICENSE.txt). Copyright © 2017 sql.js authors.

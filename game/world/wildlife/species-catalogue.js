@@ -52,7 +52,9 @@
     const extra={habit:hunter?"trail":d.habit,accent:palettes[palette][4],bands:Math.max(3,d.bands+Math.round(scale)),
       arm:options.arm ?? d.arm,fingers:d.fingers};
     const family=hunter?"hunter":d.family;
+    if(options.face)extra.face=options.face;
     if(d.feathers && !hunter && options.inheritFeathers !== false)extra.feathers=d.feathers;
+    if(options.supports)extra.supports=options.supports;
     addLand(true,name,family,landmark,habitat,hunter || s.predator,shape,palette,s.walkSpeed/Math.pow(scale,.15),
       s.runSpeed/Math.pow(scale,.18),s.turnRate/Math.sqrt(scale),extra);
   };

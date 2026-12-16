@@ -1,5 +1,5 @@
 (window.DinoIsland.fieldGuide ||= {})["pachycephalosaurus"] = Object.freeze({
-  "scientificName": "Pachycephalosaurus",
+  "scientificName": "Pachycephalosaurus wyomingensis",
   "pronunciation": "PAK-ee-SEF-uh-loh-SORE-us",
   "pronunciationVariant": "pak-ee-KEF-uh-loh-SORE-us",
   "meaning": "Thick-headed lizard",
@@ -13,14 +13,16 @@
   "habitat": "Wooded river deltas in North America",
   "features": "Thick dome of bone ringed with bumps and spikes",
   "facts": [
-    "It had a helmet made of bone.",
-    "Look for bumps around the edge.",
-    "It could clip plants with a beak."
+    "Its skull had a thick dome of bone.",
+    "Look for little bumps around the edge.",
+    "One fossil dome has pits that may be old injuries."
   ],
-  "grownUp": "Could rivals have bumped each other with their domes? A rounded skull might slip in a head-on push. Some scientists think the dome helped animals recognize each other.",
+  "grownUp": "Did these dinosaurs bump heads? Damage on the tops of fossil domes fits the idea that rivals used their heads in contests. The marks can’t tell us exactly how they stood or moved.",
   "sources": [
     ["Natural History Museum · pronunciation and facts", "https://www.nhm.ac.uk/discover/dino-directory/pachycephalosaurus.html"],
     ["American Museum of Natural History · pronunciation and dome", "https://www.amnh.org/exhibitions/dinosaurs-ancient-fossils/display-or-defense/delicate-domes"],
-    ["North Dakota Geological Survey · length and delta habitat", "https://www.dmr.nd.gov/dmr/sites/www/files/documents/paleontology/pdfs/articles-and-publications/Hoganson_Dino_Shark_Woolly_sm.pdf#page=22"]
+    ["North Dakota Geological Survey · length and delta habitat", "https://www.dmr.nd.gov/dmr/sites/www/files/documents/paleontology/pdfs/articles-and-publications/Hoganson_Dino_Shark_Woolly_sm.pdf#page=22"],
+    ["PLOS ONE · a damaged dome", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3340332/"],
+    ["PLOS ONE · comparing injuries", "https://pubmed.ncbi.nlm.nih.gov/23874691/"]
   ]
 });

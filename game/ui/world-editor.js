@@ -5,8 +5,13 @@ window.DinoIsland.createWorldEditorView=function(state,actions){
   panel.setAttribute("aria-label","World generation editor");
   const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
   const bars=[
-    ["gap","Site separation","m",0,40],
+    ["occupancy","Site chance","%",0,100],
+    ["opening","Arrival chance","%",0,100],
+    ["gap","Site separation","m",40,110],
     ["predators","Predator chance","%",0,100],
+    ["injured","Injured among grazers","%",0,100],
+    ["travelling","Travel if healthy","%",0,100],
+    ["resting","Rest if stationary","%",0,100],
     ["groups","Group chance","%",0,100],
     ["size","Group size limit","",2,3]
   ];
@@ -28,7 +33,7 @@ window.DinoIsland.createWorldEditorView=function(state,actions){
       <div class="we-box">
         <div class="we-line"><h2>Compare layouts</h2></div>
         <div class="we-tabs">
-          <button id="we-a"><b>A</b> Original</button>
+          <button id="we-a"><b>A</b> Family</button>
           <button id="we-b"><b>B</b> <span>Trial</span></button>
         </div>
         <div id="we-comparison"></div>
@@ -38,22 +43,22 @@ window.DinoIsland.createWorldEditorView=function(state,actions){
       <div class="we-box">
         <div class="we-line"><h2>Land wildlife</h2><button id="we-reset" title="Restore the original trial settings and name">Reset B</button></div>
         <p id="we-scope"></p>
-        <label for="we-stride">Land per site</label>
-        <select id="we-stride">${[0,1,2,3,4,5,6].map(n=>'<option value="'+n+'">'+
-          (1152*Math.max(1,2*n)).toLocaleString('en-US')+' m² · '+(n===0?'½ chunk':n===1?'1 chunk':n+' chunks')+'</option>').join("")}</select>
+        <label for="we-stride">Land per possible site</label>
+        <select id="we-stride">${[3,4,5,6,7,8,9].map(n=>'<option value="'+n+'">'+
+          (2304*n).toLocaleString('en-US')+' m² · '+(n+' chunks')+'</option>').join("")}</select>
         ${bars.map(([key,label,unit,min,max])=>`
           <div class="we-line"><label for="we-${key}">${label}</label><output id="we-value-${key}"></output></div>
           <input type="range" id="we-${key}" min="${min}" max="${max}" step="1">`).join("")}
-        <p>Sites can stay empty on unsuitable land. The three opening animals, landmark encounters and swimmers keep their original rules.</p>
+        <p>Camp can have one distant visitor or none. A site may stay empty if the ground is unsuitable or another site is too close. Landmarks and swimmers keep their own rules.</p>
       </div>
       <div class="we-box">
         <h2>Map layers</h2>
         <div id="we-layers">${Object.entries({grid:"48 m grid",safe:"Safe zone",animals:"Animals",ranges:"Sight lines"}).map(([key,text])=>
           '<label><input type="checkbox" checked data-layer="'+key+'">'+text+'</label>').join("")}</div>
         <details><summary>How to read this map</summary>
-          <p>The white frame covers nine loaded chunks (144 m × 144 m). Up to <span id="we-capacity"></span> nearby residents can be active. Surrounding terrain is for orientation. Select land to check a new position. Drag to pan or scroll to zoom.</p>
+          <p>The white frame marks detailed terrain (144 m × 144 m). Wildlife is checked beyond the frame. Land animals move within 54 m and remain visible farther out. Up to <span id="we-capacity"></span> nearby residents can be active. Select land to check a new position. Drag to pan or scroll to zoom.</p>
           <p>The yellow circle marks 27 m reach. The dashed ring estimates half contrast in haze. Lines connect likely sightings. Hollow pins are sleeping. White links join group members.</p>
-          <p>Changing a slider switches to B. Separation applies between ordinary site centres. Group members can stand closer. Play always starts fresh at camp. Esc pauses the test.</p>
+          <p>Predator chance applies first. Among herbivores, injury is rolled first, then travel for healthy animals. Remaining animals rest or graze. Changing a slider switches to B. Separation applies between ordinary site centres. Group members can stand closer. Play always starts fresh at camp. Esc pauses the test.</p>
         </details>
       </div>
     </aside>
@@ -167,7 +172,8 @@ window.DinoIsland.createWorldEditorView=function(state,actions){
       row.setAttribute("aria-pressed",String(focus===a.id));
       row.innerHTML='<i class="we-'+cls+'">'+glyph+'</i><span><strong></strong><em></em></span><b>'+Math.round(a.distance)+' m</b>';
       row.querySelector("strong").textContent=a.spec.name;
-      row.querySelector("em").textContent=status+(a.groupId?" · Group":"");
+      const encounter=window.DinoIsland.encounters[a.encounter];
+      row.querySelector("em").textContent=[encounter?.label,status,a.groupId?"Group":""].filter(Boolean).join(" · ");
       if(focus===a.id){
         const info=document.createElement("span");
         info.className="we-detail";

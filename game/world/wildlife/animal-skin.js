@@ -138,7 +138,8 @@
 
   I.animalSkin=function(T,d,tone){
     const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.81,metalness:0});
-    const blink={value:0};
+    const blink={value:0},gaze={value:0};
+    material.userData.gaze=gaze;
     const profile=d.hideStyle||{};
     const width=d.width, scale=Math.max(.14,Math.min(.7,width*.49));
     const settings=new T.Vector4(width,1/scale,profile.patches??.34,profile.stripes??5.8);
@@ -146,17 +147,23 @@
     const tile=hideTile(T);
     material.userData.blink=blink;
     material.onBeforeCompile=shader=>{
-      Object.assign(shader.uniforms,{skinTile:{value:tile},hideShape:{value:settings},hidePattern:{value:pattern},eyeClosure:blink});
+      if(d.face)shader.uniforms.muzzle={value:new T.Vector3(d.headZ-d.headLength*.42,d.headZ,d.headDepth*.033)};
+      Object.assign(shader.uniforms,{skinTile:{value:tile},hideShape:{value:settings},hidePattern:{value:pattern},eyeClosure:blink,eyeAim:gaze});
       shader.vertexShader=shader.vertexShader.replace("#include <common>",`
         #include <common>
         attribute float hideWeight, lid;
         uniform float eyeClosure;
+        uniform float eyeAim;
+        uniform vec4 hidePattern;
+        uniform vec3 muzzle;
         varying vec4 skinPoint;
         varying vec3 skinPlane;
         varying vec2 vane;
       `).replace("#include <begin_vertex>",`
         #include <begin_vertex>
         transformed.y+=lid*eyeClosure;
+        ${d.face?`transformed.z+=eyeAim*max(0.,1.-dot(uv,uv))*float(hideWeight<-.8 && hideWeight> -1.2)*muzzle.z;
+        transformed.x*=1.+.051*(hidePattern.x/4.15-.5)*smoothstep(.05,.43,position.y);`:""}
         skinPoint=vec4(position,hideWeight);
         skinPlane=normal;vane=uv;
       `);
@@ -165,6 +172,7 @@
         uniform sampler2D skinTile;
         uniform vec4 hideShape;
         uniform vec4 hidePattern;
+        uniform vec3 muzzle;
         varying vec4 skinPoint;
         varying vec3 skinPlane;
         varying vec2 vane;
@@ -178,6 +186,15 @@
         w*=w; w/=max(.0001,w.x+w.y+w.z);
         vec3 st=skinPoint.xyz*hideShape.y*hidePattern.z;
         vec4 tile=texture2D(skinTile,st.zy)*w.x+texture2D(skinTile,st.xz)*w.y+texture2D(skinTile,st.xy)*w.z;
+        ${d.face?`
+          // Blend two scale sizes without changing UV frequency mid-surface.
+          vec3 fine=st*vec3(1.97,1.93,1.77);
+          vec4 pores=texture2D(skinTile,fine.zy)*w.x+texture2D(skinTile,fine.xz)*w.y+texture2D(skinTile,fine.xy)*w.z;
+          float jaw=smoothstep(muzzle.x,muzzle.y,skinPoint.z);
+          float joint=1.-smoothstep(.26,1.42,p.y);
+          float fineMix=.12+.51*max(jaw,joint)+.17*max(0.,-skinPlane.y);
+          tile=mix(tile,pores,min(fineMix,1.));
+        `:""}
         vec2 place=vec2(p.z+.29*abs(p.x),p.y+.19*p.x);
         vec2 n=texture2D(skinTile,place*.235+hidePattern.x*.07).ba-.5;
         vec2 grain=texture2D(skinTile,place*1.36).ba-.5;
@@ -204,6 +221,16 @@
           paint*=sheen*bands;
           paint+=vec3(.092,.078,.045)*rachis;
         }
+        ${d.face?`
+          float crease=sin(38.*p.y+3.2*sin(5.*p.z)+4.*grain.y+5.*n.x);
+          float crossgrain=sin(115.*p.z+9.*p.y+4.*sin(p.y*6.)+grain.x*5.);
+          float hard=(1.-smoothstep(.08,.44,marks))*(1.-eye)*(1.-feather);
+          float shade=(.42*grain.x+.23*grain.y+.23*n.y+.15*pores.g-.08);
+          paint*=1.+(1.-eye)*(.75*shade+.13*crossgrain*hard-.16*smoothstep(.72,1.,crease)*joint+.48*(tile.r-.49)*marks);
+          paint+=eye*(vec3(.036,.056,.073)*smoothstep(-.13,.56,vane.y)
+              +vec3(.91,.85,.71)*(1.-smoothstep(.055,.142,length(vane-vec2(.25,.29))))
+              +vec3(.28,.36,.43)*(1.-smoothstep(.014,.081,length(vane-vec2(.09,.39)))));
+        `:""}
         diffuseColor.rgb=paint;
         float relief=skinDetail*(tile.r*.61+tile.g*.16+.24*grain.y-.55*furrow);
       `).replace("#include <roughnessmap_fragment>",`
@@ -219,13 +246,15 @@
         normal=normalize(normal-amp*gradient/max(abs(det),.00000000001));
       `);
     };
-    material.customProgramCacheKey=()=>"island-bind-skin-v1";
+    material.customProgramCacheKey=()=>d.face?"island-portrait-v1":"island-bind-skin-v1";
     return material;
   };
   I.blinkEyes=(material,time,phase,state)=>{
     const t=time+phase*1.93,period=4.4+.58*Math.sin(phase);
     const u=((t+.1)%period+period)%period-.1;
     const pulse=Math.max(0,1-Math.abs(u)/.106);
+    const focus=Math.sin(t*.94)+.48*Math.sin(t*1.67);
+    material.userData.gaze.value=state==="down"||state==="stunned"?0:Math.tanh(7*focus);
     material.userData.blink.value=state==="stunned"?.42:Math.max(state==="down"?.51:0,pulse**.68);
   };
 })();

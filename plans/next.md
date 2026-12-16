@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-next
-version: "0.6.0"
+version: "0.8.0"
 title: Alpha Dino Island development roadmap
 type: plan
-summary: Development roadmap from the world generation editor and first family outing through wildlife, exploration, letter play and longer-term simulation.
+summary: Six stages for a quiet arrival, varied wildlife and lasting worlds, followed by the longer-term game roadmap.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 8:57 PM EST
+updated: 2026-12-15 9:42 PM EST
 tags: [plan, next, roadmap, editor, wildlife, models, letters, quetzalcoatlus]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-dino-island-plans-questions]
 ---
@@ -14,12 +14,25 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-now, alpha-
 
 **Goal.** A child spots a dinosaur, works out its first letter with a grown-up and wants to see what is around the next bend. They can return to the same island tomorrow. The game still opens offline by double-clicking `index.html`.
 
-**Where we are.** [0.11.0](../CHANGELOG.md#0110--2026-12-08) is the last accepted build. The user chose [Milestone 1](now.md#first-milestone--tune-a-world-and-play-it) in order. Part A is ready for [editor review](questions.md#review-the-editor). Part B follows with the family outing. Later sequencing remains a recommendation. These are playtest milestones, not promised release dates.
+**Where we are.** [0.11.0](../CHANGELOG.md#0110--2026-12-08) is the last accepted build. Part A supplied the [editor](now.md#world-generation-editor-first). The user authorized all six stages of Part B. [Now](now.md#first-milestone--tune-a-world-and-play-it) tracks progress and evidence.
+
+## Part B — The family outing
+
+Keep the existing island. Change how wildlife populates it. Most patches of land should stay empty. Judge crowding by counting distinct dinosaurs a player can see in one full turn. Repeat after walking 1 m and 10 m and outside the Visitor Center. A change in how much terrain the browser loads should leave the wildlife population intact.
+
+1. **Separate generation from individual animals.** Preserve the original scene while separating the rules that place animals from the records that remember them.
+2. **Give animals room.** Remove the three forced encounters. Every seed starts at least 31 m from the nearest animal. Favour one distant sighting and allow a quiet arrival with none. Check neighbouring locations together so a short walk cannot reveal a crowd.
+3. **Vary encounters.** Let habitat, available space and weighted chances determine whether the family finds a grazing, travelling or resting herbivore, a roaming predator or an injured grazer. A predator can move while camp remains safe.
+4. **Keep animals consistent.** Crossing a boundary, changing graphics settings or returning to a clearing should preserve each animal’s identity and condition. A cleared encounter should stay clear long enough to move on.
+5. **Remember the outing.** Reopen a world with the same rescued animal. Start a separate world from the same seed. Confirm deletion affects only the selected browser world and leaves exported copies intact.
+6. **Balance the walk.** Aim for one or two sightings on ordinary turns, occasional empty views and at most three unrelated animals. Measure the gaps between letter opportunities. The family judges whether the walk to Fern River and beyond stays enjoyable.
+
+## After the outing
+
+The release work below remains planned. The order of later milestones is a recommendation.
 
 | Order | What changes | How we know we can move on |
 | --- | --- | --- |
-| 1a · [Editor](now.md#world-generation-editor-first) | Compare a crowded world and a variant with the same seed. | Play opens exactly the starting scene shown on the map. |
-| 1b · [Family outing](now.md#first-milestone--tune-a-world-and-play-it) | Tune spacing, movement and the two introductory encounters. Save, reopen and delete worlds. | A family enjoys the walk to Fern River, can pause to talk and finds the same rescued animal after reopening. |
 | Finish [0.12.0](now.md) | Show names and pronunciation immediately and use inclusive wording. | The family can play without a hint step and accepts the checked release. |
 | 2 · [Animals in motion](#improve-movement-across-the-roster) | Extend convincing movement and readable poses across the existing roster. | The child can distinguish a grazer, a threat and an animal needing help without a label. |
 | 3 · [Exploration](#give-each-environment-a-different-pace) | Expand the editor and the variety of terrain, cover and distant sightings. | A herd spotted from the air is still there after landing. Forest and meadow walks feel different. |

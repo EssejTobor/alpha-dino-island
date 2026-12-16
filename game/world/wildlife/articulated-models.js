@@ -219,7 +219,19 @@
       [mix(hockX,ballX,.58),mix(hockY,ballY,.53),mix(hockZ,ballZ,.50),thick*(predator?.25:.49),thick*(predator?.28:.48),hock],
       ...(predator||outerArm ? [[ballX,ballY,ballZ,thick*(predator?.37:.58),thick*(predator?.42:.64),ball]] :
         island.footSections(ballX,ballY,ballZ,thick,ball,pillar,front))
-    ],legPaint,16,3);
+    ],legPaint,d.face?24:16,d.face?5:3);
+    if(d.face) {
+      // Keep the upper thigh broad, expose the patella, then narrow into
+      // opposing calf bellies and an Achilles tendon above the ankle.
+      for(let i=start*3;i<s.positions.length;i+=3){
+        const t=s.positions[i+1]/h,px=s.positions[i],pz=s.positions[i+2];
+        const gauss=(v,w)=>Math.exp(-(((t-v)/w)**2));
+        const muscle=.094*gauss(.824,.16)+.083*gauss(.42,.079)-.072*gauss(.63,.044);
+        const extensor=.106*gauss(.592,.052)-.11*gauss(.419,.069);
+        s.positions[i]+=side*thick*muscle*smooth(.45,.93,side*px/Math.abs(x));
+        s.positions[i+2]+=thick*(front?-1:1)*extensor+thick*.014*gauss(.59,.20)*Math.sin(t*142+pz);
+      }
+    }
     s.haunches.push({start,end:s.positions.length/3,h,d});
     s.hide=0;
     if (predator) {
@@ -286,7 +298,7 @@
       palm=[x*1.52,start[1]-length*(wing?.31:longArms?.53:.67),z+length*(wing?.25:.37)];
     const upper=s.bone(delta?"inner shoulder":"shoulder",r.body,...start),lower=s.bone("elbow",upper,...elbow),
       hand=s.bone("wrist",lower,...wrist);
-    const thick=d.width*(d.family==="hunter"?.25:d.family==="raptor"?.265:d.family==="alpha"?.33:delta?.265:.26);
+    const thick=d.width*(d.landmark==="scythe claws"?.41:d.family==="claw"&&d.face?.32:d.family==="hunter"?.25:d.family==="raptor"?.265:d.family==="alpha"?.33:delta?.265:.26);
     s.hide=.91;
     s.tube([[start[0]*.66,start[1]+thick*.57,start[2],thick*.63,thick*.66,upper],
       [...start,thick,thick*1.05,upper],
@@ -331,33 +343,6 @@
     return {upper,lower,hand,side};
   }
   const angleOf=a=>Math.atan2(Math.sin(a),Math.cos(a));
-  function groundContacts(T,bones,rig) {
-    const feet=rig.legs.map(l=>{
-      const a=bones[l.knee].position.clone(),b=bones[l.hock].position.clone(),axis=a.clone().add(b).normalize();
-      return {l,thigh:a.length(),shin:b.length(),pole:a.clone().addScaledVector(axis,-a.dot(axis)).normalize(),
-        bindUpper:a.normalize(),bindLower:b.normalize(),x:0,z:0,yaw:0,progress:1,stance:true};
-    });
-    const ankle=new T.Vector3(),axis=new T.Vector3(),knee=new T.Vector3(),v=new T.Vector3(),
-      lowerRot=new T.Quaternion(),soleRot=new T.Quaternion(),angles=new T.Euler(0,0,0,"YXZ");
-    function solve(f,x,y,z,yaw,pitch,roll,hipY) {
-      const l=f.l,hip=bones[l.hip],a=f.thigh,b=f.shin;
-      soleRot.setFromEuler(angles.set(pitch,yaw,roll,"YXZ"));
-      ankle.copy(bones[l.ball].position).applyQuaternion(soleRot).multiplyScalar(-1);
-      ankle.x+=x;ankle.y+=y;ankle.z+=z;
-      const max=(a+b)*.997,flat=(ankle.x-hip.position.x)**2+(ankle.z-hip.position.z)**2;
-      hip.position.y=Math.min(hipY,ankle.y+Math.sqrt(Math.max(0,max*max-flat)));
-      axis.subVectors(ankle,hip.position);
-      const dist=clamp(axis.length(),Math.abs(a-b)+.00001,max);axis.normalize();
-      const along=(a*a+dist*dist-b*b)/(2*dist);
-      knee.copy(f.pole).addScaledVector(axis,-f.pole.dot(axis)).normalize()
-        .multiplyScalar(Math.sqrt(Math.max(0,a*a-along*along))).addScaledVector(axis,along);
-      hip.quaternion.setFromUnitVectors(f.bindUpper,v.copy(knee).normalize());
-      lowerRot.setFromUnitVectors(f.bindLower,v.copy(axis).multiplyScalar(dist).sub(knee).normalize());
-      bones[l.knee].quaternion.copy(hip.quaternion).invert().multiply(lowerRot);
-      bones[l.hock].quaternion.copy(lowerRot).invert().multiply(soleRot);
-    }
-    return {feet,solve};
-  }
   function skeletonProfile(spec) {
     const d={...spec};
     const {tail:t,hipHeight:h,width:w,depth:r,trunk:b,shoulder:c,headZ:z,headY:y,tipY}=d;
@@ -399,7 +384,24 @@
     }
     Object.assign(rig,{root,body,tail,neck,upper,skull,jaw,spine});
     s.hide=1;
-    s.tube(d.outline.map(([z,y,rx,ry])=>[0,y,z,rx,ry,spine(z)]),skinPaint(d),24,4);
+    const start=s.positions.length/3;
+    s.tube(d.outline.map(([z,y,rx,ry])=>[0,y,z,rx,ry,spine(z)]),skinPaint(d),d.face?36:24,d.face?6:4);
+    if(d.face) {
+      // Shape the scapular blade, flank, rib margin and throat into the
+      // trunk itself. The neck keeps its existing centreline and weights.
+      for(let i=start*3;i<s.positions.length;i+=3){
+        const x=s.positions[i],y=s.positions[i+1],z=s.positions[i+2];
+        const [cy,w,h]=outlineAt(d,z),a=(y-cy)/h,u=z/d.trunk;
+        const gauss=t=>Math.exp(-t*t);
+        const shoulder=gauss((u-.29+.107*a)/.079)*gauss((a-.12)/.65);
+        const flank=gauss((u+.068+.042*a)/.121)*gauss((a+.17)/.55);
+        const fold=(.008*Math.sin(u*110+a*6)+.016*Math.cos(u*62+a*4))*gauss((u-.46)/.13);
+        const ribs=.012*Math.cos(108*u+2*a*a)*gauss((u-.136)/.114);
+        s.positions[i]=x*(1+.094*shoulder-.084*flank+fold+ribs);
+        const throat=gauss((z-d.headZ+.29*d.headLength)/(.58*d.headLength));
+        s.positions[i+1]-=h*(.30*throat*gauss((a+1)/.56)+.058*gauss((a+.88)/.48)*gauss((u-.16)/.22));
+      }
+    }
     s.hide=0;
   }
   // Local skull coordinates express breadth, height and distance along the
@@ -415,24 +417,181 @@
     }
     return {point,tube,crest};
   }
+  // Cross-sections of a continuous muzzle. Skin, lip and keratin meet on
+  // the same surface. Relief is in skull coordinates, before skinning.
+  function portrait(s,d,r) {
+    const {headY:y,headZ:z,headWidth:w,headDepth:h,headLength:l,pigments:p}=d;
+    const {tube,crest}=skullTools(s,d,r);
+    const {orbit:[ez,ey],naris:[nz,ny],bill,iris,mask,bridge,chin,beak}=d.face;
+    const grazer=d.family==="duckbill",giant=d.family==="sauropod",shield=d.family==="frill",
+      heavy=d.family==="armor",bird=d.family==="bird"||d.family==="claw",hunter=!beak&&!giant;
+    const er=Math.min(w*.206,h*.177,l*.058)*(bird?1.32:hunter?.94:1);
+    const bell=(a,b)=>Math.exp(-a*a-b*b);
+    const hook=shield||bird;
+    const lip=u=>-.38-chin*smooth(.23,.81,u)+(hook?-.105:.076)*smooth(.81,1,u)-.054*bell((u-.38)/.16,0);
+    const noseHeight=grazer?-.155:shield?-.075:bird?-.082:giant?.085:hunter?bridge*.69:-.04;
+    // Width, crown height and the lip line are independent. This lets a
+    // square dental battery and a narrow cutting edge share the same jaw rig.
+    const outline=[
+      [-.115,.38,.46],[.015,.79,.91],[.115,.976,1.075],[ez,1,1.09],
+      [.385,.893,.87],[.54,.71,bridge],[.69,.78*bill+.095,mix(bridge,noseHeight,.59)],
+      [.805,bill*.97,noseHeight+.062],[.90,bill,noseHeight],
+      [.96,bill*(grazer||giant?.92:.84),noseHeight-.097],[.993,bill*.54,mix(noseHeight,lip(1),.54)],
+      [1.013,.009,lip(1)+.018]];
+    function contour(u,j) {
+      let i=1;
+      while(i<outline.length-1&&outline[i][0]<u)i++;
+      const a=outline[i-1],b=outline[i];
+      return cat(outline[Math.max(0,i-2)][j],a[j],b[j],outline[Math.min(i+1,outline.length-1)][j],
+        clamp((u-a[0])/(b[0]-a[0]),0,1));
+    }
+    function sample(u,v) {
+      const radius=contour(u,1),top=contour(u,2),bottom=lip(u)-.11*(1-smooth(.75,1,u));
+      const a=(2*v-top-bottom)/Math.max(.001,top-bottom);
+      const side=Math.pow(Math.max(0,1-Math.abs(a)**2.72),.41);
+      const ox=(u-ez)*l/er,oy=(v-ey)*h/er,orbit=Math.hypot(ox,oy);
+      const dx=(u-nz)/.044,dy=(v-ny+(.68*(u-nz)))/.085,nose=Math.hypot(dx,dy,3.8*(1-side));
+      const brow=bell(ox/2.1,(oy-1.05+.19*ox)/.75),socket=bell(ox/1.22,oy/1.21);
+      const cheek=bell((u-.28+.048*v)/.145,(v+.28)/.41);
+      const hollow=bell((u-.53)/.154,(v-.11+.52*(u-.5))/.33);
+      const ridge=bell((u-.50)/.17,(v-.40+.81*(u-.45))/.14);
+      const edge=bell((v-lip(u)-.05)/.07,0);
+      const wrinkle=Math.cos(orbit*13+.65*Math.sin(ox*3))*bell((orbit-2.05)/.64,0);
+      const nasolabial=bell((nose-1.33)/.53,0);
+      const dxSkin=.121*brow-.043*socket+.089*cheek-.103*hollow+.052*ridge+.017*edge+
+        .013*wrinkle+.052*nasolabial-.102*bell(dx,dy);
+      return {x:side*(radius+dxSkin),nose,orbit,brow,cheek,hollow,ridge,edge,wrinkle,nasolabial};
+    }
+    const steps=s.distant?35:100,sides=s.distant?20:60;
+    const start=s.positions.length/3;
+    for(let i=0;i<=steps;i++){
+      const u=mix(-.115,1.013,i/steps),bottom=lip(u)-.11*(1-smooth(.75,1,u)),top=contour(u,2);
+      for(let j=0;j<=sides;j++){
+        const theta=tau*j/sides,sn=Math.sin(theta),cs=Math.cos(theta);
+        const v=mix(bottom,top,(sn+1)*.5);
+        const q=sample(u,v),x=Math.sign(cs)*q.x;
+        const stripe=bell((v-ey-.35*(ez-u)-.095*Math.sin(u*15))/.239,(u-ez)/.32);
+        const blaze=bell((v-ey-.39+.53*u)/.117,(u-ez)/.39);
+        const keratin=beak?smooth(beak-.032,beak+.016,u-.113*(v+.36)+.024*Math.cos(v*8)):0;
+        let col=tint(p[0],p[1],smooth(-.58,.06,v+.13*Math.sin(u*10)));
+        col=tint(col,p[2],smooth(.0,.85,v)*.88);
+        col=tint(col,p[3],clamp(.83*stripe+.46*q.hollow+.13*q.cheek+.24*q.wrinkle,0,.9));
+        col=tint(col,mask,.62*blaze+.29*q.ridge);
+        col=tint(col,p[4],.22*q.brow+.34*q.nasolabial);
+        col=tint(col,tint(0x34271e,0xc89962,.23+.47*smooth(-.94,.18,v)+.095*Math.sin(v*43+u*9)),keratin);
+        col=tint(col,0x201814,.78*smooth(.16,-.02,v-lip(u))*smooth(.23,.57,u));
+        col=tint(col,0x130f0c,smooth(1.28,.62,q.nose));
+        col=tint(col,p[3],.83*smooth(2.9,1.66,q.orbit));
+        s.hide=.61-.56*keratin;
+        s.vertex(w*x,y+v*h,z+u*l,col,r.skull,u,j/sides);
+        if(j<sides&&i<steps){
+          const a=start+i*(sides+1)+j,b=a+sides+1;
+          s.indices.push(a,a+1,b,a+1,b+1,b);
+        }
+      }
+      s.seams.push([start+i*(sides+1),start+i*(sides+1)+sides]);
+    }
+    // The back ring is buried in the neck. Close the tip with a small cap.
+    const end=start+steps*(sides+1),tip=s.vertex(0,y+(lip(1)+.003)*h,z+1.014*l,p[3],r.skull,1,.5);
+    for(let j=0;j<sides;j++)s.indices.push(tip,end+j,end+j+1);
+    s.hide=.48;
+    const jaw=[[-.07,.39,.24],[.04,.66,.46],[.16,.836,.51],[.28,.846,.447],[.42,.728,.35],[.59,.651,.26],
+      [.76,bill*.78,.20],[.89,bill*.88,.18],[.96,bill*.69,.14],[.993,bill*.19,.052],[.996,.007,.008]];
+    tube(jaw.map(([u,b,deep])=>[0,lip(u)-deep*.44-(hunter?.085:.042),hook?u*.946:u,b,deep]),r.jaw,
+      (t,c,v,x,yy,zz)=>{
+        const u=(zz-z)/l;
+        let col=tint(p[0],p[1],.83*smooth(-.75,.31,v));
+        if(beak)col=tint(col,0x896748,.85*smooth(beak-.085,beak+.044,u));
+        return tint(col,0x31201a,.92*smooth(.38,.89,v)*smooth(.26,.57,u));
+      },32,5,.68,true);
+    s.hide=0;
+    tube([[0,-.46,.21,.49,.13],[0,lip(.51)-.06,.51,.41,.083],
+      [0,lip(.76)-.08,.76,bill*.54,.064],[0,lip(.94)-.09,.94,bill*.49,.055],
+      [0,lip(.98)-.105,.98,.015,.02]].map(([x,a,u,b,c])=>[x,a,hook?.87*u:u,b,c]),r.jaw,0x582e28,16,3,.79,true);
+    for(const side of [-1,1]){
+      orbitalSurface(side);
+      if(d.landmark==="tooth rake"){
+        for(let j=0;j<14;j++)s.oval(side*w*(.04+j*.085),y+h*(lip(.975)-.085),
+          z+l*(.988-.042*(j/13)**2),w*.04,h*.122,l*.015,r.skull,0xe8d7af,0,8,5);
+      }else if(hunter||giant&&d.landmark!=="arched neck"){
+        const n=hunter?16:7;
+        for(let j=0;j<n;j++){
+          const t=j/(n-1),u=mix(hunter?.405:.823,.969,t);
+          const x=side*w*contour(u,1)*.63,root=y+h*(lip(u)+.051),zz=z+l*u;
+          const len=h*(hunter?.22:.145)*(.71+.28*Math.sin(3.2*t)+.12*Math.cos(4*j));
+          const rad=Math.min(len*.34,l*(hunter?.014:.008));
+          horn(s,r.skull,[[x,root,zz,rad,rad],[x,root-len*.45,zz,rad*.79,rad*.77],
+            [x-side*rad*.26,root-len,zz-rad*(hunter?.86:.08),rad*.12,rad*.1]],0xceb68e,0xf5e1b9,9);
+        }
+      }
+    }
+    // The sclera, iris, pupil and wet cornea share a curved disk. Its rim
+    // follows the actual orbital wall. Both lids meet over it as it closes.
+    function orbitalSurface(side) {
+      const segments=s.distant?16:48;
+      const layers=[.0001,.23,.399,.44,.53,.68,.77,.84,.94,1,1.13,1.27,1.49,1.72,1.94,2.12];
+      const first=s.positions.length/3;
+      for(const [k,radius] of layers.entries()){
+        for(let j=0;j<=segments;j++){
+          const a=tau*j/segments,dx=Math.cos(a)*radius,dy=Math.sin(a)*radius;
+          const open=dy*(.755+.245*smooth(1,1.8,radius))-.104*dx;
+          const u=ez+dx*er/l,v=ey+open*er/h;
+          const q=sample(u,v);
+          const dome=.98-.54*radius*radius;
+          const lift=k<9?dome:[.55,.62,.45,.09,-.14,-.22,-.28][k-9];
+          const height=er*lift;
+          const grain=.48+.18*Math.sin(a*25)+.17*Math.cos(a*13)+.06*Math.cos(a*46);
+          let col=k<4?0x080605:k<7?tint(0x421f0d,iris,grain*(1-.71*dy)):0x1e140f;
+          if(k>9)col=tint(p[3],p[1],.13+.13*grain+.09*dy);
+          s.hide=k<9?-1:.29;
+          const index=s.vertex(side*(w*q.x+height),y+v*h,z+u*l,col,r.skull,dx,dy);
+          (s.blinks ||= []).push([index,-dy*er*.755*(1-smooth(.99,1.91,radius))]);
+          if(j<segments&&k<layers.length-1){
+            const b=index+segments+1;
+            if(side>0)s.indices.push(index,index+1,b,index+1,b+1,b);
+            else s.indices.push(index,b,index+1,index+1,b,b+1);
+          }
+        }
+        s.seams.push([first+k*(segments+1),first+k*(segments+1)+segments]);
+      }
+    }
+    if(d.landmark==="beak crest"){
+      s.hide=.48;
+      crest([[0,.31,.31,.45,.27],[0,.79,.294,.52,.32],[0,1.07,.304,.47,.32],[0,1.43,.26,.25,.25],
+        [0,1.51,.13,.016,.02]],d.accent,p[2],18);
+    }
+    if(d.landmark==="longirostrine"||d.feathers==="coat"){
+      s.hide=.38;
+      for(let i=0;i<6;i++){
+        const u=.41+i*.054;
+        s.oval(0,y+h*(contour(u,2)-.038),z+l*u,w*.165,h*(.154-i*.012),l*.04,r.skull,
+          tint(d.accent,p[2],.47+i*.08),.05,12,7);
+      }
+    }
+    s.hide=0;
+  }
+
   function duckHead(s,d,rig) {
     const {headZ:z,headY:y,headWidth:w,headDepth:h,headLength:l}=d, {tube,crest}=skullTools(s,d,rig);
     const pal=d.pigments,bill=d.landmark==="wide bill"?1.25:d.landmark==="thumb spike"?.68:.88;
-    s.hide=.74;
-    tube([[0,0,-.04,.48,.55],[0,.10,.10,.87,.88],[0,.08,.27,1,.99],
-      [0,-.07,.43,.82,.78],[0,-.32,.59,.63,.56],[0,-.49,.72,.61,.39],
-      [0,-.55,.86,bill,.30],[0,-.54,.965,bill*.96,.24],[0,-.56,1.008,bill*.49,.13],[0,-.56,1.013,.05,.04]],
-      rig.skull,(t,c,v)=>tint(tint(pal[0],pal[1],smooth(-.65,.07,v)),pal[2],smooth(.15,.78,v)*.78),22,4,.80,true);
-    tube([[0,-.34,.05,.55,.39],[0,-.64,.29,.83,.33],[0,-.84,.54,.59,.25],
-      [0,-.81,.74,.53,.16],[0,-.79,.90,bill*.82,.145],[0,-.74,.986,bill*.55,.105],[0,-.73,1.0,.05,.03]],
-      rig.jaw,tint(pal[0],pal[1],.38),18,3,.74,true);
-    s.hide=0;
-    tube([[0,-.55,.74,bill*.62,.21],[0,-.54,.85,bill*1.015,.29],[0,-.53,.95,bill*1.008,.265],
-      [0,-.55,1.014,bill*.50,.135],[0,-.61,1.018,.035,.035]],
-      rig.skull,tint(0x746a54,pal[0],.32),18,3,.6,true);
-    for (const side of [-1,1]) {
-      eye(s,rig.skull,side,w*.972,y+h*.25,z+l*.265,w*.085,h*.137,l*.059,pal);
-      s.oval(side*w*.64,y-h*.23,z+l*.638,w*.031,h*.079,l*.037,rig.skull,0x493c31,-.12,9,5);
+    if(d.face)portrait(s,d,rig);
+    else{
+      s.hide=.74;
+      tube([[0,0,-.04,.48,.55],[0,.10,.10,.87,.88],[0,.08,.27,1,.99],
+        [0,-.07,.43,.82,.78],[0,-.32,.59,.63,.56],[0,-.49,.72,.61,.39],
+        [0,-.55,.86,bill,.30],[0,-.54,.965,bill*.96,.24],[0,-.56,1.008,bill*.49,.13],[0,-.56,1.013,.05,.04]],
+        rig.skull,(t,c,v)=>tint(tint(pal[0],pal[1],smooth(-.65,.07,v)),pal[2],smooth(.15,.78,v)*.78),22,4,.80,true);
+      tube([[0,-.34,.05,.55,.39],[0,-.64,.29,.83,.33],[0,-.84,.54,.59,.25],
+        [0,-.81,.74,.53,.16],[0,-.79,.90,bill*.82,.145],[0,-.74,.986,bill*.55,.105],[0,-.73,1.0,.05,.03]],
+        rig.jaw,tint(pal[0],pal[1],.38),18,3,.74,true);
+      s.hide=0;
+      tube([[0,-.55,.74,bill*.62,.21],[0,-.54,.85,bill*1.015,.29],[0,-.53,.95,bill*1.008,.265],
+        [0,-.55,1.014,bill*.50,.135],[0,-.61,1.018,.035,.035]],
+        rig.skull,tint(0x746a54,pal[0],.32),18,3,.6,true);
+      for (const side of [-1,1]) {
+        eye(s,rig.skull,side,w*.972,y+h*.25,z+l*.265,w*.085,h*.137,l*.059,pal);
+        s.oval(side*w*.64,y-h*.23,z+l*.638,w*.031,h*.079,l*.037,rig.skull,0x493c31,-.12,9,5);
+      }
     }
     if(d.landmark==="swept crest") {
       s.hide=.42;
@@ -452,7 +611,8 @@
       crest([[0,1.05,.17,.37,.32],[0,1.18,.02,.34,.31],[0,1.39,-.18,.25,.24],
         [0,1.47,-.36,.14,.12],[0,1.53,-.47,.019,.025]],d.accent,pal[2],14);
     } else if(d.landmark==="helmet crest") {
-      s.oval(0,y+h*.98,z+l*.18,w*.47,h*.99,l*.33,rig.skull,d.accent,-.14,22,14);
+      s.oval(0,y+h*.98,z+l*.18,w*.47,h*.99,l*.33,rig.skull,d.face?
+        (t,c,v)=>tint(tint(pal[2],d.accent,smooth(-.36,.55,v)),pal[4],smooth(.66,1,v)):d.accent,-.14,22,14);
     } else if(d.landmark==="orbital ridge") {
       crest([[0,.65,.15,.61,.30],[0,.88,.24,.78,.32],
         [0,.95,.34,.73,.27],[0,.72,.45,.23,.16],[0,.55,.51,.03,.05]],d.accent,pal[2],16);
@@ -463,6 +623,7 @@
     }
   }
   function sauropodHead(s,d,r) {
+    if(d.face)return portrait(s,d,r);
     const {headZ:z,headY:y,headWidth:w,headDepth:h,headLength:l}=d;
     const {tube}=skullTools(s,d,r),p=d.pigments,rake=d.landmark==="tooth rake",tall=d.landmark==="arched neck";
     const endWidth=rake?1.47:tall?.78:.65, noseDepth=tall?.70:.46;
@@ -495,6 +656,7 @@
     }
   }
   function smallHead(s,d,r) {
+    if(d.face)return portrait(s,d,r);
     const {headZ:z,headY:y,headWidth:w,headDepth:h,headLength:l}=d;
     const {tube}=skullTools(s,d,r),p=d.pigments,tusk=d.family==="smallbeak",wing=d.family==="bird";
     const beak=wing?.65:tusk?.76:.53, tip=tint(p[3],0x7a6852,.56);
@@ -525,6 +687,8 @@
       long=["longirostrine","fish snout"].includes(d.landmark),raptor=d.family==="raptor",weak=raptor||long;
     const snout=blade?.66:long?.48:raptor?.56:.74,depth=weak?.52:blade?.62:.85;
     const skullPaint=(t,c,v)=>tint(tint(p[0],p[1],smooth(-.83,-.04,v)),p[2],smooth(.16,.86,v)*.87);
+    if(d.face)portrait(s,d,r);
+    else {
     s.hide=.82;
     tube([[0,-.015,-.105,.40,.61],[0,.05,.012,.77,.91],[0,.14,.12,.966,1.02],
       [0,.13,.25,1.015,.94],[0,.094,.386,.85,.78],[0,.045,.54,snout*1.07,depth*1.05],
@@ -555,11 +719,12 @@
           [xx,top-h*(weak?.22:.27)*scale,zz-l*.016,.001,.001]],0xe2d5b3,0xc5b696,7);
       }
     }
+    }
     if(d.landmark==="nose horn")crest([[0,.46,.74,.26,.20],[0,1.01,.74,.22,.16],[0,1.51,.70,.03,.02]],d.accent,0xe4c793,12);
     if(d.landmark==="median horn"){
-      crest([[0,.74,.43,.52,.37],[0,1.05,.42,.49,.35],[0,1.39,.40,.35,.252],
+      crest([[0,d.face?.45:.74,.43,.52,.37],[0,1.05,.42,.49,.35],[0,1.39,.40,.35,.252],
         [0,1.59,.36,.18,.14],[0,1.70,.32,.021,.022]],d.accent,0xc2a777,14);
-    } else if(blade||long||d.feathers==="coat"){
+    } else if(!d.face&&(blade||long||d.feathers==="coat")){
       for(const side of [-1,1]){
         const n=long?5:4;
         for(let i=0;i<n;i++){
@@ -611,6 +776,8 @@
     const {headZ:z,headY:y,headWidth:w,headDepth:h,headLength:l}=d,{tube,crest}=skullTools(s,d,r),
       p=d.pigments,frill=d.family==="frill",zuul=d.family==="armor",curl=d.landmark==="curled frill";
     const rear=zuul?1.21:1,snout=zuul?.99:frill?.57:.54;
+    if(d.face)portrait(s,d,r);
+    else {
     s.hide=.72;
     tube([[0,0,-.10,.47,.49],[0,.05,.04,rear*.88,.85],[0,.12,.23,rear,1.08],
       [0,.08,.39,.87,.94],[0,-.08,.57,.72,.75],[0,-.24,.75,snout,.57],
@@ -627,10 +794,13 @@
     for(const side of [-1,1]){
       eye(s,r.skull,side,w*(zuul?1.18:.984),y+h*.24,z+l*.245,w*.078,h*.135,l*.048,p);
       s.oval(side*w*snout*.975,y-h*.145,z+l*.777,w*.047,h*.09,l*.042,r.skull,0x4a4333,-.14,9,5);
+    }
+    }
+    for(const side of [-1,1]){
       if(zuul){
-        crest([[side*.76,.45,.16,.47,.37],[side*1.05,.67,.04,.36,.29],
+        crest([[side*.71,.53,d.face?.074:.16,.46,.34],[side*1.05,.67,.04,.36,.29],
           [side*1.33,.80,-.11,.22,.17],[side*1.48,.81,-.22,.026,.025]],d.accent,0xcfb68d,13);
-        crest([[side*.81,-.39,.16,.34,.29],[side*1.13,-.54,.05,.23,.22],
+        crest([[side*(d.face?.62:.81),-.39,.16,.34,.29],[side*1.13,-.54,.05,.23,.22],
           [side*1.31,-.65,-.08,.13,.12],[side*1.43,-.70,-.15,.018,.027]],d.accent,0xcab48d,10);
       }
     }
@@ -662,7 +832,7 @@
         [x+sx*reach*(curl?.42:.61),yy+up*reach*(curl?.79:1),zz+(curl?.66:-.65)*reach,.001,.001]],
         tint(d.accent,p[4],.34),0xd3c19b,11);
     }
-    crest([[0,.37,.61,.43,.42],[0,.85,.63,.40,.39],[0,1.31,.67,.30,.31],
+    crest([[0,d.face?-.16:.37,.61,.43,.42],[0,.85,.63,.40,.39],[0,1.31,.67,.30,.31],
       [0,curl?1.88:1.57,.67,.16,.14],[0,curl?2.14:1.76,.66,.016,.022]],
       tint(p[2],d.accent,.43),0xe4c28a,16);
     for(const side of [-1,1]) crest([[side*.73,.53,.34,.26,.25],[side*.91,.78,.36,.21,.20],
@@ -722,15 +892,17 @@
     s.hide=0;
   }
   function filamentCoat(s,d,r) {
-    const heavy=d.feathers==="coat",rows=s.distant?(heavy?42:22):heavy?135:62,
-      around=s.distant?(heavy?12:7):heavy?30:15,p=d.pigments;
+    const heavy=d.feathers==="coat",rows=s.distant?(heavy?42:22):heavy?135:d.face?94:62,
+      around=s.distant?(heavy?12:7):heavy?30:d.face?19:15,p=d.pigments;
     // Small overlapping tufts follow the skin's local normal. Staggering
     // their roots and angles prevents the long rows from reading as armor.
     const hash=(x,y)=>{const n=Math.sin(x*89.42+y*163.13)*19783.5;return n-Math.floor(n);};
-    const tail=-d.tailLength*(heavy?.72:.60),end=mix(d.neck,d.headZ,heavy?.90:.63);
+    const tail=-d.tailLength*(heavy?.72:.60),end=mix(d.neck,d.headZ,d.face?.98:heavy?.90:.63);
+    const prev=s.hide;
+    if(d.face)s.hide=-2;
     for(let i=0;i<rows;i++) for(let j=0;j<around;j++){
       const n=hash(i+1,j+2),m=hash(i+72,j+21),u=(i+.080+.74*n)/rows,z=mix(tail,end,u);
-      const theta=mix(heavy?-1.91:-1.27,heavy?1.91:1.27,(j+.13+.74*m)/around);
+      const theta=mix(heavy?-1.91:d.face?-1.63:-1.27,heavy?1.91:d.face?1.63:1.27,(j+.13+.74*m)/around);
       const sn=Math.sin(theta),cs=Math.cos(theta),[cy,w,h]=outlineAt(d,z),bone=island.spineWeight(d,r,z);
       const width=Math.min(w,d.width)*(heavy?.084:.107)*(.68+.62*n),
         length=d.width*(heavy?.37:.24)*(.67+.66*m);
@@ -738,13 +910,14 @@
       const shoulder=Math.cos(z*5.7/d.width+.91*cs+Math.sin(u*8));
       const root=tint(p[2],p[1],.16+.23*n+.24*(1-cs));
       const tip=tint(root,shoulder>.54?p[4]:p[3],.22+.36*m);
-      const a=s.vertex(x-cs*width,y+sn*width,z,root,bone,0,0);
+      const a=s.vertex(x-cs*width,y+sn*width,z,root,bone,d.face?-1:0,0);
       const b=s.vertex(x+cs*width,y-sn*width,z,root,bone,1,0);
       const ridge=s.vertex(x+sn*raise*.75+cs*drift*.28,y+cs*raise*.75-sn*drift*.28,z-length*.38,
-        tint(root,tip,.4),bone,.5,.40);
-      const c=s.vertex(x+sn*raise+cs*drift,y+cs*raise-sn*drift,z-length,tip,bone,.5,1);
+        tint(root,tip,.4),bone,d.face?0:.5,.40);
+      const c=s.vertex(x+sn*raise+cs*drift,y+cs*raise-sn*drift,z-length,tip,bone,d.face?0:.5,1);
       s.indices.push(a,b,ridge,b,c,ridge,c,a,ridge);
     }
+    s.hide=prev;
   }
   function plumage(s,d,r){
     const p=d.pigments,tex=[p[2],p[3],d.accent||p[4]];
@@ -774,6 +947,23 @@
     if(d.family==="alpha"){indominusScutes(s,d,rig);return;}
     if(d.family==="delta"){distortusFolds(s,d,rig);return;}
     if(d.feathers){plumage(s,d,rig);return;}
+    if(d.backRidge){
+      const rows=[];
+      for(let i=0;i<=36;i++){
+        const t=i/36,z=mix(-d.tailLength*.405,d.headZ*.894,t);
+        const [y,w,h]=outlineAt(d,z),height=d.depth*(.33+.067*Math.sin(9*t))*Math.sin(Math.PI*t)**.59;
+        rows.push([0,y+h*.91+height*.43,z,w*.088,height*.57+.14*h,rig.spine(z)]);
+      }
+      s.hide=.58;
+      s.tube(rows,(t,c,v)=>tint(d.pigments[2],d.backRidge,.21+.66*smooth(-.24,.99,v)),16,2,1,true);
+      for(let i=0;i<26;i++){
+        const t=i/26,z=-d.tailLength*mix(.88,.348,t),[y,w,h]=outlineAt(d,z),b=island.spineWeight(d,rig,z);
+        const size=d.depth*(.036+.088*t),base=sz=>y+h+sz*size;
+        horn(s,b,[[0,base(-.56),z,size*.32,size*.86],[0,base(.38),z-size*.13,size*.3,size*.7],
+          [0,base(1),z-size*.58,.002,.003]],d.pigments[2],d.backRidge,9);
+      }
+      s.hide=0;return;
+    }
     // Small overlapping scutes break the dorsal highlight.
     for (let i=0;i<20;i++) {
       const z=mix(-d.tailLength*.53,d.trunk*.54,i/19),[cy,w,h]=outlineAt(d,z);
@@ -790,7 +980,18 @@
       s.oval(0,y+h*.69,z+l*(arch?.64:.23),w*(dome?1.2:.84),h*(dome?1.55:.68),
         l*(arch?.33:.42),r.skull,color,0,20,12);
     }
-    if(["brow crests","brow ridges","double crest","five horns","horned frill","nasal horn"].includes(mark)){
+    if(mark==="double crest"&&d.face) {
+      // Paired, thin longitudinal blades grow from the bridge.
+      s.hide=.36;
+      for(const sign of [-1,1]) {
+        const blade=[[.16,.76,.14],[.235,1.12,.36],[.32,1.22,.42],[.44,1.07,.49],
+          [.58,.84,.43],[.69,.64,.272],[.77,.46,.055]].map(([u,v,g])=>
+          [sign*w*(.61-u*.4),y+h*v,z+l*u,w*.081,h*g,r.skull]);
+        s.tube(blade,(t,c,v)=>tint(tint(pigment(d.pigments[2]),0xbf532b,smooth(-1,.4,v)),
+          0xe5ba73,smooth(.62,.99,v)),16,5,.83,true);
+      }
+      s.hide=0;
+    }else if(["brow crests","brow ridges","double crest","five horns","horned frill","nasal horn"].includes(mark)){
       const nasal=mark==="nasal horn",crest=mark==="double crest";
       for(const side of nasal?[0]:[-1,1]){
         const x=side*w*.74,baseZ=z+l*(nasal?.71:.25);
@@ -903,14 +1104,17 @@
     mesh.boundingSphere=model.geometry.boundingSphere.clone();mesh.boundingSphere.radius*=1.25;group.add(mesh);
     const body=bones[r.body],neck=bones[r.neck],upper=bones[r.upper],head=bones[r.skull],jaw=bones[r.jaw];
     const offsets=r.legs.map(leg=>(leg.side===1?.5:0)+(leg.front?.67:0));
-    const {feet,solve}=groundContacts(T,bones,r),habit=habits[d.habit];
+    const {feet,solve,support,setLandGeometry}=island.makeLandFeet(T,mesh,r,d),habit=habits[d.habit];
     const pose=island.makeLandPose(T,d,head,neck,key);
     const weight=clamp(d.hipHeight/4,0,1);
     const pace=d.stride,turnRadius=Math.max(pace*.4,...r.legs.map(l=>Math.hypot(l.ballX,l.ballZ)));
     let ground=null,last=null,gait=tone*.63,locomotion=0,lower=0,lastYaw=0,turnAmount=0,previous="",stateSince=0;
     let lastX=NaN,lastZ=NaN,beltX=0,beltZ=0,headLag=0,run=0;
     function animate(time,speed=0,state="idle",phase=0,terrain) {
-      if(state==="stunned"&&previous===state&&last!==null&&time>=last)return;
+      if(state==="stunned"&&previous===state&&last!==null&&time>=last){
+        if(feet[0].floor!==undefined)return;
+        time=last;
+      }
       island.blinkEyes(material,time,phase+tone,state);
       const yaw=terrain?.yaw??group.rotation.y,scale=Math.max(.08,terrain?.scale??group.scale.x),sy=Math.sin(yaw),cy=Math.cos(yaw);
       const getGround=typeof terrain==="function"?terrain:terrain?.ground||ground;
@@ -1003,7 +1207,7 @@
       for(const arm of r.arms){
         const side=arm.side,osc=wave*side;
         // Carry scythe claws forward, high enough to clear a rising slope.
-        const raise=d.feathers==="wing"?.085:d.arm>1?(d.family==="claw"?.44:.29):d.arm>.8?.14:0;
+        const raise=d.feathers==="wing"?.085:d.family==="claw"&&d.arm>.94?.44:d.arm>1?.29:d.arm>.8?.14:0;
         const pluck=d.habit==="pluck"?(.046+.096*Math.max(0,Math.sin(time*1.95+w+side)))*(graze?1.5:1):0;
         const inner=heavy?.091*Math.sin(time*1.9+w+side*1.4):0;
         const grasp=d.habit==="track"?.106*(.5+.5*Math.sin(time*.89+w+side*1.1)):0;
@@ -1037,23 +1241,24 @@
         const swing=foot.progress<1;
         if(swing){
           foot.progress=Math.min(1,foot.progress+dt/foot.duration);
-          const u=smooth(0,1,foot.progress);
+          const u=smooth(.14,.86,foot.progress);
           foot.x=mix(foot.fromX,foot.toX,u);foot.z=mix(foot.fromZ,foot.toZ,u);
           foot.yaw=foot.fromYaw+angleOf(foot.toYaw-foot.fromYaw)*u;
-          lift=Math.sin(Math.PI*foot.progress)**2*l.h*(d.biped?.113+run*.053:.078+run*.022);
+          lift=Math.sin(Math.PI*foot.progress)**1.45*l.h*(d.biped?.113+run*.053:.078+run*.022);
         }
+        const rollOff=(d.toeRoll??(d.biped?.19:.08))*Math.sin(foot.progress*tau)*Math.sin(foot.progress*Math.PI);
         if(reset||state==="stunned"||swing||foot.floor===undefined||!getGround){
           foot.floor=getGround?getGround(foot.x,foot.z):base;
           const sample=l.h*(d.biped?.18:.12)*scale,ss=Math.sin(foot.yaw),cc=Math.cos(foot.yaw);
           foot.pitch=getGround?-Math.atan(clamp((getGround(foot.x+ss*sample,foot.z+cc*sample)-foot.floor)/sample,-.60,.60)):0;
           foot.roll=getGround?Math.atan(clamp((getGround(foot.x+cc*sample,foot.z-ss*sample)-foot.floor)/sample,-.60,.60)):0;
           foot.pad=l.ballY*Math.sqrt(1+Math.tan(foot.pitch)**2+Math.tan(foot.roll)**2);
+          support(foot,getGround,scale,rollOff);
         }
         const wx=(foot.x-x)/scale,wz=(foot.z-z)/scale;
         if(d.habit==="step"&&l.front&&l.side===1&&locomotion<.12&&(state==="idle"||state==="graze")&&!lookUp&&!down){
           lift+=l.h*.22*smooth(.78,.98,Math.sin(time*1.07+w));
         }
-        const rollOff=(d.toeRoll??(d.biped?.19:.08))*Math.sin(foot.progress*tau)*Math.sin(foot.progress*Math.PI);
         const frontLift=l.front?push*.055*(l.z-d.hip[0]):0;
         bones[l.hip].position.x=l.x+body.position.x+(l.z-d.hip[0])*body.rotation.y;
         bones[l.hip].position.z=l.z-l.x*body.rotation.y;
@@ -1072,7 +1277,7 @@
       mesh.boundingSphere.radius*=1.25;
       trimTemplates(cache);
     }
-    return {group,mesh,animate,setViewDistance:adaptive?setViewDistance:undefined,
+    return {group,mesh,animate,setLandGeometry,setViewDistance:adaptive?setViewDistance:undefined,
       setGroundSampler(fn){ground=fn;last=null;},dispose(){
       if(disposed)return;
       disposed=true;skeleton.dispose();material.dispose();model.users--;trimTemplates(cache);

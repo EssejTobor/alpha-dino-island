@@ -1,5 +1,5 @@
 (window.DinoIsland.fieldGuide ||= {})["jobaria"] = Object.freeze({
-  "scientificName": "Jobaria",
+  "scientificName": "Jobaria tiguidensis",
   "pronunciation": "joh-BAR-ee-uh",
   "meaning": "Named for Jobar, a creature in local legend",
   "classification": "Sauropod dinosaur",
@@ -7,6 +7,7 @@
   "age": "Possibly around 165 million years ago",
   "length": "About 21 m",
   "height": "Around 4.6 m at the hips",
+  "mass": "Roughly 20 tonnes in an early reconstruction",
   "diet": "Plants",
   "range": "Niger",
   "habitat": "Floodplains with winding rivers and temporary lakes",
@@ -22,6 +23,7 @@
     ["University of Chicago · skeleton and dimensions", "https://paulsereno.uchicago.edu/exhibits_casts/african_dinosaurs/jobaria/"],
     ["Rauhut and López-Arbarello · revised age of the rocks", "https://www.sciencedirect.com/science/article/abs/pii/S0031018208005919"],
     ["International Commission on Stratigraphy · geological dates", "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf#page=1"],
-    ["Geological lexicon of Niger · Tiouraren landscape", "https://nigerlex.geolex.org/formations/Tiouraren%20Fm"]
+    ["Geological lexicon of Niger · Tiouraren landscape", "https://nigerlex.geolex.org/formations/Tiouraren%20Fm"],
+    ["University of Chicago · size and balance", "https://paulsereno.uchicago.edu/discoveries/jobaria_tiguidensis/jobaria_and_the_elephant/"]
   ]
 });

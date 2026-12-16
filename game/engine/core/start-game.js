@@ -95,7 +95,8 @@
       game.r.completed.clear();game.trackSightings=false;game.trackedId=null;game.nextBearing=0;Object.assign(game.player,game.park.start,{pitch:0});
       game.clearInput();game.toastUntil=0;game.walked=0;game.callAt=16;game.equipment.reset();game.pilot.reset();
       game.park.stream(game.player.x,game.player.z);
-      game.wildlife.reset(next,game.player,null,0,placement);game.resetSupplies(next);
+      game.population=placement||I.placementDefaults;
+      game.wildlife.reset(next,game.player,null,0,game.population);game.resetSupplies(next);
       game.sequence=0;game.nextCheckpoint=8;game.hugPending=false;game.portableStatus="";
       game.park.relays.forEach(p=>game.park.setRelayPower?.(p.id,0));
       game.ui.stats(game.r);game.$("toast").hidden=true;
@@ -105,9 +106,9 @@
       if(game.editorMode) return game.editor.play();
       if(game.worldId) game.checkpoint();
       game.equipment.unlockAudio();game.equipment.suspend(false);reset(seed);
-      game.worldId=game.r.seed.toString(36)+"-"+crypto.getRandomValues(new Uint32Array(2)).join("-");
+      game.worldId=game.newWorldId();
       if(flight){setPhase("arrival");game.equipment.arrival(0);}else game.land();
-      game.checkpoint();game.notice("Use Save World for a portable copy.");
+      game.checkpoint();
     }
     game.subEmitter = new T.Vector3();
     function tick(dt){

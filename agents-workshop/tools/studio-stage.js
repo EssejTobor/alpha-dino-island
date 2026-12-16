@@ -85,7 +85,35 @@ window.createStudioStage=function(canvas) {
   let model,spec,key,helper,span=1,token=0,lighting="day",details;
   let yaw=1.02,pitch=.15,zoom=1,view="angle",faceRadius=.1;
   const center=new V(),size=new V(),target=new V(),pan=new V(),direction=new V();
-  const options={grid:false,person:false,bones:false,wire:false};
+  const options={grid:false,person:false,bones:false,wire:false,contact:false,clay:false};
+  const neutral=new T.MeshStandardMaterial({color:0xcebfa7,roughness:.84,side:T.DoubleSide});
+  const originals=new Map();
+  // Sample the deformed model itself, including the tail and the jaw. Bone
+  // heights miss contact failures on meshes fitted to a different skeleton.
+  const dots=new T.BufferGeometry(),samples=4096,point=new V();
+  const positions=new T.BufferAttribute(new Float32Array(3*samples),3);
+  const colours=new T.BufferAttribute(new Float32Array(3*samples),3);
+  dots.setAttribute("position",positions);dots.setAttribute("color",colours);
+  const trace=new T.Points(dots,new T.PointsMaterial({vertexColors:true,size:4,sizeAttenuation:false,depthTest:false,depthWrite:false}));
+  trace.visible=false;trace.frustumCulled=false;trace.renderOrder=12;scene.add(trace);
+  let clearance=null,dirty=true;
+  function contacts(){
+    if(!dirty||!trace.visible)return;
+    dirty=false;let count=0,min=Infinity;
+    for(const mesh of originals.keys()){
+      const total=mesh.geometry.attributes.position.count;
+      for(let i=0;i<total;i++){
+        mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld);
+        min=Math.min(min,point.y);
+        if(point.y>.025||count===samples)continue;
+        positions.setXYZ(count,point.x,point.y,point.z);
+        if(point.y<-.015)colours.setXYZ(count,1,.043,.023);
+        else colours.setXYZ(count,.06,1,.53);
+        count++;
+      }
+    }
+    dots.setDrawRange(0,count);positions.needsUpdate=colours.needsUpdate=true;clearance=min;
+  }
   function setupFloor(){
     deck.position.set(0,spec.aquatic?center.y-Math.max(size.y*.8,span*.17):0,center.z);
     floor.scale.setScalar(span*10);
@@ -100,20 +128,29 @@ window.createStudioStage=function(canvas) {
     light(lighting);
   }
   function display(){
-    grid.visible=options.grid;person.visible=options.person;
+    trace.visible=!!model&&options.contact&&!spec.aquatic;dirty=true;
+    grid.visible=options.grid||trace.visible;person.visible=options.person;
     if(!model)return;
-    model.group.traverse(m=>{if(m.isMesh)for(const mat of [m.material].flat())mat.wireframe=options.wire;});
+    for(const [m,source] of originals){
+      m.material=options.clay?neutral:source;
+      for(const mat of [m.material].flat())mat.wireframe=options.wire;
+    }
     if(helper)helper.visible=options.bones;
   }
   function release(){
     if(helper){scene.remove(helper);helper.dispose();helper=null;}
     if(!model)return;
     // The local art loader can return a shared material on the next selection.
-    model.group.traverse(m=>{if(m.isMesh)for(const mat of [m.material].flat())mat.wireframe=false;});
+    for(const [m,source] of originals){
+      m.material=source;
+      for(const mat of [source].flat())mat.wireframe=false;
+    }
+    originals.clear();trace.visible=false;clearance=null;
     scene.remove(model.group);model.dispose();model=null;
   }
   const wait=()=>new Promise(resolve=>setTimeout(resolve,16));
   async function install(id,entry,detail,variant) {
+    const start=performance.now();
     const ticket=++token;
     release();
     key=id;spec=entry;details=null;
@@ -123,7 +160,13 @@ window.createStudioStage=function(canvas) {
     if(ticket!==token)return;
     if(visitor){
       const group=new T.Group(),skin=I.makeSafariSkin(T,id,group);
-      model={group,mesh:skin.mesh,animate(){},dispose:skin.dispose};
+      const pose=I.makeVisitorPose(T,skin);
+      model={group,mesh:skin.mesh,animate(t,v,state){
+        if(state!=="visit")return;
+        const elapsed=t%4;
+        const travelled=Math.min(3.82,Math.max(0,elapsed-.17)*3.2);
+        group.position.y=pose(travelled,3.82-travelled,Math.max(0,elapsed-.17-3.82/3.2));
+      },dispose:skin.dispose};
     }else if(study) model=I.makeReferencePlesiosaurus(T);
     else if(detail==="candidate") model=I.makeLandStudy(T,id,variant);
     else model=I.makeCreature(T,id,variant);
@@ -141,6 +184,7 @@ window.createStudioStage=function(canvas) {
     const textures=new Set(),geometry=new Set(),materials=new Set();
     a.group.traverse(m=>{
       if(!m.isMesh)return;
+      originals.set(m,m.material);
       geometry.add(m.geometry);
       for(const mat of [m.material].flat()){
         materials.add(mat);
@@ -171,6 +215,7 @@ window.createStudioStage=function(canvas) {
     const tri=[...geometry].reduce((n,g)=>n+(g.index?.count||g.attributes.position.count)/3,0);
     const bytes=[...geometry].reduce((n,g)=>n+Object.values(g.attributes).reduce((k,v)=>k+v.array.byteLength,g.index?.array.byteLength||0),0);
     details={triangles:tri,bones:a.mesh.skeleton?.bones.length||0,materials:materials.size,
+      textures:textures.size,loadMs:performance.now()-start,
       bytes,width:size.x,height:size.y,length:size.z,adaptive:!!a.setViewDistance,source:a.mesh.userData.archiveSource};
     return details;
   }
@@ -183,7 +228,7 @@ window.createStudioStage=function(canvas) {
   function draw(minimum=0){
     if(!model||!details)return;
     const a=model.group;
-    a.updateMatrixWorld(true);target.copy(center);
+    a.updateMatrixWorld(true);target.copy(center);contacts();
     let framing=Math.max(size.y*1.54,size.x*.87,span*.34,(size.z+.21*size.x)*1.23/camera.aspect);
     if(view==="face"){
       const skull=model.mesh.skeleton?.getBoneByName("skull");
@@ -193,7 +238,17 @@ window.createStudioStage=function(canvas) {
         if(!spec.aquatic&&(I.originalBuilds[key]||I.landDesigns[key]&&!I.speciesArt[key]))
           target.addScaledVector(muzzle,faceRadius*.42);
       }else target.z+=size.z*.354;
-      framing=Math.max(faceRadius*1.41,faceRadius*1.89/camera.aspect);
+      // A transferred skull pivot can lie below a supplied animal's mouth.
+      // Find the centre of the muzzle on the posed mesh instead.
+      if(details.source&&!spec.aquatic){
+        const m=model.mesh,t=new V();let n=0;
+        for(let i=0;i<m.geometry.attributes.position.count;i+=3){
+          m.getVertexPosition(i,point).applyMatrix4(m.matrixWorld);
+          if(point.distanceToSquared(target)<faceRadius**2*1.28){t.add(point);n++;}
+        }
+        if(n)target.lerp(t.divideScalar(n),.78);
+      }
+      framing=Math.max(faceRadius*1.65,faceRadius*2.05/camera.aspect);
     }else if(options.person){
       framing=Math.max(framing,2.55,(size.z+1.25)*1.32/camera.aspect);
       target.y=Math.max(center.y,deck.position.y+.85);
@@ -242,6 +297,7 @@ window.createStudioStage=function(canvas) {
         model.group.position.z=travel;
       }
       model.animate(t,v,state,phase);
+      dirty=true;
       if(model.setGroundSampler)model.group.position.z=0;
     },
     sync(other){
@@ -252,10 +308,11 @@ window.createStudioStage=function(canvas) {
     get cameraState(){return {yaw,pitch,zoom,view,pan,span};},
     get framing(){return Math.max(size.y*1.54,size.x*.87,span*.34,(size.z+.21*size.x)*1.23/camera.aspect);},
     get memory(){return {...renderer.info.memory};},
+    get clearance(){return trace.visible?clearance:null;},
     get model(){return model;},
     clear(){token++;release();details=null;},
     dispose(){
-      token++;release();observer.disconnect();background.dispose();sun.shadow.dispose();
+      token++;release();observer.disconnect();background.dispose();sun.shadow.dispose();neutral.dispose();
       scene.traverse(m=>{m.geometry?.dispose();m.material?.map?.dispose();m.material?.dispose();});
       renderer.dispose();
     }

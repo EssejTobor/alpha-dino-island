@@ -1,5 +1,5 @@
 (window.DinoIsland.fieldGuide ||= {})["sarcosuchus"] = Object.freeze({
-  "scientificName": "Sarcosuchus",
+  "scientificName": "Sarcosuchus imperator",
   "pronunciation": "sar-koh-SOO-kus",
   "meaning": "Flesh crocodile",
   "classification": "Crocodyliform · crocodile relative",
@@ -12,15 +12,16 @@
   "habitat": "Rivers",
   "features": "Long jaws with stout teeth and a swollen snout tip",
   "facts": [
-    "A giant crocodile cousin shared rivers with dinosaurs.",
-    "The end of its nose swelled into a big bump.",
-    "Today those river fossils lie in a desert!"
+    "Imagine a crocodile cousin with over a hundred teeth!",
+    "The tip of its nose swelled into a big bump.",
+    "Today its ancient riverbed is in the Sahara Desert."
   ],
-  "grownUp": "The unusually long snout makes it tricky to estimate body size. Scientists comparing head width with living crocodilians arrived at smaller estimates than earlier studies.",
+  "grownUp": "How long is an animal if all you have is a skull? Sarcosuchus had an unusually long snout. Using head width to compare it with living crocodilians gives smaller body estimates than using skull length.",
   "sources": [
     ["Tampa Bay Times education guide · pronunciation and name", "https://www.nieonline.com/tbtimes/downloads/supplements/dinosaurs_lr.pdf#page=13"],
     ["University of Chicago · river habitat", "https://paulsereno.uchicago.edu/exhibits_casts/african_crocs/sarcosuchus/"],
     ["Science · jaws, diet and early estimates", "https://pubmed.ncbi.nlm.nih.gov/11679634/"],
-    ["O’Brien and colleagues · head width and size models", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7671145/"]
+    ["O’Brien and colleagues · head width and size models", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7671145/"],
+    ["University of Chicago · skull and discovery", "https://chronicle.uchicago.edu/011101/supercroc.shtml"]
   ]
 });

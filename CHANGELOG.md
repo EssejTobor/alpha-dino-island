@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.5.0"
+version: "0.5.2"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-15 8:57 PM EST
+updated: 2026-12-15 10:03 PM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,16 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Wildlife and saved worlds playtest — 2026-12-15
+
+The [six-stage working build](plans/now.md#first-milestone--tune-a-world-and-play-it) replaces the three fixed opening animals with one optional sighting. The game and editor share seeded spacing and encounter rules. The helicopter shows existing wildlife farther away as it climbs. The new **Saved worlds** menu supports separate outings on one seed, deletion with confirmation and portable copies. Previous saves stay untouched and need the game version that created them.
+
+Checks covered 30 walking routes, full turns on two detail settings, flight, diving, rescue and full offline browser restarts in Chrome and Edge. Family review is pending. The accepted game version is unchanged.
+
+## Animal review checkpoint — 2026-12-15
+
+The working copy adds a [proposed 50-animal review group](agents-workshop/notes/animal-review.md), clay and ground inspection, 23 original portrait studies in play, motion corrections on supplied rigs, swimming refinements and shared notebook guides. Edge opened 83 Studio entries. Chrome and Edge each opened all 79 real guides in offline copies. The user paused further development. No species added or release accepted.
 
 ## Dinosaur Studio — 2026-12-15
 

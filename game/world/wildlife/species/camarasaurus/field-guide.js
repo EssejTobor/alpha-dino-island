@@ -14,14 +14,15 @@
   "habitat": "River floodplains",
   "features": "Boxy head, rounded snout and large spoon-shaped teeth",
   "facts": [
-    "Look at that short, square head.",
+    "Look at that short, boxy head.",
     "Its teeth were shaped like little spoons.",
-    "Some neck bones had air spaces inside!"
+    "Some neck bones had hollow spaces inside."
   ],
-  "grownUp": "Those spaces explain the name. One fossil hip bone from Utah even has marks that may have come from the teeth of Allosaurus.",
+  "grownUp": "The chambers inside its bones inspired the name. Tooth marks on the bones of its back and tail tell another story. A meat eater fed on it, though the marks alone can’t tell us whether it hunted or scavenged.",
   "sources": [
     ["Natural History Museum · pronunciation and facts", "https://www.nhm.ac.uk/discover/dino-directory/camarasaurus.html"],
     ["US National Park Service · floodplain habitat", "https://www.nps.gov/dino/learn/nature/morrison-formation.htm"],
-    ["Natural History Museum of Utah · pronunciation and dimensions", "https://nhmu.utah.edu/camarasaurus"]
+    ["Natural History Museum of Utah · pronunciation and dimensions", "https://nhmu.utah.edu/camarasaurus"],
+    ["PeerJ · tooth marks on sauropod fossils", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10655710/"]
   ]
 });

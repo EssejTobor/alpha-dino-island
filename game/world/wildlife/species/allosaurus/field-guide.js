@@ -8,18 +8,19 @@
   "length": "About 9–10 m",
   "mass": "One estimate is 2.7 tonnes",
   "diet": "Meat",
-  "range": "Western United States and western Europe",
+  "range": "Western United States and Portugal",
   "habitat": "River floodplains",
   "features": "Brow horns, three-fingered hands and saw-edged teeth",
   "facts": [
-    "Check above the eyes for little horns.",
+    "Can you find the little horns above its eyes?",
     "Each hand had three fingers.",
-    "Stegosaurus lived in the same world as this hunter."
+    "Its teeth had tiny points along the edges, like a saw."
   ],
-  "grownUp": "Finding several skeletons together has led to suggestions that Allosaurus hunted in groups. Other explanations could fit the fossils, so a pack hunt is still a guess.",
+  "grownUp": "Allosaurus shared its floodplains with Stegosaurus. Finding several Allosaurus skeletons together has led to suggestions of group hunting, but other explanations fit too. What clues might a trail of footprints add?",
   "sources": [
     ["Natural History Museum · pronunciation and facts", "https://www.nhm.ac.uk/discover/dino-directory/Allosaurus.html"],
     ["US National Park Service · floodplain habitat", "https://www.nps.gov/dino/learn/nature/morrison-formation.htm"],
-    ["Natural History Museum · Jurassic environments", "https://www.nhm.ac.uk/discover/the-jurassic-period.html"]
+    ["Natural History Museum · Jurassic environments", "https://www.nhm.ac.uk/discover/the-jurassic-period.html"],
+    ["NOVA University Lisbon · Portuguese fossils", "https://docentes.fct.unl.pt/sites/default/files/omateus/files/burigo__mateus_2024_diversity-17-00029.pdf#page=1"]
   ]
 });

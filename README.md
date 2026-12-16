@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.15.0"
+version: "0.16.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-15 8:57 PM EST
+updated: 2026-12-15 10:03 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -96,9 +96,11 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 
 ### Saving your world
 
-The game saves your progress in the browser automatically, and **Continue** on the title screen picks up where you left off.
+Choose **Saved worlds** on the title screen. Select an outing and choose **Continue**. The pause menu shows its seed and whether the browser saved the last checkpoint. Use **New from seed** to start another outing on the same island. The short number beside the seed distinguishes separate outings.
 
-To keep a world for good, or move it to another computer, open **Pause** and choose **Save World**. This downloads a small file ending in `.json`. Later, choose **Open World** on the title screen and pick that file.
+**Delete world** asks for confirmation and removes only that outing from this browser. Your downloaded copies stay where you put them. Clearing browser data can remove local worlds. Older saves need the version that created them.
+
+To keep a world for good, or move it to another computer, open **Pause** and choose **Save World**. This downloads a small file ending in `.json`. If you chose a save folder, the game writes the copy there. Choose **Open World** and pick that file to open an independent copy.
 
 ## Is it safe?
 
@@ -108,15 +110,15 @@ The game is plain web files: HTML, JavaScript and CSS. It runs entirely on your 
 
 ## Compare wildlife layouts for playtesting
 
-For a temporary test, double-click [the world editor](game/engine/debug/editor.html) in Chrome or Edge. Choose seed **42** and **Generate**. Switch between **A · Original** and **B · Trial**. A uses the family game’s rules. B starts with one ordinary land site per four chunks. Both keep the current opening animals.
+For a temporary test, double-click [the world editor](game/engine/debug/editor.html) in Chrome or Edge. Choose seed **42** and **Generate**. Switch between **A · Family** and **B · Trial**. A uses the current game. B starts with wider spacing. Both share a single chance for a sighting beyond the gate. The nearest dinosaur starts at least 31 m from camp. Seed **5** offers a rescue, **12** starts quietly and **739** has a roaming predator.
 
-Click open land to estimate what a player could spot in a full turn. The white frame shows the nine loaded chunks. **Play from camp** always starts the selected layout at Beach Base. Use **Back to editor** to discard the test and return to the comparison.
+Click open land to estimate what a player could spot in a full turn. The white frame shows the nine detailed terrain tiles. The map estimates sightings using distance and cover. Check the full view in play, then walk 10 m and turn again. **Play from camp** always starts the selected layout at Beach Base. Use **Back to editor** to discard the test and return to the comparison.
 
 The editor remembers the seed, selected layout and one named trial in this browser when local storage is available. **Reset B** restores the trial defaults. Test play never saves progress. Open [index.html](index.html) for family play.
 
 ## Inspect animals in Dinosaur Studio
 
-In a development checkout, open [Dinosaur Studio](agents-workshop/tools/dinosaur-studio.html) offline. Choose a species, drag to orbit and scroll to zoom. Choose **Live pair** to compare two animals or two poses, or **Compare** to pin a still frame. **Capture** saves the view. The [review guide](agents-workshop/notes/dinosaur-studio.md#how-to-review) explains the model controls, field guides and limits of a studio view. The workshop stays outside family play and saved worlds.
+In a development checkout, open [Dinosaur Studio](agents-workshop/tools/dinosaur-studio.html) offline. Choose a species, drag to orbit and scroll to zoom. Choose **Live pair** to compare two animals or two poses, or **Compare** to pin a still frame. **Capture** saves the view. The [review guide](agents-workshop/notes/animal-review.md#how-to-review) explains the priority group, model controls and limits of a studio view. The workshop stays outside family play and saved worlds.
 
 ## How the repository is organized
 
@@ -162,8 +164,8 @@ alpha-dino-island/
 │   │   │                 Holds the generator that runs each chunk through the folders below in order.
 │   │   │
 │   │   ├── terrain/      The land: shape, hills, coast, rivers, lake, water and sky. Decides the biome
-│   │   │                 at every spot (beach, meadow, forest, ridge, river, ocean) and how much life each
-│   │   │                 biome supports. Everything else in the world depends on terrain.
+│   │   │                 at each spot (beach, meadow, forest, ridge, river, ocean). Wildlife uses the biome
+│   │   │                 to choose suitable animals.
 │   │   │
 │   │   ├── places/       Spots with a purpose, one folder each. Each place says where it can stand,
 │   │   │   │             builds itself, and sets the character of its surroundings.
@@ -180,9 +182,9 @@ alpha-dino-island/
 │   │   │
 │   │   ├── items/        Things lying in the world that the player can pick up, such as medical supplies.
 │   │   │
-│   │   ├── wildlife/     How animals live together: groups and herds, where groups settle, how they move
-│   │   │   │             across their biome, and habits shared by many species (grazing, fleeing,
-│   │   │   │             defending, hunting, noticing the player).
+│   │   ├── wildlife/     Where wildlife can settle, how neighbouring sites share space, which encounter
+│   │   │   │             begins there and which individuals remain. Also handles shared habits such as
+│   │   │   │             grazing, fleeing, defending and hunting.
 │   │   │   │
 │   │   │   └── species/  ONE FOLDER PER SPECIES: triceratops/, tyrannosaurus-rex/, godzilla/ and so on.
 │   │   │       │         Everything about that animal lives in its folder: its name, how to say it and
@@ -220,12 +222,12 @@ alpha-dino-island/
 │   │   ├── camera/       Where the view is: walking, cockpits, framing an animal for a question.
 │   │   ├── input/        Mouse and keyboard in every mode.
 │   │   ├── audio/        Plays the sounds each thing asks for.
-│   │   ├── saving/       Reads and writes browser checkpoints and portable world files. The planned
-│   │   │                 delete action belongs here.
+│   │   ├── saving/       Stores each outing in a SQLite database in IndexedDB. Opens and deletes saved
+│   │   │                 worlds and handles portable copies.
 │   │   ├── debug/        The offline world editor and inspection tools for comparing wildlife,
 │   │   │                 terrain, safe areas and sight lines.
 │   │   └── dependencies/ Code written by others that the game relies on, each beside its licence: the
-│   │                     Three.js 3D library.
+│   │                     Three.js 3D library and sql.js for offline SQLite.
 │   │
 │   └── saved-worlds/     Worlds the family keeps, to play again or carry to another computer. The family's
 │                         own worlds and worlds used by tests stay on the machine where they are kept.

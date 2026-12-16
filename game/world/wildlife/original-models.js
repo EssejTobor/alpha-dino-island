@@ -660,7 +660,7 @@
       }
       const fall=state==="down",age=(time-roseAt)/size;
       pose.down=fall?smooth(0,1.08*size,time-fellAt):held*(1-smooth(.26,1.46,age));
-      pose.neckDown=fall?pose.down:held*(1-smooth(.04,.93,age));
+      pose.neckDown=fall?pose.down:held*(1-smooth(.04,d.supports?.brace?1.26:.93,age));
       pose.lift=fall?0:held*smooth(.05,.78,age)*(1-smooth(1.35,2.04,age));
       pose.push=fall?0:held*smooth(.25,.81,age)*(1-smooth(.81,1.49,age));
       pose.stun=state==="stunned"?1:1-smooth(0,.48,time-thawedAt);
@@ -671,8 +671,8 @@
     };
     // The same neck angle can clear a tall browser but bury a long low
     // muzzle. Test the beak at its actual reach, including yaw and slope.
-    pose.clearMuzzle=(ground,baseY,scale)=>{
-      probe.set(0,-jawOffset,length*.94);
+    pose.clearMuzzle=(ground,baseY,scale,offset=jawOffset)=>{
+      probe.set(0,-offset,length*.94);
       head.localToWorld(probe);
       const clearance=(probe.y-(ground?ground(probe.x,probe.z):baseY))/scale;
       if(clearance<.028*height){
@@ -683,18 +683,190 @@
     return pose;
   };
 
+  // A supplied mesh can have an entirely different stance from the distant
+  // rig used to pack it. Use its own leg landmarks, all in bind-space metres.
+  // A chain runs from hip to knee to ankle to the centre of the foot. Positive
+  // X is mirrored unless the source has an explicitly staggered left leg.
+  const contactCache=new WeakMap();
+  function fitContactSkin(T,geometry,legs,profile,rig) {
+    if(contactCache.has(geometry))return contactCache.get(geometry);
+    const {position:p,skinIndex:j,skinWeight:w}=geometry.attributes;
+    const soles=legs.map(()=>new Map());
+    const oldLegs=new Set(legs.flatMap(({l})=>[l.hip,l.knee,l.hock,l.ball]));
+    const v=new T.Vector3(),delta=new T.Vector3();
+    for(let i=0;i<p.count;i++){
+      v.fromBufferAttribute(p,i);
+      if(profile.adjust){
+        profile.adjust(v,i,p.count);
+        p.setXYZ(i,v.x,v.y,v.z);
+      }
+      // Discard obsolete leg bindings even above the hips. On a staggered
+      // mesh they can pull a strip of the back along with a swinging shin.
+      for(let n=i*4;n<i*4+4;n++)if(oldLegs.has(j.array[n]))j.array[n]=rig.body;
+      // In these imported heads the legacy jaw weights include parts of
+      // the orbit. Keep each tooth row rigid and only blend at the cheek.
+      const head=profile.head;
+      if(head&&v.z>head.start&&v.y>head.hinge[1]*.70){
+        const join=smooth(head.start,head.full,v.z);
+        let jaw=0;
+        if(i<head.teethEnd&&p.count===head.count)jaw=i>=head.lowerTeeth[0]&&i<head.lowerTeeth[1]?1:0;
+        else {
+          const y=head.lip(v.z);
+          jaw=smooth(head.hinge[2],head.corner,v.z)*(1-smooth(y-head.feather,y+head.feather,v.y));
+        }
+        const a=Math.round(join*jaw*255),b=Math.round(join*255)-a;
+        j.setXYZW(i,a>b?rig.jaw:rig.skull,a>b?rig.skull:rig.jaw,rig.neck,0);
+        w.array[4*i]=Math.max(a,b);w.array[4*i+1]=Math.min(a,b);
+        w.array[4*i+2]=255-a-b;w.array[4*i+3]=0;
+        continue;
+      }
+      const side=v.x<0?-1:1;
+      let chosen=-1,distance=Infinity;
+      // Match by the centre line of the shank, rather than by proximity to
+      // another animal's mesh. A heel can otherwise follow the opposite wrist.
+      for(let k=0;k<legs.length;k++){
+        const {l,points}=legs[k];
+        if(l.side!==side||v.y>points[0].y*1.07)continue;
+        const section=v.y>points[1].y?0:v.y>points[2].y?1:2;
+        const a=points[section],b=points[section+1];
+        const t=clamp((v.y-a.y)/(b.y-a.y),0,1);
+        const dx=v.x-mix(a.x,b.x,t),dz=v.z-mix(a.z,b.z,t);
+        const r=Math.hypot(dx,dz)/points[0].y;
+        if(r<distance){distance=r;chosen=k;}
+      }
+      if(chosen<0)continue;
+      const {l,points}=legs[chosen];
+      const [hip,knee,ankle,ball]=points,frac=v.y/hip.y;
+      const distal=1-smooth(.17,.39,frac);
+      const radius=.13*(profile.bulk||1)+.21*distal,extent=.32*(profile.bulk||1)+.14*distal;
+      const middle=smooth(.36,.60,frac)*(1-smooth(.10,.65,Math.abs(v.x/hip.x)));
+      const influence=(1-smooth(.51,1.07,frac))*(1-smooth(radius,extent,distance))*(1-middle);
+      if(influence<=0)continue;
+      // Ease across both articulations. The whole sole and claws stay rigid
+      // while planted, including features with seams in the texture atlas.
+      const joint=v.y>knee.y-(knee.y-ankle.y)*.48;
+      const upper=joint?l.hip:l.knee,lower=joint?l.knee:l.ball;
+      const pivot=joint?knee:ankle;
+      const half=hip.y*(joint?.15:.10);
+      const blend=smooth(pivot.y-half,pivot.y+half,v.y);
+      if(influence===1){
+        const byte=Math.round(255*blend),high=byte>=128;
+        j.setXYZW(i,high?upper:lower,high?lower:upper,0,0);
+        w.array[4*i]=high?byte:255-byte;w.array[4*i+1]=255-w.array[4*i];
+        w.array[4*i+2]=w.array[4*i+3]=0;
+        if(!joint&&byte===0){
+          // Keep one low point in each patch of the sole. At runtime these
+          // sample uneven ground only as the foot moves or changes detail.
+          delta.subVectors(v,ball);
+          const cell=Math.round(delta.x/(hip.y*.085))+","+Math.round(delta.z/(hip.y*.085));
+          const cells=soles[chosen];
+          if(!cells.has(cell)||cells.get(cell).y>delta.y)cells.set(cell,delta.clone());
+        }
+      }else{
+        const weights=new Map([[upper,blend*influence],[lower,(1-blend)*influence]]);
+        for(let n=0;n<4;n++){
+          const old=j.getComponent(i,n);
+          weights.set(old,(weights.get(old)||0)+w.getComponent(i,n)*(1-influence));
+        }
+        const top=Array.from(weights).sort((a,b)=>b[1]-a[1]).slice(0,4);
+        const mass=top.reduce((sum,row)=>sum+row[1],0);
+        let remaining=255;
+        for(let n=0;n<4;n++){
+          const val=Math.round((top[n]?.[1]||0)*255/mass);
+          j.array[4*i+n]=top[n]?.[0]||0;w.array[4*i+n]=val;remaining-=val;
+        }
+        w.array[4*i]+=remaining;
+      }
+    }
+    if(profile.adjust){
+      p.needsUpdate=true;
+      geometry.computeVertexNormals();geometry.computeBoundingBox();geometry.computeBoundingSphere();
+    }
+    j.needsUpdate=w.needsUpdate=true;
+    const result=soles.map(cells=>{
+      const patches=[...cells.values()];
+      const floor=Math.min(...patches.map(point=>point.y));
+      return patches.filter(point=>point.y<floor+.055);
+    });
+    contactCache.set(geometry,result);
+    return result;
+  }
+
   // A footprint lives in park coordinates until toe-off. Solve the leg back
   // to that print so a turning body cannot drag its planted foot sideways.
-  function makeFeet(T,bones,legs) {
-    const feet=legs.map(l=>{
-      const thigh=bones[l.knee].position.clone(),shin=bones[l.hock].position.clone();
+  island.makeLandFeet=function makeLandFeet(T,mesh,rig,d) {
+    const {bones,boneInverses}=mesh.skeleton;
+    const profile=d.supports;
+    const restAt=id=>new T.Vector3().setFromMatrixPosition(boneInverses[id].clone().invert());
+    const head=profile?.head;
+    const skullRest=head&&restAt(rig.skull),jawRest=head&&restAt(rig.jaw);
+    function configure(foot,l,points) {
+      const [hip,knee,hock,ball]=points;
+      const thigh=knee.clone().sub(hip),shin=hock.clone().sub(knee);
       const hipToAnkle=thigh.clone().add(shin).normalize();
       const bend=thigh.clone().addScaledVector(hipToAnkle,-thigh.dot(hipToAnkle)).normalize();
-      return {l,upper:thigh.length(),lower:shin.length(),thigh:thigh.normalize(),
-        shin:shin.normalize(),bend,x:0,z:0,yaw:0,swing:1,wasStance:true};
+      foot.upper=thigh.length();foot.lower=shin.length();
+      foot.thigh=thigh.normalize();foot.shin=shin.normalize();foot.bend=bend;
+      foot.l={...l,x:hip.x,h:hip.y,z:hip.z,ballX:ball.x,ballY:ball.y,ballZ:ball.z};
+      foot.points=points;
+    }
+    const feet=rig.legs.map(l=>{
+      const rest=[l.hip,l.knee,l.hock,l.ball].map(restAt);
+      const foot={rest,x:0,z:0,yaw:0,swing:1,wasStance:true,progress:1,stance:true};
+      configure(foot,l,rest);
+      return foot;
     });
+    function setLandGeometry(close){
+      if(!profile)return;
+      const group=mesh.parent,scale=group.scale.x*mesh.scale.x;
+      for(const [i,foot] of feet.entries()){
+        const old=foot.l,l=rig.legs[i],label=l.front?"fore":"hind";
+        const chain=(l.side<0&&profile.left?.[label])||profile[label];
+        const points=close?chain.map(([x,y,z])=>new T.Vector3(x*l.side,y,z)):foot.rest;
+        configure(foot,l,points);
+        for(const [n,id] of [l.hip,l.knee,l.hock,l.ball].entries()){
+          const p=points[n];
+          boneInverses[id].makeTranslation(-p.x,-p.y,-p.z);
+          if(n)bones[id].position.subVectors(p,points[n-1]);
+          else bones[id].position.add(p).sub(foot.previousHip||foot.rest[0]);
+        }
+        foot.previousHip=points[0];
+        // Translate the whole active stride to the new footprint, preserving
+        // its progress and heading even for a switch in mid-swing.
+        const dx=(foot.l.ballX-old.ballX)*scale,dz=(foot.l.ballZ-old.ballZ)*scale;
+        const s=Math.sin(group.rotation.y),c=Math.cos(group.rotation.y);
+        for(const [u,v] of [["x","z"],["fromX","fromZ"],["toX","toZ"]]){
+          if(foot[u]===undefined)continue;
+          foot[u]+=dx*c+dz*s;foot[v]+=dz*c-dx*s;
+        }
+        foot.floor=undefined;
+      }
+      if(head){
+        const pivot=close?new T.Vector3(...head.base):skullRest;
+        const hinge=close?new T.Vector3(...head.hinge):jawRest;
+        bones[rig.skull].position.subVectors(pivot,restAt(rig.neck));
+        bones[rig.jaw].position.subVectors(hinge,pivot);
+        boneInverses[rig.skull].makeTranslation(-pivot.x,-pivot.y,-pivot.z);
+        boneInverses[rig.jaw].makeTranslation(-hinge.x,-hinge.y,-hinge.z);
+      }
+      const soles=close?fitContactSkin(T,mesh.geometry,feet,profile,rig):null;
+      feet.forEach((foot,i)=>{foot.sole=soles?.[i];});
+      mesh.boundingBox=null;
+      mesh.boundingSphere=mesh.geometry.boundingSphere.clone();mesh.boundingSphere.radius*=1.25;
+    }
     const axis=new T.Vector3(),knee=new T.Vector3(),direction=new T.Vector3(),ankle=new T.Vector3();
     const ankleRotation=new T.Quaternion(),shinRotation=new T.Quaternion(),angles=new T.Euler(0,0,0,"YXZ");
+    function support(foot,ground,scale,rollOff) {
+      if(!foot.sole?.length)return;
+      ankleRotation.setFromEuler(angles.set(foot.pitch+rollOff,foot.yaw,foot.roll,"YXZ"));
+      let y=-Infinity;
+      for(const patch of foot.sole){
+        direction.copy(patch).applyQuaternion(ankleRotation).multiplyScalar(scale);
+        const floor=ground?ground(foot.x+direction.x,foot.z+direction.z):foot.floor;
+        y=Math.max(y,floor-direction.y);
+      }
+      foot.pad=(y-foot.floor)/scale;
+    }
     function solve(foot,x,y,z,yaw,pitch,roll,hipHeight) {
       const l=foot.l,hip=bones[l.hip];
       ankleRotation.setFromEuler(angles.set(pitch,yaw,roll,"YXZ"));
@@ -715,8 +887,8 @@
       bones[l.knee].quaternion.copy(hip.quaternion).invert().multiply(shinRotation);
       bones[l.hock].quaternion.copy(shinRotation).invert().multiply(ankleRotation);
     }
-    return {feet,solve};
-  }
+    return {feet,solve,support,setLandGeometry:profile?setLandGeometry:undefined};
+  };
   island.makeCreature = function makeCreature(T,speciesKey,variant=.5) {
     const entry=island.species[speciesKey];
     if (!entry) throw new Error("Unknown island animal: "+speciesKey);
@@ -741,7 +913,7 @@
     group.add(mesh);mesh.scale.setScalar(.974+.052*n);
     const body=bones[r.body],neck=bones[r.neck],head=bones[r.skull],jaw=bones[r.jaw];
     const pace=d.stride,legPhase=r.legs.map(l=>(l.side===1?.5:0)+(l.front?.68:0));
-    const {feet,solve}=makeFeet(T,bones,r.legs);
+    const {feet,solve,support,setLandGeometry}=island.makeLandFeet(T,mesh,r,d);
     const pose=island.makeLandPose(T,d,head,neck,key);
     const biped=entry.predator,weight=clamp(d.hip[1]/4,0,1);
     const pivotRadius=Math.max(pace*.46,...r.legs.map(l=>Math.hypot(l.ballX,l.ballZ)));
@@ -749,7 +921,11 @@
     let lastTime=null,gait=n*.61,blend=0,posture=0,startState=0,currentState="",lastPhase=null,run=0;
     function animate(time,speed=0,state="idle",phase=0) {
       island.blinkEyes(material,time,phase+n,state);
-      if(state==="stunned" && currentState===state && time>=lastTime && Number.isFinite(lastX))return;
+      if(state==="stunned" && currentState===state && time>=lastTime && Number.isFinite(lastX)){
+        if(feet[0].floor!==undefined)return;
+        // A detail switch reprojects the same frozen pose.
+        time=lastTime;
+      }
       const dt=lastTime===null?0:clamp(time-lastTime,0,.12);
       const offset=n*2.93+phase;
       if (lastPhase!==phase) {
@@ -807,7 +983,7 @@
       body.scale.set(1+breathing*(.015+.011*down),1+breathing*(.010+.014*down),1);
       const wave=Math.sin(gait*tau),step=Math.sin(gait*tau*2-.55);
       const side=n>.5?1:-1,limp=pose.hurt*(.55+.45*wave*side*blend);
-      const drop=d.hip[1]*(brace*.079+defend*.080+flinch*.060+recoil*.030+blend*.024+down*.355+stun*.13+limp*.061);
+      const drop=d.hip[1]*(brace*.079+defend*.080+flinch*.060+recoil*.030+blend*.024+down*(mesh.userData.archiveSource&&d.supports?d.supports.kneel??.355:.355)+stun*.13+limp*.061);
       body.position.x=d.width*(-blend*(biped?.085:.046)*wave*active+limp*side*.074);
       body.position.y=d.hip[1]+slopeZ*d.hip[0]-drop+d.hip[1]*(blend*(.018+run*.011)*step*active+.012*down*breathing);
       body.position.z=d.hip[0]+d.width*(lunge*(key==="rex"?.32:.23)-brace*.07);
@@ -822,7 +998,7 @@
       const reach=key==="brachio"?.61:1;
       const watching=state==="alert"||state==="stalk"||warning||state==="chase";
       const defensiveHead=key==="trike"?.41:key==="brachio"?-.17:.12;
-      const reachDown=key==="spino"?.42:key==="carno"?.21:.12;
+      const reachDown=key==="spino"?.39:key==="carno"?.21:.12;
       const scanTime=time*(key==="raptor"?1.67:.90-weight*.37)+offset*1.9;
       const scan=Math.sin(scanTime+.36*Math.sin(scanTime*.71));
       const focus=key==="raptor"?Math.tanh(3.8*scan):scan;
@@ -842,7 +1018,7 @@
       jaw.rotation.x=entry.predator ?
         .018+.016*(1+breathing)+(state==="feed"?.12*(1+Math.sin(time*4.2)):0)+brace*.29+lunge*.48+stun*.16 :
         (graze?.042:.009)*(1+Math.sin(time*(graze?4.7:1.69)+offset))*active*(1-lookUp)+down*(.035+.02*breathing);
-      if(!entry.predator&&(down||graze||defend||calm))pose.clearMuzzle(ground,baseY,scale);
+      if(!entry.predator&&(down||graze||defend||calm))pose.clearMuzzle(ground,baseY,scale,mesh.userData.archiveSource?d.supports?.jawOffset:undefined);
       r.tail.forEach((joint,i)=>{
         const b=bones[joint];
         b.rotation.y=(.034+i*.024)*Math.sin(time*(calm?.52:.95-.4*weight)-i*.66+offset)*active
@@ -852,6 +1028,7 @@
           b.rotation.y+=Math.sin(clamp(age/sweep,0,1)*tau)*(.23+i*.078);
         }
         b.rotation.x=.014*Math.sin(time*.74-i*.62+offset)-posture*.045+.028*push-stun*.087;
+        if(i===0&&mesh.userData.archiveSource&&d.supports?.tailLift)b.rotation.x+=d.supports.tailLift*(down+.28*push);
       });
       r.arms.forEach((joint,i)=>{
         bones[joint].rotation.x=blend*.14*Math.sin(gait*tau+i*Math.PI)+posture*.19-lunge*.25;
@@ -859,18 +1036,23 @@
       });
       feet.forEach((foot,i)=>{
         const l=foot.l,f=(gait+legPhase[i])%1,stance=f<(biped?.60:.64);
-        const homeX=x+(cos*l.ballX+sin*l.ballZ)*scale,homeZ=z+(cos*l.ballZ-sin*l.ballX)*scale;
+        // A long-legged browser steps out before folding, then gathers
+        // the feet back beneath its weight as the chest rises.
+        const braced=foot.sole&&d.supports.brace&&(state==="down"?age>((l.side>0)===l.front?.21:0):down>.46);
+        const homeZLocal=l.ballZ+(braced?l.h*d.supports.brace*(l.front?1:-1):0);
+        const homeX=x+(cos*l.ballX+sin*homeZLocal)*scale,homeZ=z+(cos*homeZLocal-sin*l.ballX)*scale;
         if (reset||state==="stunned") {foot.x=homeX;foot.z=homeZ;foot.yaw=yaw;foot.swing=1;foot.wasStance=stance;}
         const separation=Math.hypot(foot.x-homeX,foot.z-homeZ)/scale;
         const overdue=separation>stride*.47;
-        const settle=footSpeed<.015 && separation>pace*.13 && feet.every(other=>other.swing>=1);
+        const settle=footSpeed<.015 && separation>pace*.13 && (d.supports?.brace||feet.every(other=>other.swing>=1));
         const supported=feet.every(other=>other.l.front!==l.front||other.swing>=1);
         if (!reset && supported && foot.swing>=1 && ((foot.wasStance&&!stance)||overdue||settle)) {
           foot.fromX=foot.x;foot.fromZ=foot.z;foot.fromYaw=foot.yaw;foot.swing=0;
           foot.duration=clamp((biped?.40:.36)*stride/Math.max(.01,footSpeed),.06,.31+.45*weight);
+          if(d.supports?.brace&&settle)foot.duration=.34+.12*weight;
           const ahead=foot.duration*(1.64-(l.side===side?.22*pose.hurt:0)),heading=yaw+clamp(yawSpeed*ahead,-.72,.72);
-          foot.toX=x+vx*ahead+(Math.cos(heading)*l.ballX+Math.sin(heading)*l.ballZ)*scale;
-          foot.toZ=z+vz*ahead+(Math.cos(heading)*l.ballZ-Math.sin(heading)*l.ballX)*scale;
+          foot.toX=x+vx*ahead+(Math.cos(heading)*l.ballX+Math.sin(heading)*homeZLocal)*scale;
+          foot.toZ=z+vz*ahead+(Math.cos(heading)*homeZLocal-Math.sin(heading)*l.ballX)*scale;
           foot.toYaw=heading;
         }
         foot.wasStance=stance;
@@ -878,12 +1060,13 @@
         const swinging=foot.swing<1;
         if (swinging) {
           foot.swing=Math.min(1,foot.swing+dt/foot.duration);
-          const progress=smooth(0,1,foot.swing);
+          const progress=smooth(.14,.86,foot.swing);
           foot.x=mix(foot.fromX,foot.toX,progress);foot.z=mix(foot.fromZ,foot.toZ,progress);
           foot.yaw=foot.fromYaw+signedAngle(foot.toYaw-foot.fromYaw)*progress;
-          lift=Math.sin(Math.PI*foot.swing)**2*l.h*(entry.predator?.113+run*.053:.078+run*.022);
+          lift=Math.sin(Math.PI*foot.swing)**1.45*l.h*(entry.predator?.113+run*.053:.078+run*.022);
         }
-        if (reset || state==="stunned" || swinging || !ground) {
+        const rollOff=(biped?.19:.08)*Math.sin(foot.swing*tau)*Math.sin(foot.swing*Math.PI);
+        if (reset || state==="stunned" || swinging || !ground || foot.floor===undefined) {
           foot.floor=height(foot.x,foot.z);
           const span=l.h*scale*(entry.predator?.215:.12),s=Math.sin(foot.yaw),c=Math.cos(foot.yaw);
           const forward=(height(foot.x+s*span,foot.z+c*span)-foot.floor)/span;
@@ -891,13 +1074,13 @@
           foot.pitch=-Math.atan(clamp(forward,-.65,.65));
           foot.roll=Math.atan(clamp(right,-.65,.65)*Math.cos(foot.pitch));
           foot.pad=l.ballY*Math.sqrt(1+Math.tan(foot.pitch)**2+Math.tan(foot.roll)**2);
+          support(foot,ground,scale,rollOff);
         }
         const wx=(foot.x-x)/scale,wz=(foot.z-z)/scale;
         const footY=(foot.floor-baseY)/scale+foot.pad+lift;
         const hipY=l.h+l.x*slopeX+l.z*slopeZ-drop+(l.front?push*.065*(l.z-d.hip[0]):0);
         bones[l.hip].position.x=l.x+body.position.x+(l.z-d.hip[0])*body.rotation.y;
         bones[l.hip].position.z=l.z-l.x*body.rotation.y;
-        const rollOff=(biped?.19:.08)*Math.sin(foot.swing*tau)*Math.sin(foot.swing*Math.PI);
         solve(foot,cos*wx-sin*wz,footY,sin*wx+cos*wz,signedAngle(foot.yaw-yaw),
           foot.pitch+rollOff,foot.roll,hipY);
       });
@@ -915,7 +1098,7 @@
       mesh.boundingSphere=mesh.geometry.boundingSphere.clone();
       mesh.boundingSphere.radius*=1.18;
     }
-    return {group,mesh,animate,setViewDistance:adaptive?setViewDistance:undefined,setGroundSampler(fn){ground=fn;previewX=0;previewZ=0;lastX=NaN;},
+    return {group,mesh,animate,setLandGeometry,setViewDistance:adaptive?setViewDistance:undefined,setGroundSampler(fn){ground=fn;previewX=0;previewZ=0;lastX=NaN;},
       dispose(){skeleton.dispose();material.dispose();}};
   };
 })();

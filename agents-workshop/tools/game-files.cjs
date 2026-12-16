@@ -8,6 +8,8 @@ const stylesheets = Array.from(html.matchAll(/<link rel="stylesheet" href="([^"]
 const boot = "game/engine/core/boot.js";
 const runtimeScripts = scripts.filter(file => file !== boot);
 const speciesFiles = scripts.filter(file => file.endsWith("/species.js"));
+const fieldGuides = speciesFiles.map(file => file.replace(/species\.js$/, "field-guide.js"))
+  .filter(file => fs.existsSync(path.join(root,file)));
 
 const speciesArt = {};
 for (const file of speciesFiles) {
@@ -23,8 +25,8 @@ function through(lastScript) {
   return runtimeScripts.slice(0, index + 1);
 }
 const portableFiles = [...new Set([
-  "index.html", "game/engine/debug/editor.html", ...stylesheets, ...scripts, ...Object.values(speciesArt),
-  "game/engine/dependencies/THREE-LICENSE.txt", "CREDITS.md", "LICENSE"
+  "index.html", "game/engine/debug/editor.html", ...stylesheets, ...scripts, ...Object.values(speciesArt), ...fieldGuides,
+  "game/engine/dependencies/THREE-LICENSE.txt", "game/engine/dependencies/SQL-JS-LICENSE.txt", "CREDITS.md", "LICENSE"
 ])];
 
-module.exports = {root, boot, scripts, runtimeScripts, through, speciesFiles, speciesArt, portableFiles};
+module.exports = {root, boot, scripts, runtimeScripts, through, speciesFiles, speciesArt, fieldGuides, portableFiles};

@@ -175,7 +175,12 @@
   <script defer src="game/world/player/gauntlet-motion.js"></script>
   <script defer src="game/engine/audio/spatial-sound.js"></script>
   <script defer src="game/engine/core/equipment.js"></script>
+  <script defer src="game/world/wildlife/population-sites.js"></script>
+  <script defer src="game/world/wildlife/encounter-catalogue.js"></script>
   <script defer src="game/world/wildlife/resident-placement.js"></script>
+  <script defer src="game/world/wildlife/resident-book.js"></script>
+  <script defer src="game/engine/dependencies/sql-asm-1.13.0.js"></script>
+  <script defer src="game/engine/saving/world-database.js"></script>
   <script defer src="game/engine/saving/world-files.js"></script>
   <script defer src="game/world/wildlife/active-residents.js"></script>
   <script defer src="game/world/wildlife/hunting.js"></script>
@@ -256,9 +261,25 @@
       <h1>Alpha Dino<br><em>Island</em></h1>
       <p>Walk the dinosaur trails, fly inland or board the submarine at the beach dock.</p>
       <button id="start" class="primary large">New World <svg><use href="#i-arrow"/></svg></button>
-      <div class="world-controls"><select id="world-list" aria-label="Saved worlds" hidden></select><button id="continue-world" class="glass" hidden>Continue</button><button id="open-title" class="glass">Open World</button></div>
+      <div class="world-controls"><button id="saved-worlds" class="glass">Saved worlds</button><button id="open-title" class="glass">Open World</button></div>
       <small id="title-status" role="status"></small>
     </section>
+    <dialog id="world-library" aria-labelledby="world-heading">
+      <div class="library-row"><h2 id="world-heading">Saved worlds</h2><button id="close-library" class="plain">Back</button></div>
+      <section id="world-choices" hidden>
+        <label for="world-list">On this browser</label>
+        <select id="world-list"></select>
+        <div class="library-row"><button id="continue-world" class="primary">Continue</button>
+          <button id="delete-world" class="plain">Delete world</button></div>
+      </section>
+      <p id="library-status" role="status"></p>
+      <form id="seed-form">
+        <label for="new-seed">Start fresh from a seed</label>
+        <div class="library-row"><input id="new-seed" type="number" min="0" max="4294967295" step="1" required placeholder="0 – 4294967295">
+          <button class="primary" id="from-seed">New from seed</button></div>
+        <small>Same island, separate progress. Use Save World to keep a portable copy.</small>
+      </form>
+    </dialog>
     <input id="world-file" type="file" accept=".json,application/json" hidden>
     <div id="title-foot" hidden><svg><use href="#i-pin"/></svg><span>Beach safari</span><i></i><span>Arrival Camp</span></div>
     <section id="flight" hidden>
@@ -316,7 +337,7 @@
       <label for="pace">Travel speed</label><select id="pace"><option value="expedition">Expedition</option><option value="stroll">Stroll</option></select>
       <label for="quality">Graphics detail</label><select id="quality"><option value="standard">Standard</option><option value="low">Low</option><option value="high">High</option></select>
       <button id="menu-sound" class="plain">Sound on</button><small id="storage-note" hidden>Best score lasts for this session.</small></div></div>
-      <div class="world-controls"><button id="home" class="plain">Return Home</button><button id="export-world" class="plain">Save World</button><button id="open-menu" class="plain">Open World</button><button id="choose-folder" class="plain" hidden>Choose save folder</button></div><small id="world-status" role="status"></small>
+      <div class="world-controls"><button id="home" class="plain">Return Home</button><button id="export-world" class="plain">Save World</button><button id="open-menu" class="plain">Open World</button><button id="choose-folder" class="plain" hidden>Choose save folder</button></div><small id="world-status" role="status"></small><small id="autosave-status" role="status"></small>
       <div id="journal">
         <div class="journal-line"><strong>Field notebook</strong><span id="discovery-count"></span></div>
         <div class="journal-line"><button id="open-notebook" class="plain" type="button" aria-expanded="false" aria-controls="notebook-pages">View discoveries</button><button id="track-sighting" class="plain" type="button" aria-pressed="false">Track a new sighting</button></div>

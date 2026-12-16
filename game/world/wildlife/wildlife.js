@@ -43,6 +43,14 @@
       let attacker=null;
       for(const a of wildlife.actors){
         if(!a.active) continue;
+        if(a.distant && !a.resolved){
+          // Keep a breathing pose at a lower rate. No distant pursuits.
+          if(think){
+            a.tick+=.19;
+            a.model.animate(a.tick,0,a.state==="down"?"down":"idle",a.animPhase);
+          }
+          continue;
+        }
         if(a.spec.aquatic){
           if(I.swim(park,a,dt,time,player)==="retire")wildlife.retire(a);
           else if(think && player.diving && a.spec.interaction==="observe" && !wildlife.discovered.has(a.key)){
@@ -90,7 +98,7 @@
       capacity:wildlife.capacity,validateSave:I.validateResidents,
       serialize(){for(const a of wildlife.actors) wildlife.remember(a);return wildlife.book.encode(wildlife.discovered);},
       clock:()=>thinkAt,
-      snapshot:()=>wildlife.actors.map(a=>({id:a.id,key:a.key,active:a.active,charmed:a.charmed,resolved:a.resolved,state:a.state,
+      snapshot:()=>wildlife.actors.map(a=>({id:a.id,key:a.key,active:a.active,distant:a.distant,charmed:a.charmed,resolved:a.resolved,state:a.state,
         x:a.position?.x,y:a.position?.y,z:a.position?.z,yaw:a.yaw,speed:a.speed,tick:a.tick,nextThink:a.nextThink,respawnAt:a.respawnAt,until:a.until,
         status:a.record.status,deadline:a.record.deadline,attempted:a.record.attempted,cell:a.record.cell,
         targetId:a.attack ? (a.attack.id || "player") : a.prey?.id,wounds:a.wounds}))

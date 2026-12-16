@@ -26,10 +26,6 @@ window.DinoIsland.createHabits = function (wildlife) {
       a.state="retreat";a.goal=wildlife.away(a,player,12);
       return null;
     }
-    if(a.tutorial && (wildlife.park.isSafe(player.x,player.z) || d>18)){
-      a.state="alert";a.goal=null;return null;
-    }
-    if(a.tutorial) a.tutorial=false;
     if(a.spec.predator) return wildlife.decidePredator(a,time,player,protectedUntil,d);
     if(a.state==="down"){a.goal=null;return null;}
     if(a.state==="flinch" && time<a.until) return null;

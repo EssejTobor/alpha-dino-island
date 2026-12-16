@@ -1,8 +1,8 @@
 (window.DinoIsland.fieldGuide ||= {})["diabloceratops"] = Object.freeze({
-  "scientificName": "Diabloceratops",
+  "scientificName": "Diabloceratops eatoni",
   "pronunciation": "dee-AHB-loh-SAIR-uh-tops",
   "meaning": "Devil horned face",
-  "classification": "Horned dinosaur",
+  "classification": "Horned dinosaur · ceratopsid",
   "period": "Late Cretaceous",
   "age": "About 79.5 million years ago",
   "length": "Perhaps 4.5 m, based on relatives",
@@ -15,7 +15,7 @@
     "It clipped plants with a beak.",
     "Its nose horn was shorter than the ones over its eyes."
   ],
-  "grownUp": "A fossil preparator spent more than 800 hours freeing the skull from rock. The shape of the frill helped scientists recognize a new kind of horned dinosaur.",
+  "grownUp": "A fossil preparator spent more than 800 hours freeing the skull from rock. The frill helped researchers recognize a new kind of dinosaur. We can be much more confident about the shape of the head than the length of the body.",
   "sources": [
     ["Natural History Museum of Utah · pronunciation and facts", "https://nhmu.utah.edu/diabloceratops-eatoni"],
     ["Utah Geological Survey · skull preparation", "https://geology.utah.gov/popular/dinosaurs-fossils/diabloceratops/"],

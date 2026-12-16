@@ -6,18 +6,20 @@
   "period": "Late Jurassic",
   "age": "About 150 million years ago",
   "length": "Around 21 m",
+  "mass": "About 25 tonnes in one reconstruction",
   "diet": "Plants",
   "range": "Western United States",
   "habitat": "Seasonal forests and river floodplains",
   "features": "Long neck and long, tapering tail",
   "facts": [
-    "That tail kept getting thinner towards the tip.",
-    "It grew quickly when it was young.",
+    "Its tail tapered to a thin tip.",
+    "An adult could weigh as much as several elephants.",
     "It shared its home with Stegosaurus."
   ],
-  "grownUp": "Some bones reminded an early researcher of a sea reptile. That confusing resemblance inspired the name, even though Apatosaurus spent its life on land.",
+  "grownUp": "Researchers can use marks inside bones to study growth. Even if they agree on the adult’s size, different ways of fitting growth curves can give very different ages for when it reached that size.",
   "sources": [
     ["Natural History Museum · pronunciation and facts", "https://www.nhm.ac.uk/discover/dino-directory/apatosaurus.html"],
-    ["US National Park Service · floodplain habitat", "https://www.nps.gov/dino/learn/nature/morrison-formation.htm"]
+    ["US National Park Service · floodplain habitat", "https://www.nps.gov/dino/learn/nature/morrison-formation.htm"],
+    ["Paleobiology · conflicting growth estimates", "https://www.cambridge.org/core/journals/paleobiology/article/abs/modeling-growth-rates-for-sauropod-dinosaurs/4E746650C47CA89AE082AD5DFC97B33B"]
   ]
 });

@@ -11,15 +11,27 @@
     pose.name="Swim posture";
     pose.add(...group.children.slice());
     group.add(pose);
-    let last,heading,height,phase,effort,stun,bite,bank,pitch;
+    pose.rotation.order="YXZ";
+    const shape=I.waterwayBuilds[key]?.shape;
+    const paired=["longneck","pliosaur","turtle"].includes(shape);
+    const maxTurn=3.5+5/spec.length;
+    let last,heading,height,x,z,phase,effort,stun,bite,bank,pitch,moving;
     const motion={};
     model.animate=function(t,speed,state,offset=0){
       const dt=t-last,reset=last===undefined || dt<0 || dt>.35;
       const yaw=group.rotation.y,y=group.position.y;
       const still=state==="stunned",snap=state==="bite";
-      const effortGoal=still?0:snap?.12:state==="idle"?.32:
-        .32+.68*clamp(speed/spec.walkSpeed,0,1)+.38*clamp((speed-spec.walkSpeed)/(spec.runSpeed-spec.walkSpeed),0,1);
+      // The game follows an ellipse. Its ground speed varies even when
+      // commanded speed is constant. Studio swims in place at the selected
+      // speed, until the caller actually starts moving this resident.
+      const travel=reset||dt===0?0:Math.hypot(group.position.x-x,group.position.z-z)/dt;
+      if(reset)moving=false;
+      if(travel>.001 && travel<2*spec.runSpeed)moving=true;
+      const pace=moving && travel<2*spec.runSpeed?travel:speed;
+      const effortGoal=still?0:snap?.12:state==="idle"?.29:
+        .29+.71*clamp(pace/spec.walkSpeed,0,1)+.38*clamp((pace-spec.walkSpeed)/(spec.runSpeed-spec.walkSpeed),0,1);
       if(reset){
+        pose.rotation.y=0;
         effort=effortGoal;stun=Number(still);bite=Number(snap);bank=0;pitch=0;
         phase=offset+t*frequency*(.22+.78*effort)*(1-stun);
       }else if(dt>0){
@@ -28,16 +40,26 @@
         stun+=(Number(still)-stun)*follow;
         bite+=(Number(snap)-bite)*(1-Math.exp(-dt*16));
         phase+=dt*frequency*(.22+.78*effort)*(1-stun);
-        const turn=Math.atan2(Math.sin(yaw-heading),Math.cos(yaw-heading))/dt;
+        // The simulation can reverse in a frame when retreat starts. Turn
+        // the visible rig through the shorter arc, then settle into alignment.
+        const difference=yaw-heading-pose.rotation.y;
+        const gap=Math.atan2(Math.sin(difference),Math.cos(difference));
+        const step=clamp(gap*(1-Math.exp(-dt*8)),-maxTurn*dt,maxTurn*dt);
+        pose.rotation.y=step-gap;
+        const turn=step/dt;
         bank+=(clamp(-turn*.37,-.22,.22)-bank)*follow;
         pitch+=(clamp((height-y)/dt*.32,-.065,.065)-pitch)*follow;
       }
-      heading=yaw;height=y;last=t;
-      const swell=t*1.15+offset;
+      heading=yaw;height=y;x=group.position.x;z=group.position.z;last=t;
+      const swell=t*(.82+.33/Math.sqrt(spec.length))+offset;
+      const coast=Math.max(0,Math.sin(.52*swell+.23*Math.sin(swell*1.61)))**4;
+      const drive=effort*(1-(paired?.27:.36)*coast*clamp(1.37-effort,0,1));
       pose.position.y=spec.length*(.004*Math.sin(swell)-.009*stun);
-      pose.rotation.z=bank+.027*Math.sin(phase)*effort+.54*stun;
+      pose.rotation.z=bank+(paired?.014:.031)*Math.sin(phase)*drive+.54*stun;
       pose.rotation.x=pitch+.017*Math.sin(swell+.5)+.096*stun-.058*bite;
-      motion.phase=phase;motion.effort=effort;motion.stun=stun;motion.bite=bite;motion.bank=bank;
+      if(paired)pose.position.y-=spec.length*.004*Math.sin(phase-.7)*drive;
+      motion.look=Math.max(0,Math.sin(.56*swell+.43*Math.cos(.83*swell)))**3*Math.sin(swell*.95)*(1-stun);
+      motion.phase=phase;motion.effort=drive;motion.stun=stun;motion.bite=bite;motion.bank=bank;
       stroke(t,speed,state,offset,motion);
     };
     const dispose=model.dispose;
@@ -85,20 +107,22 @@
         else if(/Tail|Head|Spine/.test(n))track(bone,"y",p=>(n==="Tail"?.16:n==="Head"?.07:.045)*Math.sin(p+(n==="Tail"?-.9:.4)));
       }else if(/^bip_tail/.test(n)){
         const i=tail++;
-        track(bone,"y",(p,m)=>(.071+i*.027)*Math.sin(p-i*.66)*m.effort-m.bank*.18);
+        track(bone,"y",(p,m)=>(.071+i*.027)*Math.sin(p-i*.66)*m.effort+m.bank*.18);
       }else if(/bip_spine/.test(n)){
         track(bone,"y",(p,m)=>.018*Math.sin(p+.65)*m.effort-m.bank*.13);
       }else if(/bip_neck/.test(n)){
-        track(bone,"y",(p,m)=>-.042*Math.sin(p+.65)*m.effort-m.bank*.2);
+        track(bone,"y",(p,m)=>-.042*Math.sin(p+.65)*m.effort-m.bank*.2+.09*m.look);
       }else if(/bip_head/.test(n)){
         track(bone,"x",(p,m)=>.016*Math.sin(p*.62)-m.bite*.095);
       }else if(/bip_(upperarm|hip|lowerarm|knee)_/.test(n)){
         const side=n.includes("_l_")?1:-1,distal=/lowerarm|knee/.test(n);
         const delay=(/hip|knee/.test(n)?1.27:0)+(distal?.5:0);
         track(bone,"z",(p,m)=>side*((distal?.073:.15)*Math.sin(p-delay)*m.effort+.078-.17*m.stun)+m.bank*.38);
+      }else if(/bip_eye/.test(n)){
+        track(bone,"y",(p,m)=>.19*m.look+.028*Math.sin(1.78*p));
       }else if(/bip_jaw/.test(n)){
         // Supplied bind pose has an open mouth. Cruise with the lower jaw raised.
-        track(bone,"x",(p,m)=>-.435+.029*Math.sin(p*.58)+.48*m.bite+.11*m.stun);
+        track(bone,"x",(p,m)=>-.49+.022*Math.sin(p*.58)+.536*m.bite+.11*m.stun);
       }
     }
     function animate(t,speed,state,offset=0,motion){
