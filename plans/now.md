@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.22.3"
+version: "0.22.4"
 title: Now
 type: plan
 summary: Jesse likes the current density. New worlds keep that spacing and give land predators a 16% chance.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-16 12:03 PM EST
+updated: 2026-12-16 12:53 PM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
@@ -147,7 +147,7 @@ These settings describe the December 15 experiment. See the [meadow walk](#more-
 
 ## Crossing a river
 
-**December 16 playtest.** Jesse wanted to keep exploring without a detour to a bridge. Walkers can now cross inland water, including Heron Lake. The player’s feet stay within 55 cm of the surface even over a deep channel. Beyond the coastline, walking requires a shallow bottom or a deck. The actual riverbed, dry footing for land animals and helicopter exits stay unchanged. [Water play](on-hold.md#water-play) remains on hold.
+**December 16 playtest.** Jesse wanted to keep exploring without a detour to a bridge. Walkers can now cross inland water, including Heron Lake. The player’s feet stay within 55 cm of the surface even over a deep channel. Beyond the coastline, walking requires a shallow bottom or a deck. The actual riverbed and helicopter exits stay unchanged. Land animals still need dry footing except for [Spinosaurus](animal-development.md#spinosaurus-on-land-and-in-water), which can wade and swim inland. [Water play](on-hold.md#water-play) remains on hold.
 
 **Offline Chrome check.** On seed 42, a player crossed Fern River, Willow Channel, Tidegate Estuary and Heron Lake in both directions, jumped and resumed a save in Willow Channel, and used the bridge near camp. Walking and jumping stopped at the ocean off camp and at the channel mouth. The check exposed a tile edge where the camera lost its height. The terrain sampler now uses the last valid cell there.
 
