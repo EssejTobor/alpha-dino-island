@@ -1,12 +1,12 @@
 <!--
 ---
 id: alpha-dino-island-github-welcome
-version: "0.1.0"
+version: "0.1.1"
 title: Alpha Dino Island on GitHub
 type: index
 summary: A first look at the island for families, with the download and illustrated guide.
 created: 2026-12-16 12:01 PM EST
-updated: 2026-12-16 12:02 PM EST
+updated: 2026-12-16 12:17 PM EST
 tags: [game, families, screenshots, download]
 related: [alpha-dino-island-readme]
 ---
@@ -14,7 +14,11 @@ related: [alpha-dino-island-readme]
 
 # Alpha Dino Island
 
-**One of you steers. The other spots dinosaurs.** Explore a prehistoric island together and learn the alphabet along the way.
+**Alpha Dino Island is a free computer game for a grown-up and a young child to play together.** Kids practice their letters by rescuing injured dinosaurs and stopping hungry predators.
+
+You sit side by side at one computer. You steer with the mouse, and your child spots dinosaurs and decides where to go next. Follow a trail through the trees, take off in a helicopter or dive beneath the waves in a submarine.
+
+What if a *Tyrannosaurus rex* comes running? The game shows you its name and how to say it. Read it aloud together, then ask, “What letter comes first?” Your child types **T**, presses **Enter** and freezes the T. rex in its tracks.
 
 ![A Brachiosaurus towers over the palms at Beach Base while a Quetzalcoatlus glides overhead.](../agents-workshop/readme-images/beach-brachiosaurus.jpg)
 
