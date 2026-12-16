@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.25.0"
+version: "0.26.1"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-16 2:16 AM EST
+updated: 2026-12-16 2:36 AM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -16,7 +16,7 @@ A first-person dinosaur adventure for a parent and a young child to play togethe
 
 The game runs in your web browser, but it does **not** need the internet, an account, or any installation. You download one folder and open one file.
 
-> **This is an early version (0.11.0).** It's playable, But only kind of. There are too many dinosaurs and numerous other little issues. Need to figure out and implement better procedural generation practices. It needs a computer with a **mouse and keyboard**. Phones and tablets are not supported yet.
+> **This is an early version (0.11.0).** It's playable, but there are still some issues. It needs a computer with a **mouse and keyboard**. Phones and tablets are not supported yet.
 
 ## How to get the game on your computer
 
@@ -100,7 +100,7 @@ Walk around dinosaurs. You stop if you run straight into one and slide along its
 
 **Flying the helicopter:** walk to the red-and-white helicopter on the beach and choose **Board helicopter**. Hold **Space** to go up, **Shift + Space** to go down, and the left mouse button to fly forward. Press **L** to land.
 
-**Diving in the submarine:** follow the **Ocean Berth** sign to the end of the wooden dock and choose **Board submarine**. Hold the left mouse button to move, **Shift + Space** to dive and **Space** to rise. Press **L** by the dock to get out.
+**Diving in the submarine:** follow the **Ocean Berth** sign to the end of the wooden dock and choose **Board submarine**. Hold the left mouse button to move, **Shift + Space** to dive and **Space** to rise. Surface beside the beach dock and press **L** to get out.
 
 ### Saving your world
 
@@ -140,7 +140,7 @@ For contributor work, start at [AGENTS.md](AGENTS.md). Open a new Codex session 
 
 Use [Game design and systems engineering](handbook/game-design.md) to develop a play idea, [Workflow](handbook/workflow.md#working-alongside-other-sessions) to share an assignment and [Plan history](archive/STANDARDS.md) to recover earlier decisions.
 
-Open the [interactive system map](agents-workshop/system-map/index.html#modules) to find the code for a change. Its crowding example follows the size of a patch of land, the animals placed there and the rule that wakes the nearest nine. The roster links each animal to its own folder. The tree describes the intended design. The [0.12.0 changes](plans/now.md) identify which parts, including animal spacing, still need gameplay work.
+Open the [interactive system map](agents-workshop/system-map/index.html#modules) to find the code for a change. Its earlier crowding example follows the size of a patch of land, the animals placed there and the rule that wakes the nearest nine. The roster links each animal to its own folder. The tree describes the intended design. See [population-sites.js](game/world/wildlife/population-sites.js) for current spacing rules and the [0.12.0 changes](plans/now.md) for work still in progress.
 
 ```
 alpha-dino-island/
@@ -209,7 +209,7 @@ alpha-dino-island/
 │   │   │   │             begins there and which individuals remain. Also handles shared habits such as
 │   │   │   │             grazing, fleeing, defending and hunting.
 │   │   │   │
-│   │   │   ├── population-v3.js   Keeps the previous wildlife rules for existing saves.
+│   │   │   ├── population-v3.js   Keeps the wildlife rules for saves made with generator 3.
 │   │   │   └── species/  ONE FOLDER PER SPECIES: triceratops/, tyrannosaurus-rex/, godzilla/ and so on.
 │   │   │       │         Everything about that animal lives in its folder: its name, how to say it and
 │   │   │       │         its first letter, body, size, speed, movement environment and group behavior,
@@ -227,22 +227,22 @@ alpha-dino-island/
 │   │                     carry and fire, being bitten.
 │   │
 │   ├── gameplay/         THE RULES OF PLAY. What the game is about, though you can't see it in the world.
-│   │   ├── letters/      Letter questions: when one opens, the card showing the dinosaur's name and how
-│   │   │                 to say it, checking the typed letter, and what right and wrong answers mean.
+│   │   ├── letters/      Letter questions: when one opens, checking the typed letter, and what
+│   │   │                 right and wrong answers mean.
 │   │   │                 Also the A–Z machine's letter game.
 │   │   ├── health/       Hearts, protection after a bite, what a medical supply restores, running out.
 │   │   └── progress/     Streak of correct letters, score, rewards such as Godzilla's visit, and the
 │   │                     notebook of species found.
 │   │
-│   ├── ui/               WHAT IS DRAWN FLAT ON TOP OF THE SCREEN: questions and feedback, hearts and
+│   ├── ui/               WHAT IS DRAWN FLAT ON TOP OF THE SCREEN: the question card showing the
+│   │                     dinosaur's name and how to say it, feedback, hearts and
 │   │                     score, compass, map, pause menu, notebook pages, title screen, lettering and colours.
 │   │
 │   ├── engine/           THE INVISIBLE MACHINERY. Never decides how the game plays; makes it run.
-│   │   ├── core/         Starts the game, runs everything many times a second, turns the seed into the
-│   │   │                 world's random numbers, and keeps the list of files the game loads.
+│   │   ├── core/         Starts the game, runs everything many times a second and turns the seed into
+│   │   │                 the world's random numbers. The script list is in index.html.
 │   │   ├── rendering/    Draws the world: which chunks are kept and drawn in detail, haze, near and far
-│   │   │                 versions of models, how many animals are drawn (for speed only, never to decide
-│   │   │                 how many exist).
+│   │   │                 versions of models. Wildlife decides which animals are active.
 │   │   ├── camera/       Where the view is: walking, cockpits, framing an animal for a question.
 │   │   ├── input/        Mouse and keyboard in every mode.
 │   │   ├── audio/        Plays the sounds each thing asks for.
@@ -253,8 +253,8 @@ alpha-dino-island/
 │   │   └── dependencies/ Code written by others that the game relies on, each beside its licence: the
 │   │                     Three.js 3D library and sql.js for offline SQLite.
 │   │
-│   └── saved-worlds/     Worlds the family keeps, to play again or carry to another computer. The family's
-│                         own worlds and worlds used by tests stay on the machine where they are kept.
+│   └── saved-worlds/     Optional folder for exported worlds. Automatic saves stay in the browser.
+│                         Family and test saves stay on the machine where they are kept.
 │
 └── agents-workshop/      WHERE PEOPLE AND AGENTS BUILD, DOCUMENT AND CHECK THE GAME.
     ├── system-map/       The explainer of how the game works: what affects what.

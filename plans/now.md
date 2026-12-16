@@ -1,16 +1,18 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.22.0"
+version: "0.22.2"
 title: Now
 type: plan
 summary: Jesse likes the current density. New worlds keep that spacing and give land predators a 16% chance.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-16 2:16 AM EST
+updated: 2026-12-16 2:37 AM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
 
 # Version 0.12.0
+
+**Public guide, December 16.** Jesse asked to preserve the original README and correct only verified inaccuracies. The [project map](../README.md#how-the-repository-is-organized) uses the parent of `1ddcc6f` as its baseline. The interactive system map still describes an earlier placement model. Use [population sites](../game/world/wildlife/population-sites.js) for current rules.
 
 **Try [crossing a river](#crossing-a-river).** Pick an open bank away from a bridge. Walk or run through the water and up the other side. Try a steep bank and judge how the change in camera height feels.
 

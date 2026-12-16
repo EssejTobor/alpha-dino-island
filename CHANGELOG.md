@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.14.0"
+version: "0.14.2"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 2:16 AM EST
+updated: 2026-12-16 2:37 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,10 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Public game guide and project map — 2026-12-16
+
+Restored the original [family guide](README.md#how-to-play) and [project map](README.md#how-the-repository-is-organized). Corrected the density note, docking instructions and descriptions of where the game handles wildlife, question cards, loading and saves.
 
 ## Wading across rivers — 2026-12-16
 
