@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.13.0"
+version: "0.14.0"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 1:56 AM EST
+updated: 2026-12-16 2:16 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,12 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Wading across rivers — 2026-12-16
+
+Walk or run across rivers and Heron Lake without looking for a bridge. The beach shallows are open and deep ocean water still stops you. Saving in the middle of a crossing lets you continue from that spot.
+
+[Offline Chrome checks](plans/now.md#crossing-a-river) covered both directions, a bridge, a midstream save and two ocean boundaries. This change is unreleased.
 
 ## Names and dates for saved worlds — 2026-12-16
 
