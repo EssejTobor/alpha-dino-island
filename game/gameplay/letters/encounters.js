@@ -18,12 +18,6 @@ window.DinoIsland.createEncounters = function (game) {
     game.equipment.pulse(game.testPoint,"shot");game.equipment.sound("relay");
   }
 
-  function revealHint(){
-    if(game.r.phase!=="question") return;
-    game.r.encounter.hinted=true;game.ui.question(game.r.encounter);
-    game.$("answer").focus({preventScroll:true});
-  }
-
   function submit(){
     if(game.r.phase==="relay"){
       const q=game.r.relay;if(!q?.answer) return;
@@ -50,22 +44,21 @@ window.DinoIsland.createEncounters = function (game) {
       if(!a.spec.predator){
         const gained=Math.min(.5,game.S.health-game.r.health);
         game.r.health+=gained;
-        e.message=gained?"Back on its feet. Half a heart restored.":"Back on its feet. Your hearts are full.";
-      }else e.message="Frozen for five seconds.";
-      e.message+=" +"+points+" points.";
+        e.gained=gained;
+      }
+      e.points=points;
       game.wildlife.point(a,game.aPoint);game.rayPulse(game.aPoint,"charm");game.equipment.sound("charm");
     }else{
-      e.message=a.spec.predator?(game.dive.active?"It will strike once and swim away when you continue.":"It will bite once and run when you return to the trail."):"Try again, use a hint, or return to the trail.";
       game.equipment.sound("wrong");
     }
-    e.message+=game.letterOutcome(correct);
-    game.ui.stats(game.r);game.setPhase("result");game.ui.result(e);game.$("continue").disabled=false;
-    game.checkpoint();
+    e.bonus=game.letterOutcome(correct);
+    game.ui.stats(game.r);
+    continueExploring();
   }
 
   function continueExploring(){
-    if(!["question","result","relay"].includes(game.r.phase)) return;
-    if(game.r.phase==="question" && game.r.encounter.actor.spec.predator) return;
+    if(!["question","relay"].includes(game.r.phase)) return;
+    if(game.r.phase==="question" && !game.r.encounter.locked && game.r.encounter.actor.spec.predator) return;
     const e=game.r.encounter;
     if(e){
       game.r.protection=game.r.time+game.S.recoverySeconds;
@@ -78,7 +71,7 @@ window.DinoIsland.createEncounters = function (game) {
     if(game.dive.active){game.dive.setCabinVisible(true);game.dive.placeCamera();}else game.placeCamera();
     if(!game.r.health){game.over();game.checkpoint();return;}
     game.setPhase(game.dive.active?"submarine":"explore");game.checkpoint();
-    if(e?.locked && !e.success && e.actor.spec.predator) game.toast("Bitten · One heart lost");
+    if(e?.locked) game.toast(game.ui.result(e));
   }
-  return {showQuestion, beginRelay, revealHint, submit, continueExploring};
+  return {showQuestion, beginRelay, submit, continueExploring};
 };

@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-world-wildlife-standards
-version: "0.4.0"
+version: "0.4.1"
 title: Wildlife standards
 type: standard
 summary: The standard for how animals live together, and the standard every species folder meets.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-15 10:46 PM EST
+updated: 2026-12-15 11:30 PM EST
 tags: [standards, wildlife, species, habits, herds]
 related: [alpha-dino-island-world-standards]
 ---
@@ -16,7 +16,7 @@ related: [alpha-dino-island-world-standards]
 
 ## How work is done here
 
-The design below describes what wildlife should support. In 0.11.0, [placement](resident-placement.js) uses individual slots and habitat preferences. Species-specific groups and [spacing changes](../../../plans/now.md#animals-no-longer-crowd-the-player) remain planned. The [question card](../../ui/question-card.js) still uses a hint and lacks the [planned pronunciation](../../../plans/now.md#the-dinosaurs-name-and-how-to-say-it-shown-at-once).
+The design below describes what wildlife should support. In 0.11.0, [placement](resident-placement.js) uses individual slots and habitat preferences. Species-specific groups and [spacing changes](../../../plans/now.md#animals-no-longer-crowd-the-player) remain planned. The [question card](../../ui/question-card.js) shows the full name and pronunciation when it opens. Include each real animal’s field guide in the entry page. Fictional residents supply a pronunciation in their species definition.
 
 Wildlife owns placement up to what each biome supports. Shared habits live here, and species use them by name. Anything true of only one animal lives in that animal's folder.
 

@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.12.1"
+version: "0.13.1"
 title: Now
 type: plan
 summary: Review the wildlife calculations, distance display and alphabet variety before the next gameplay change.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-15 11:09 PM EST
+updated: 2026-12-15 11:34 PM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
@@ -20,9 +20,9 @@ Use [Verification](../handbook/verification.md) to scope new checks. The results
 
 **December 15 exit check.** Offline Chrome and Edge passed both entry routes and mouse and keyboard exit in the checkout and a clean portable copy. The same outing resumed in place with progress intact. A subsequent rescue earned 50 points. Opening Studio directly kept the exit hidden. Seed 42 screenshots and residents matched at camp, the helipad and Heron Lake in both browsers. Local checks are in `agents-workshop/checks/studio-return/`.
 
-**Animal assessment ready for review.** Use the [single roster CSV](../agents-workshop/docs/Animal%20Model%20Ratings.csv) for current model ratings. It supersedes the [earlier scoring method](../agents-workshop/docs/Animal%20Quality%20Audit.xlsx). The user chose 50 points for appearance and 50 for movement and behavior. Review short samples as estimates, particularly the visitor’s three ground intervals. The family owns selection separately. Keep animal development paused.
+**Animal development resumed.** Jesse selected [50 animals](animal-development.md) and a minimum of 90 points per animal. The [roster CSV](../agents-workshop/docs/Animal%20Model%20Ratings.csv) is the starting assessment. Retain Qianzhousaurus and reserve a separate 51st spot for Quetzalcoatlus.
 
-**Selection remains open.** Once the family chooses, use only the land residents in the [walk trial](#try-the-audit-list). Test swimmers separately and preserve the reward trigger. No spawning change is authorized by this assessment. The local evidence and scoring script `rank.mjs` are in `agents-workshop/checks/quality-audit-1215/`.
+**Placement is separate.** Use only land residents in the [walk trial](#try-the-audit-list). Test swimmers separately and preserve the reward trigger. The starting evidence and scoring script `rank.mjs` are in `agents-workshop/checks/quality-audit-1215/`.
 
 **Agreed direction, December 15.** A grown-up steers while a child spots dinosaurs and answers letters. Give them frequent, distinct encounters, time to look around and a peaceful return to camp. Start with a world generation editor. Prioritize spacing, recognizable animals, convincing movement and reliable saved worlds. Keep double-clicking `index.html` offline in Chrome and Edge. The December 8 commitments to deletion, pronunciation, inclusive wording and wildlife spacing still stand.
 
@@ -118,13 +118,12 @@ The six stages below describe the December 15 build before the latest family fee
 - **Done when:** After fully restarting Chrome offline, the same rescued individual, positions, vehicles and progress return. Reusing the seed makes an independent world. Cancelling deletion changes nothing. Confirming removes only that browser world, even after restart and pending writes. Exported copies survive. Test interrupted writes, unavailable storage, portable reopen and an extended outing for stalls and save growth.
 - **Evidence so far:** See Stage 5 above. Format 5 stores generator 3, catalogue 2 and the population settings. Existing files remain untouched and need the game version that created them. The old browser cache remains separate.
 
-**December 15 interface changes.** The hint and retry messages now work for any family. Studio uses **Close-up** for model detail and offers **Clear filters** whenever a filter is active. The home controls say **Return to Beach**. Offline Chrome confirmed that clearing combined filters restored all 83 entries and that **View discoveries** changed to **Hide discoveries** while open, including after changing tracking.
+**December 15 interface changes.** The game uses inclusive wording. Studio uses **Close-up** for model detail and offers **Clear filters** whenever a filter is active. The home controls say **Return to Beach**. Offline Chrome confirmed that clearing combined filters restored all 83 entries and that **View discoveries** changed to **Hide discoveries** while open, including after changing tracking.
 
-**Remaining release work.** Pronunciation can follow the first playtest. The [later roadmap](next.md) is separate.
+**Ready for family review.** Try saying the names aloud and judge whether the brief feedback is clear during play. The [later roadmap](next.md) is separate.
 
 ## The dinosaur's name and how to say it, shown at once
 
-- **What:** each species folder in `game/world/wildlife/species/` says how its name is pronounced. The letter question card shows the dinosaur's name and how to say it the moment it opens, and the hint button (now labelled "Show hint", opened with Space) is gone. The card is in `game/gameplay/letters/` and `game/ui/`.
-- **Why:** the grown-up says the name out loud so the child can find its first letter, which is what the hint button was for. Needing a button press for every dinosaur adds a step to every question, and many names are hard to say without a pronunciation.
-- **Done when:** every species folder has its pronunciation, and every letter question opens with the name and pronunciation visible and no hint button.
-- **Evidence so far:** On December 15, [Studio](../agents-workshop/tools/dinosaur-studio.html) displayed the species-owned readings and facts for 79 real animals. The three fictional residents still need readings. Coordinate loading and display with the gameplay session. Pronunciation is still absent from the 0.11.0 cards. Start with the [question card](../game/ui/question-card.js) and [species template](../game/world/wildlife/species/_template/SPECIES.md).
+**December 15.** The grown-up needs to read the name aloud without opening a hint. The [question card](../game/ui/question-card.js) shows the full name and pronunciation immediately. Submit once with Enter or OK. Both outcomes return to play with brief feedback. A wrong predator answer takes one heart immediately. Right-click a fallen animal again to retry a rescue. The A–Z machine stays separate.
+
+**Checked in offline Chrome.** All 82 resident names and readings fit at 960 × 540. Seed 5 allowed a missed Oviraptor rescue followed by a successful retry for 50 points. On seed 6 a wrong Acrocanthosaurus answer took one heart and a correct answer earned 100 points in separate runs. Both input methods restored the firing direction without a second confirmation.

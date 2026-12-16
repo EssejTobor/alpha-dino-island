@@ -1,7 +1,7 @@
 window.DinoIsland.createGameMenu = function (game) {
   "use strict";
   function pause(){
-    if(!["arrival","explore","piloting","submarine","frame","question","result","relay"].includes(game.r.phase)) return;
+    if(!["arrival","explore","piloting","submarine","frame","question","relay"].includes(game.r.phase)) return;
     game.r.prior=game.r.phase;game.r.priorClock=game.phaseClock;
     game.setPhase("paused");game.equipment.suspend(true);game.refreshNotebook();game.checkpoint();
     game.$("world-status").textContent=game.portableStatus || "Use Save World to take this beach to another computer.";
@@ -15,7 +15,6 @@ window.DinoIsland.createGameMenu = function (game) {
     game.equipment.unlockAudio();game.equipment.suspend(false);game.setPhase(from);game.phaseClock=elapsed;
     if(from==="question") game.ui.question(game.r.encounter);
     if(from==="relay"){game.ui.relay(game.r.relay.target,game.r.completed,game.r.relay.message);game.ui.answer(game.r.relay.answer);}
-    if(from==="result" && game.r.health && !game.$("continue").disabled) game.$("continue").focus({preventScroll:true});
   }
 
   function connectMenus() {
@@ -25,7 +24,7 @@ window.DinoIsland.createGameMenu = function (game) {
       else pause();
     });
     const actions={start:()=>game.start(true),skip:game.land,mute:game.soundToggle,"menu-sound":game.soundToggle,pause,"map-button":pause,resume,restart:async()=>{if(await game.leaveWorld()){game.worldId=null;game.start(false);}},
-      replay:async()=>{if(await game.leaveWorld()){game.worldId=null;game.titleView();game.$("world-library").showModal();}},again:game.returnHome,hint:game.revealHint,ok:game.submit,continue:game.continueExploring,"leave-animal":game.continueExploring,"leave-relay":game.continueExploring};
+      replay:async()=>{if(await game.leaveWorld()){game.worldId=null;game.titleView();game.$("world-library").showModal();}},again:game.returnHome,ok:game.submit,"leave-animal":game.continueExploring,"leave-relay":game.continueExploring};
     if(game.editorMode) actions.replay=()=>game.editor.show();
     for(const [id,fn] of Object.entries(actions)) game.$(id).addEventListener("click",fn);
     game.$("sub-hull").onchange=()=>{
@@ -69,7 +68,6 @@ window.DinoIsland.createGameMenu = function (game) {
       game.$("open-title").onclick=game.$("open-menu").onclick=()=>game.$("world-file").click();
       game.$("world-file").onchange=async event=>{const file=event.target.files[0];event.target.value="";if(!file)return;try{if(file.size>32*1024*1024)throw Error("This file exceeds the world size limit.");const data=JSON.parse(await file.text());game.files.validate(data,w=>game.wildlife.validateSave(w));if(!await game.leaveWorld())return;game.restore(data,true);game.notice("Opened portable checkpoint "+data.checkpoint+".");}catch(error){game.notice("Could not open world. "+error.message);}};
     }
-    game.$("retry-rescue").onclick=()=>{const e=game.r.encounter;if(game.r.phase!=="result" || !e || e.success || e.actor.spec.predator) return;e.locked=false;e.hinted=false;e.retry=false;game.wildlife.engage(e.actor);game.showQuestion();};
     window.addEventListener("pagehide",()=>{
       if(game.worldId && !game.editorMode)game.database.closing(game.checkpoint(false));
     });

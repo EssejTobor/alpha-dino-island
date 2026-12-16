@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.7.1"
+version: "0.8.1"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-15 10:44 PM EST
+updated: 2026-12-15 11:35 PM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -155,3 +155,5 @@ related: []
 - 2026-12-15 10:46 PM EST · [Verification](../../handbook/verification.md) now scopes checks to the change. Use Chrome for routine browser work. The Studio exit evidence is historical. No gameplay changes.
 - 2026-12-15 10:53 PM EST · Local `checks/browser.cjs` defaults to Chrome. `checks/check.cjs` defaults to opening the checkout. For Studio return, `checks/studio-return/family.cjs` now uses the checkout unless given `--portable`. The broader visit script still covers the earlier regression cases.
 - 2026-12-15 10:54 PM EST · In `checks/check.cjs`, add `--portable` for delivery checks. Set `ISLAND_PROOF_DIR` for reports and captures. Explicit visual modes still save their output.
+- 2026-12-15 11:30 PM EST · [Letter questions](../../plans/now.md#the-dinosaurs-name-and-how-to-say-it-shown-at-once) now load the 79 real field guides with index.html so the notebook and question card share readings. Three fictional residents supply their own readings. The result phase and hint control are gone. Check the score and return to play after one submission.
+- 2026-12-15 11:35 PM EST · [Wildlife design](wildlife-design.md) records the family’s December 15 direction and the tested proposal. It supersedes the earlier 41-animal and twelve-sighting trial as a design target. No fixed species at landmarks, on the shelf or in the lake. The visual shortlist is independent. Keep Qianzhousaurus available. Read the [independent check](wildlife-design.md#confirmation-on-different-worlds) before proposing gameplay changes. Identification, rewards and generation settings still await approval. This session worked in the workshop only.

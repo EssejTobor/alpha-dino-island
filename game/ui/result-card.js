@@ -1,11 +1,11 @@
-window.DinoIsland.createResultCard = function (screen) {
+window.DinoIsland.createResultCard = function () {
   "use strict";
   function result(e) {
-    screen.el("result-type").lastChild.textContent=e.success?(e.actor.spec.predator?" Stunned":" Healed"):(e.actor.spec.predator?" Predator alert":" Rescue");
-    screen.el("retry-rescue").hidden=e.success || e.actor.spec.predator;
-    if(e.success || e.actor.spec.predator || e.hinted) screen.nameLine(screen.el("result-name"),e.actor.spec);
-    else screen.el("result-name").textContent="Try another letter";
-    screen.el("result-detail").textContent=e.message;
+    const predator=e.actor.spec.predator;
+    if(!e.success) return predator ? "Bitten · One heart lost" : "Right-click the animal to try again.";
+    const action=predator ? "Stunned" : "Rescued";
+    const health=e.gained ? " · Half a heart restored" : "";
+    return action+" · +"+e.points+" points"+health+e.bonus;
   }
   return {result};
 };

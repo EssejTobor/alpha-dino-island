@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.17.1"
+version: "0.18.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-15 10:45 PM EST
+updated: 2026-12-15 11:30 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -77,10 +77,9 @@ The grown-up steers with the mouse. The child answers with the keyboard.
 | Move the mouse | Turn to look around. Move back toward the center of the screen to go straight. |
 | Hold the **left** mouse button | Walk forward. Let go to stop. |
 | Hold **Shift** and the left mouse button | Run. |
-| **Right-click** on a dinosaur | Opens its letter question. Meat-eaters get stunned; hurt plant-eaters get healed. |
+| **Right-click** on a predator or hurt plant-eater | See the animal’s full name and how to say it. Ask the child which letter comes first. |
 | Type a letter **A–Z** | Answers the question. Typing another letter replaces it. |
-| **Enter** or the **OK** button | Checks the answer. Press Enter again to keep exploring. |
-| **Space**, or the **Show hint** button | Shows the dinosaur's name, so the grown-up can say it out loud. |
+| **Enter** or the **OK** button | Checks the letter and immediately returns you to the game. After a missed rescue, right-click the same animal to try again. |
 | **Esc** or **Pause** | Pauses the game and shows the map. |
 | House button (**Return to Beach**) | Takes you back to the beach. |
 
@@ -124,7 +123,7 @@ The Visitor Center opens the same [Dinosaur Studio](agents-workshop/tools/dinosa
 
 ## How the repository is organized
 
-Open the [interactive system map](agents-workshop/system-map/index.html#modules) to find the code for a change. Its crowding example follows the size of a patch of land, the animals placed there and the rule that wakes the nearest nine. The roster links each animal to its own folder. The tree describes the intended design. The [0.12.0 changes](plans/now.md) identify which parts, including pronunciation and animal spacing, still need gameplay work.
+Open the [interactive system map](agents-workshop/system-map/index.html#modules) to find the code for a change. Its crowding example follows the size of a patch of land, the animals placed there and the rule that wakes the nearest nine. The roster links each animal to its own folder. The tree describes the intended design. The [0.12.0 changes](plans/now.md) identify which parts, including animal spacing, still need gameplay work.
 
 ```
 alpha-dino-island/
@@ -212,7 +211,7 @@ alpha-dino-island/
 │   │   └── progress/     Streak of correct letters, score, rewards such as Godzilla's visit, and the
 │   │                     notebook of species found.
 │   │
-│   ├── ui/               WHAT IS DRAWN FLAT ON TOP OF THE SCREEN: question and result cards, hearts and
+│   ├── ui/               WHAT IS DRAWN FLAT ON TOP OF THE SCREEN: questions and feedback, hearts and
 │   │                     score, compass, map, pause menu, notebook pages, title screen, lettering and colours.
 │   │
 │   ├── engine/           THE INVISIBLE MACHINERY. Never decides how the game plays; makes it run.

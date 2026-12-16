@@ -41,7 +41,7 @@ window.DinoIsland.createControls = function (game) {
         game.held.add(code);if(k===" ") game.liftHeld=true;else if(game.dive.active) game.dockSub();else game.requestLanding();return;
       }
       if(k==="Tab"){
-        const panel={paused:"menu",question:"encounter",result:"result",relay:"relay",over:"over"}[game.r.phase];
+        const panel={paused:"menu",question:"encounter",relay:"relay",over:"over"}[game.r.phase];
         if(panel){
           const fields=Array.from(game.$(panel).querySelectorAll('button:not([disabled]),select,input,[tabindex="0"]')).filter(e=>e.offsetParent!==null);
           if(game.r.phase==="question"||game.r.phase==="relay") fields.push(game.$("pause"));
@@ -55,10 +55,9 @@ window.DinoIsland.createControls = function (game) {
       if(event.repeat || game.held.has(code)){event.preventDefault();return;}
       game.held.add(code);
       if(k==="Escape"){event.preventDefault();if(game.r.phase==="paused") game.resume();else game.pause();return;}
-      if(k==="Enter" && game.r.phase==="result"){event.preventDefault();if(focus===game.$("retry-rescue")) focus.click();else game.continueExploring();return;}
       if(!learning) return;
       if(k===" "){
-        event.preventDefault();if(game.r.phase==="question") game.revealHint();return;
+        event.preventDefault();return;
       }
       if(k==="Enter"){
         event.preventDefault();

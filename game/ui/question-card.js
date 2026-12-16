@@ -7,13 +7,12 @@ window.DinoIsland.createQuestionCard = function (screen) {
 
   function question(e) {
     screen.el("leave-animal").hidden=e.actor.spec.predator;
-    screen.el("hint-line").hidden=!e.hinted;
-    if(e.hinted) nameLine(screen.el("hint-line"),e.actor.spec);
-    else screen.el("hint-line").replaceChildren();
-    screen.el("try-letter").hidden=!e.retry;
+    const {key,spec}=e.actor;
+    nameLine(screen.el("animal-name"),spec);
+    screen.el("pronunciation").textContent=screen.I.fieldGuide?.[key]?.pronunciation || spec.pronunciation || "";
     answer(e.answer);
   }
 
   function answer(value){screen.el("answer").value=value;}
-  return {nameLine, question, answer};
+  return {question, answer};
 };

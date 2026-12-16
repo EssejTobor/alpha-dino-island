@@ -1,6 +1,7 @@
 window.DinoIsland.speciesArt.anky = "game/world/wildlife/species/ankylosaurus/model.js";
 window.DinoIsland.originalSpecies("anky", "Ankylosaurus", "A", false, "valley", .61, 1.46, 9, .83, 1.29, 1.18, 6.85, "anky");
 window.DinoIsland.originalBuilds.anky = {
+    eyeShell:{center:[.3685,1.0193,2.2875],radius:.054,iris:0xffbc43,lid:0x493d26},display:[.89,.09,.135],
     supports:{
       hind:[[.61,1.32,-.92],[.72,.72,-.79],[.66,.31,-.98],[.67,.11,-.86]],
       fore:[[.60,1.22,.89],[.73,.70,.64],[.63,.31,.73],[.65,.10,.70]],kneel:.29,bulk:1.61

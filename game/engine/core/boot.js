@@ -3,7 +3,7 @@
   const el = id => document.getElementById(id);
   function fail(message) {
     document.body.dataset.phase = "error";
-    for (const panel of ["loading","title","flight","field","encounter","result","relay","menu","over","title-foot","board","flight-instruments","field-home"]) el(panel).hidden = true;
+    for (const panel of ["loading","title","flight","field","encounter","relay","menu","over","title-foot","board","flight-instruments","field-home"]) el(panel).hidden = true;
     el("error-message").textContent = message;
     el("error").hidden = false;
     el("retry").onclick = () => location.reload();

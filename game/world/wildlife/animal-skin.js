@@ -226,7 +226,13 @@
           float crossgrain=sin(115.*p.z+9.*p.y+4.*sin(p.y*6.)+grain.x*5.);
           float hard=(1.-smoothstep(.08,.44,marks))*(1.-eye)*(1.-feather);
           float shade=(.42*grain.x+.23*grain.y+.23*n.y+.15*pores.g-.08);
-          paint*=1.+(1.-eye)*(.75*shade+.13*crossgrain*hard-.16*smoothstep(.72,1.,crease)*joint+.48*(tile.r-.49)*marks);
+          paint*=1.+(1.-eye)*(.53*shade+.13*crossgrain*hard-.16*smoothstep(.72,1.,crease)*joint+.49*(tile.r-.49)*marks);
+          // Broken pale margins and inset scales follow each individual's
+          // stripe field. Keep eyes, bills and feather vanes clear.
+          float scallop=sin(place.x*10.3+sin(p.y*8.1)+n.x*3.);
+          float edging=smoothstep(.28,.76,scallop+.29*tile.g)*border*body;
+          paint+=vec3(.21,.144,.062)*edging;
+          paint*=1.-.18*body*smoothstep(.77,.96,tile.g)*smoothstep(-.1,.28,field);
           paint+=eye*(vec3(.036,.056,.073)*smoothstep(-.13,.56,vane.y)
               +vec3(.91,.85,.71)*(1.-smoothstep(.055,.142,length(vane-vec2(.25,.29))))
               +vec3(.28,.36,.43)*(1.-smoothstep(.014,.081,length(vane-vec2(.09,.39)))));
@@ -252,7 +258,8 @@
   I.blinkEyes=(material,time,phase,state)=>{
     const t=time+phase*1.93,period=4.4+.58*Math.sin(phase);
     const u=((t+.1)%period+period)%period-.1;
-    const pulse=Math.max(0,1-Math.abs(u)/.106);
+    const pulse=Math.max(0,1-Math.abs(u)/.106,
+      Math.sin(phase*5.3+t*.33)>.5?1-Math.abs(u-.29)/.078:0);
     const focus=Math.sin(t*.94)+.48*Math.sin(t*1.67);
     material.userData.gaze.value=state==="down"||state==="stunned"?0:Math.tanh(7*focus);
     material.userData.blink.value=state==="stunned"?.42:Math.max(state==="down"?.51:0,pulse**.68);

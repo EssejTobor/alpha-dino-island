@@ -1,6 +1,7 @@
 window.DinoIsland.speciesArt.rex = "game/world/wildlife/species/tyrannosaurus-rex/model.js";
 window.DinoIsland.originalSpecies("rex", "Tyrannosaurus rex", "T", true, "plaza", 1.55, 3.45, 14, .72, 3.0, 1.02, 11.0, "rex");
 window.DinoIsland.originalBuilds.rex = {
+    eyeShell:{center:[.1998,4.1932,4.1865],radius:.056,iris:0xf1a742,lid:0x846348},display:[.93,.088,.13],
     supports:{
       // The first two rows of teeth in the packaged mesh have 1,100 vertices each.
       head:{base:[0,3.82,3.37],hinge:[0,3.77,3.77],lip:z=>3.81-.19*(z-4.15),

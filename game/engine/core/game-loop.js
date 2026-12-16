@@ -43,9 +43,6 @@ window.DinoIsland.createGameLoop = function (game) {
       game.camera.position.set(x,game.park.ground(x,z)+game.S.eye,z);game.camera.updateMatrixWorld();
       game.equipment.update(visualDt,game.r.time,{walking:false,aimed:true,phase:"frame"});
       if(t>=1) game.showQuestion();
-    }else if(game.r.phase==="result"){
-      const e=game.r.encounter;
-      game.equipment.update(visualDt,game.r.time+game.phaseClock,{walking:false,aimed:false,phase:"result"});
     }else if(game.r.phase==="question" || game.r.phase==="relay"){
       game.equipment.update(visualDt,game.r.time,{walking:false,aimed:false,phase:game.r.phase});
     }

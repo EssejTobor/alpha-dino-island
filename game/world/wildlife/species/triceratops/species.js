@@ -1,6 +1,7 @@
 window.DinoIsland.speciesArt.trike = "game/world/wildlife/species/triceratops/model.js";
 window.DinoIsland.originalSpecies("trike", "Triceratops", "T", false, "valley", .83, 2.47, 11, .85, 1.80, 1.12, 7.30, "trike");
 window.DinoIsland.originalBuilds.trike = {
+    eyeShell:{center:[.3651,1.6897,2.5946],radius:.058,iris:0xffbd62,lid:0x60453b},display:[.86,.125,.17],
     supports:{
       hind:[[.66,1.70,-.58],[.74,.91,-.29],[.72,.43,-.49],[.75,.13,-.37]],
       fore:[[.62,1.58,1.13],[.68,.88,.86],[.56,.40,1.03],[.56,.13,1.19]],

@@ -82,7 +82,7 @@
     function soundToggle(){game.muted=!game.muted;game.equipment.unlockAudio();game.equipment.setMuted(game.muted);game.ui.sound(game.muted);game.save("muted",game.muted);}
     function setPhase(phase){
       game.clearInput();game.r.phase=phase;game.phaseClock=0;game.ui.phase(phase);
-      game.equipment.showArm(!game.dive.active && (["explore","frame","question","result","relay"].includes(phase) || (phase==="paused" && game.r.prior!=="arrival" && game.pilot.mode==="foot")));
+      game.equipment.showArm(!game.dive.active && (["explore","frame","question","relay"].includes(phase) || (phase==="paused" && game.r.prior!=="arrival" && game.pilot.mode==="foot")));
     }
     game.supplyMeshes = Array.from({length:game.S.pickupCount},game.makeSupply);
     game.supplies = [];

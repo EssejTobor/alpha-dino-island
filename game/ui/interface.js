@@ -14,7 +14,7 @@
     );
 
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    const panels = ["loading","error","title","title-foot","flight","field","encounter","result","relay","menu","over"];
+    const panels = ["loading","error","title","title-foot","flight","field","encounter","relay","menu","over"];
     screen.hearts = [];
     screen.streak = [];
     screen.lamps = [];
@@ -37,7 +37,7 @@
       el("sub-berth-actions").hidden=true;el("board-sub").hidden=true;el("dive-instruments").hidden=name!=="submarine";
       el("board").hidden=true;el("flight-instruments").hidden=name!=="piloting";
       el("open-studio").hidden=true;
-      const display={title:["title","title-foot"],arrival:["flight"],submarine:["field"],explore:["field"],frame:["field"],question:["field","encounter"],result:["field","result"],relay:["relay"],paused:["menu"],over:["over"]};
+      const display={title:["title","title-foot"],arrival:["flight"],submarine:["field"],explore:["field"],frame:["field"],question:["field","encounter"],relay:["relay"],paused:["menu"],over:["over"]};
       for(const id of panels) el(id).hidden=!(display[name]||[]).includes(id);
       el("answer-control").hidden=!(name==="question"||name==="relay");
       if(name==="question"||name==="relay"){
@@ -46,7 +46,6 @@
         el("answer").focus({preventScroll:true});
       } else if(name==="paused") el("resume").focus({preventScroll:true});
       else if(name==="over") el("again").focus({preventScroll:true});
-      else if(name==="result") el("result").focus({preventScroll:true});
       else if(name==="explore" || name==="piloting" || name==="submarine") el("view").focus({preventScroll:true});
       if(name!=="explore"){el("toast").hidden=true;el("sighting-bearing").hidden=true;screen.aim(null);}
     }

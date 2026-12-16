@@ -425,7 +425,7 @@
     const {orbit:[ez,ey],naris:[nz,ny],bill,iris,mask,bridge,chin,beak}=d.face;
     const grazer=d.family==="duckbill",giant=d.family==="sauropod",shield=d.family==="frill",
       heavy=d.family==="armor",bird=d.family==="bird"||d.family==="claw",hunter=!beak&&!giant;
-    const er=Math.min(w*.206,h*.177,l*.058)*(bird?1.32:hunter?.94:1);
+    const er=Math.min(w*.206,h*.177,l*.058)*(bird?1.32:hunter?1.04:giant?1.18:1.09);
     const bell=(a,b)=>Math.exp(-a*a-b*b);
     const hook=shield||bird;
     const lip=u=>-.38-chin*smooth(.23,.81,u)+(hook?-.105:.076)*smooth(.81,1,u)-.054*bell((u-.38)/.16,0);
@@ -458,7 +458,7 @@
       const edge=bell((v-lip(u)-.05)/.07,0);
       const wrinkle=Math.cos(orbit*13+.65*Math.sin(ox*3))*bell((orbit-2.05)/.64,0);
       const nasolabial=bell((nose-1.33)/.53,0);
-      const dxSkin=.121*brow-.043*socket+.089*cheek-.103*hollow+.052*ridge+.017*edge+
+      const dxSkin=.144*brow-.049*socket+.104*cheek-.103*hollow+.052*ridge+.023*edge+
         .013*wrinkle+.052*nasolabial-.102*bell(dx,dy);
       return {x:side*(radius+dxSkin),nose,orbit,brow,cheek,hollow,ridge,edge,wrinkle,nasolabial};
     }
@@ -476,12 +476,18 @@
         let col=tint(p[0],p[1],smooth(-.58,.06,v+.13*Math.sin(u*10)));
         col=tint(col,p[2],smooth(.0,.85,v)*.88);
         col=tint(col,p[3],clamp(.83*stripe+.46*q.hollow+.13*q.cheek+.24*q.wrinkle,0,.9));
-        col=tint(col,mask,.62*blaze+.29*q.ridge);
+        // The orbital marking narrows behind the eye. Small broken cheek
+        // scales mirror on the two sides and follow the line of the mouth.
+        const trail=bell((v-ey+.19-.38*(u-ez))/.081,(u-ez+.135)/.224);
+        const scales=bell((v-lip(u)-.148-.031*Math.sin(u*37))/.047,(u-.44)/.28);
+        col=tint(col,mask,Math.min(.96,.82*blaze+.38*q.ridge+.65*trail));
+        col=tint(col,p[0],scales*(.38+.34*Math.sin(u*112)));
         col=tint(col,p[4],.22*q.brow+.34*q.nasolabial);
         col=tint(col,tint(0x34271e,0xc89962,.23+.47*smooth(-.94,.18,v)+.095*Math.sin(v*43+u*9)),keratin);
         col=tint(col,0x201814,.78*smooth(.16,-.02,v-lip(u))*smooth(.23,.57,u));
         col=tint(col,0x130f0c,smooth(1.28,.62,q.nose));
-        col=tint(col,p[3],.83*smooth(2.9,1.66,q.orbit));
+        col=tint(col,p[3],.76*smooth(2.9,1.66,q.orbit));
+        col=tint(col,mask,.46*bell((q.orbit-1.88)/.29,(v-ey-.15)/.22));
         s.hide=.61-.56*keratin;
         s.vertex(w*x,y+v*h,z+u*l,col,r.skull,u,j/sides);
         if(j<sides&&i<steps){
@@ -541,7 +547,7 @@
           const lift=k<9?dome:[.55,.62,.45,.09,-.14,-.22,-.28][k-9];
           const height=er*lift;
           const grain=.48+.18*Math.sin(a*25)+.17*Math.cos(a*13)+.06*Math.cos(a*46);
-          let col=k<4?0x080605:k<7?tint(0x421f0d,iris,grain*(1-.71*dy)):0x1e140f;
+          let col=k<4?0x080605:k<8?tint(0x421f0d,iris,clamp((grain+.22)*(1-.55*dy),0,1)):0x1e140f;
           if(k>9)col=tint(p[3],p[1],.13+.13*grain+.09*dy);
           s.hide=k<9?-1:.29;
           const index=s.vertex(side*(w*q.x+height),y+v*h,z+u*l,col,r.skull,dx,dy);
@@ -606,12 +612,12 @@
     } else if(d.landmark==="hatchet crest") {
       // A tall, thin blade projects forward. A separate caudal prong gives
       // Lambeosaurus a broken profile next to the tubular Parasaurolophus.
-      crest([[0,.74,.22,.47,.40],[0,1.13,.23,.52,.53],[0,1.60,.22,.43,.61],
+      crest([[0,.35,.22,.65,.58],[0,.86,.22,.59,.50],[0,1.13,.23,.52,.53],[0,1.60,.22,.43,.61],
         [0,1.99,.28,.37,.66],[0,2.22,.40,.25,.49],[0,2.28,.53,.025,.08]],d.accent,pal[2],18);
       crest([[0,1.05,.17,.37,.32],[0,1.18,.02,.34,.31],[0,1.39,-.18,.25,.24],
         [0,1.47,-.36,.14,.12],[0,1.53,-.47,.019,.025]],d.accent,pal[2],14);
     } else if(d.landmark==="helmet crest") {
-      s.oval(0,y+h*.98,z+l*.18,w*.47,h*.99,l*.33,rig.skull,d.face?
+      s.oval(0,y+h*.88,z+l*.18,w*.58,h*1.09,l*.347,rig.skull,d.face?
         (t,c,v)=>tint(tint(pal[2],d.accent,smooth(-.36,.55,v)),pal[4],smooth(.66,1,v)):d.accent,-.14,22,14);
     } else if(d.landmark==="orbital ridge") {
       crest([[0,.65,.15,.61,.30],[0,.88,.24,.78,.32],
@@ -1197,6 +1203,22 @@
       if(d.habit==="rake"&&graze) upper.rotation.y+=.13*Math.sin(time*.77+w);
       if(d.habit==="reach"&&!graze) upper.rotation.x-=.057*(1+Math.sin(time*.38+w))*active;
       if(d.family==="frill"&&defend) head.rotation.y*=.20;
+      // A short attention shift followed by a slower neck catch-up. Stop
+      // applying it during a reaction, before resolving the muzzle and feet.
+      if(d.display){
+        const [rate,tilt,chew]=d.display;
+        const watch=active*(1-lookUp)*(1-locomotion*.86)*(alarm||escape||defend||attack?0:1);
+        const beat=time*rate*(.93+.14*tone)+w;
+        const turn=smooth(.49,.94,Math.sin(beat))*Math.tanh(3*Math.cos(.47*beat+w));
+        const catchUp=smooth(.49,.94,Math.sin(beat-.31))*Math.tanh(3*Math.cos(.47*beat+w));
+        head.rotation.y+=watch*(turn*.18-.09*catchUp);
+        head.rotation.z+=watch*turn*tilt;
+        upper.rotation.y+=watch*catchUp*.092;
+        neck.rotation.x-=watch*Math.abs(turn)*(.028+.06*Math.abs(tilt));
+        const bite=watch*(graze?1:.45)*smooth(.15,.78,Math.cos(beat*.78+w));
+        jaw.rotation.x+=bite*chew*(.5+.5*Math.sin(beat*5.7));
+        jaw.rotation.y=entry.predator?0:bite*.029*Math.sin(beat*5.7+.8);
+      }
       for(let i=0;i<r.tail.length;i++){
         const t=bones[r.tail[i]];t.rotation.y=habit.tail*active*((.025+i*.027)*Math.sin(time*(calm?.48:.74)+w-i*.57)
           +locomotion*(.034+i*.020)*Math.sin(gait*tau-i*.48))-turnAmount*(.068+i*.012);
@@ -1207,7 +1229,7 @@
       for(const arm of r.arms){
         const side=arm.side,osc=wave*side;
         // Carry scythe claws forward, high enough to clear a rising slope.
-        const raise=d.feathers==="wing"?.085:d.family==="claw"&&d.arm>.94?.44:d.arm>1?.29:d.arm>.8?.14:0;
+        const raise=d.feathers==="wing"?.085:d.family==="claw"&&d.arm>.94?.57:d.arm>1?.29:d.arm>.8?.14:0;
         const pluck=d.habit==="pluck"?(.046+.096*Math.max(0,Math.sin(time*1.95+w+side)))*(graze?1.5:1):0;
         const inner=heavy?.091*Math.sin(time*1.9+w+side*1.4):0;
         const grasp=d.habit==="track"?.106*(.5+.5*Math.sin(time*.89+w+side*1.1)):0;
@@ -1262,7 +1284,8 @@
         const frontLift=l.front?push*.055*(l.z-d.hip[0]):0;
         bones[l.hip].position.x=l.x+body.position.x+(l.z-d.hip[0])*body.rotation.y;
         bones[l.hip].position.z=l.z-l.x*body.rotation.y;
-        solve(foot,cy*wx-sy*wz,(foot.floor-base)/scale+foot.pad+lift,sy*wx+cy*wz,angleOf(foot.yaw-yaw),
+        const offset=mesh.userData.archiveSource?d.padOffset??0:0;
+        solve(foot,cy*wx-sy*wz,(foot.floor-base)/scale+foot.pad+lift+offset,sy*wx+cy*wz,angleOf(foot.yaw-yaw),
           foot.pitch+rollOff,foot.roll,l.h+sx*l.x+sz*l.z+(body.position.y-d.hipHeight-sz*d.hip[0])+frontLift);
       }
     }

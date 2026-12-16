@@ -1018,7 +1018,18 @@
       jaw.rotation.x=entry.predator ?
         .018+.016*(1+breathing)+(state==="feed"?.12*(1+Math.sin(time*4.2)):0)+brace*.29+lunge*.48+stun*.16 :
         (graze?.042:.009)*(1+Math.sin(time*(graze?4.7:1.69)+offset))*active*(1-lookUp)+down*(.035+.02*breathing);
-      if(!entry.predator&&(down||graze||defend||calm))pose.clearMuzzle(ground,baseY,scale,mesh.userData.archiveSource?d.supports?.jawOffset:undefined);
+      if(d.display){
+        const [rate,tilt,chew]=d.display;
+        const beat=time*rate*(.92+.16*n)+offset;
+        const looking=(watching||strike||defend||flinch?0:active)*(1-blend)*(1-lookUp);
+        const glance=smooth(.34,.93,Math.sin(beat))*Math.tanh(3*Math.cos(.51*beat))*looking;
+        head.rotation.y+=glance*.17;
+        head.rotation.z+=glance*tilt;
+        head.rotation.x-=Math.abs(glance)*.067;
+        jaw.rotation.x+=looking*chew*(graze?1:.53)*smooth(.06,.75,Math.cos(beat))*(.5+.5*Math.sin(beat*6.47));
+      }
+      if((!entry.predator&&(down||graze||defend||calm))||(d.lowSnout&&strike))
+        pose.clearMuzzle(ground,baseY,scale,mesh.userData.archiveSource?d.supports?.jawOffset:undefined);
       r.tail.forEach((joint,i)=>{
         const b=bones[joint];
         b.rotation.y=(.034+i*.024)*Math.sin(time*(calm?.52:.95-.4*weight)-i*.66+offset)*active
@@ -1075,6 +1086,7 @@
           foot.roll=Math.atan(clamp(right,-.65,.65)*Math.cos(foot.pitch));
           foot.pad=l.ballY*Math.sqrt(1+Math.tan(foot.pitch)**2+Math.tan(foot.roll)**2);
           support(foot,ground,scale,rollOff);
+          foot.pad+=d.padOffset??0;
         }
         const wx=(foot.x-x)/scale,wz=(foot.z-z)/scale;
         const footY=(foot.floor-baseY)/scale+foot.pad+lift;

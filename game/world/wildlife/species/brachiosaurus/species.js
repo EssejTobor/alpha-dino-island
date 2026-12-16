@@ -1,6 +1,8 @@
 window.DinoIsland.speciesArt.brachio = "game/world/wildlife/species/brachiosaurus/model.js";
 window.DinoIsland.originalSpecies("brachio", "Brachiosaurus", "B", false, "valley", .83, 1.63, 12, .40, 4.25, 1.58, 16.1, "brachio");
 window.DinoIsland.originalBuilds.brachio = {
+    eyeShell:{center:[.4303,10.9385,6.6608],radius:.042,iris:0xf1af43,lid:0x866042},
+    display:[.57,.13,.116],
     supports:{
       // Undo the slope baked into this particular packed mesh. The four
       // lowest pad points originally differed by over 90 cm on flat ground.

@@ -1,30 +1,11 @@
 window.DinoIsland.createNotebook = function (screen) {
   "use strict";
-  const pending=new Map();
   const card=document.createElement("section");
   card.id="discovery-guide";card.setAttribute("aria-live","polite");
   const list=screen.el("real-list");
   list.previousElementSibling.textContent="Prehistoric animals";
   list.after(card);
   let selected;
-  function guide(key,species) {
-    const existing=screen.I.fieldGuide?.[key];
-    if(existing)return Promise.resolve(existing);
-    if(pending.has(key))return pending.get(key);
-    const load=new Promise((resolve,reject)=>{
-      const source=document.createElement("script");
-      const folder=species.name.toLowerCase().replaceAll(" ","-");
-      source.src="game/world/wildlife/species/"+folder+"/field-guide.js";
-      source.onload=source.onerror=()=>{
-        source.remove();pending.delete(key);
-        const record=screen.I.fieldGuide?.[key];
-        if(record)resolve(record);else reject(new Error("Missing field guide"));
-      };
-      document.head.append(source);
-    });
-    pending.set(key,load);
-    return load;
-  }
   function closeEntry() {
     const button=selected;
     selected=null;
@@ -33,16 +14,12 @@ window.DinoIsland.createNotebook = function (screen) {
     button.focus({preventScroll:true});
     button.scrollIntoView({block:"center"});
   }
-  async function openEntry(button,key,species) {
+  function openEntry(button,key,species) {
     if(button===selected){closeEntry();return;}
     if(selected)selected.setAttribute("aria-expanded","false");
     selected=button;
     button.setAttribute("aria-expanded","true");
-    card.textContent="Opening "+species.name+"…";
-    let g;
-    try{g=await guide(key,species);}
-    catch{g=null;}
-    if(selected!==button)return;
+    const g=screen.I.fieldGuide?.[key];
     const append=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
     card.replaceChildren();
     const header=append(card,"header","");

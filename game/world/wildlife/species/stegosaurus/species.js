@@ -1,6 +1,7 @@
 window.DinoIsland.speciesArt.stego = "game/world/wildlife/species/stegosaurus/model.js";
 window.DinoIsland.originalSpecies("stego", "Stegosaurus", "S", false, "valley", .66, 1.68, 10, .72, 1.78, .95, 7.42, "stego");
 window.DinoIsland.originalBuilds.stego = {
+    eyeShell:{center:[.1449,1.6495,2.5849],radius:.037,iris:0xda9a48,lid:0x865334},display:[.66,.13,.16],
     supports:{
       hind:[[.55,1.84,-.58],[.63,.97,-.30],[.60,.42,-.50],[.62,.13,-.41]],
       fore:[[.46,1.41,1.29],[.54,.76,1.08],[.51,.36,1.24],[.56,.11,1.40]],kneel:.29
