@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.19.0"
+version: "0.21.0"
 title: Now
 type: plan
-summary: New worlds offer more animals to discover. The family can try the revised wildlife placement and older saves keep their rules.
+summary: Jesse likes the current density. New worlds keep that spacing and give land predators a 16% chance.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-16 1:56 AM EST
+updated: 2026-12-16 2:08 AM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
@@ -18,7 +18,7 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha
 
 **Try [jumping and dinosaur contact](#jumping-and-dinosaur-contact).** Run toward a low rock and tap **Space**. Approach a grazer straight on, then at an angle. Look for the amber injury label and try a rescue.
 
-**Try the [meadow walk](#more-dinosaurs-and-more-letters-on-the-same-walk).** Start a **New World** or open **Saved worlds**, expand the seed options, enter **42** and choose **New from seed**. Walk towards the Xenoceratops beyond the gate. Turn left and look across the meadow for the Nigersaurus. **Continue** keeps the older layout. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release.
+**Try the [new mix of dinosaurs](#more-dinosaurs-and-more-letters-on-the-same-walk).** Choose **New World** for the same density with a 16% predator chance. **Continue** keeps the saved world’s settings. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release.
 
 **Working in parallel.** Check the [latest handoffs](../agents-workshop/notes/COORDINATION-LOG.md) and [shared editing steps](../handbook/workflow.md#working-alongside-other-sessions) before changing shared files. Keep [animal development](animal-development.md) separate from wildlife design. Update the affected plan when a decision changes the next action. Earlier drafts and committed revisions are in [Plan history](../archive/STANDARDS.md).
 
@@ -38,7 +38,13 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha
 
 **December 16 playthrough.** Jesse crossed Sunbreak Meadow towards the river and saw little to walk towards. The flying animal overhead does not count. On a full turn the family should usually see one to three land dinosaurs, with another to head towards when they reach the first. The earlier one-sighting goal left the ground around camp too empty.
 
-**In new worlds.** [Generator 5](../game/world/wildlife/STANDARDS.md) tries for a land animal just off the path through the gate, another across the meadow and a farther one towards the lake path. The seed picks the species and condition. All start at least 31 m away. At most one of the three can be a predator. The predator chance per site fell from 16% to 14%. Out in the open, closer neighbours in one direction and more space in the other let children follow sightings without filling every direction. Existing outings retain their rules.
+**December 16 density.** [Generator 6](../game/world/wildlife/STANDARDS.md) doubled the number of possible spots on open land, put sites closer together on trails and brought both side sightings closer to the gate. Jesse found the density right in the world he tried. Keep those settings.
+
+**December 16 carnivores.** Jesse’s child especially wants to see carnivores. The 8% predator chance left too few. Jesse chose 16% for new worlds. More of the same land encounters can now be predators. Keep predator frequency separate from aggression and camp safety. Jesse will playtest the mix himself.
+
+### Earlier meadow comparison of generators 4 and 5
+
+[Generator 5](../game/world/wildlife/STANDARDS.md) tries for a land animal just off the path through the gate, another across the meadow and a farther one towards the lake path. The seed picks the species and condition. All start at least 31 m away. At most one of the three can be a predator. The predator chance per site fell from 16% to 14%. Out in the open, closer neighbours in one direction and more space in the other let children follow sightings without filling every direction. Existing outings retain their rules.
 
 **Offline Chrome comparison.** The local `agents-workshop/checks/meadow.cjs` compared generators 4 and 5 on 48 matching seeds. The western loop approximates the recorded walk, then continues across Fern River. A possible destination meant a land animal 18–65 m away with a clear sightline for at least one second. These are test distances. Animals remain visible outside them. The survey sampled every 0.2 seconds along fixed lines, including occasional obstacles. It estimates opportunities to spot an animal, without predicting where a child will look.
 
@@ -51,7 +57,7 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha
 
 With a longer sightline of up to 82 m through haze, a full turn revealed one to three land animals for 95% of the meadow loop and four for 4%. The arrival view held one or two on all 48 seeds. Occasional groups of four to six remained possible off trail. The western inland survey showed more than three for 11% of the walk. More animals also brought more danger on the meadow loop. The survey counted 20 predators reacting to the player over 48 walks, up from eight. This includes warnings and pursuit.
 
-**What to judge next.** Does the child see another destination soon enough, especially after a rescue or turning away from the trail? Check whether the extra predator encounters feel fair. The local `meadow-walk.cjs` confirmed the seed 42 views in play. The `meadow-play.cjs` check covered editor parity, seven seeds in reverse loading order at different detail, a rescue through departure, return and reload, and two saves each for generators 3 and 4 against earlier land and water records.
+**Earlier checks.** The local `meadow-walk.cjs` confirmed the seed 42 views in play. The `meadow-play.cjs` check covered editor parity, seven seeds in reverse loading order at different detail, a rescue through departure, return and reload, and two saves each for generators 3 and 4 against earlier land and water records.
 
 ### Earlier comparison of generators 3 and 4
 

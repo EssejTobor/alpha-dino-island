@@ -44,7 +44,7 @@ window.DinoIsland.createWorldEditorView=function(state,actions){
         <div class="we-line"><h2>Land wildlife</h2><button id="we-reset" title="Restore the original trial settings and name">Reset B</button></div>
         <p id="we-scope"></p>
         <label for="we-stride">Open land per possible site</label>
-        <select id="we-stride">${[3,4,5,6,7,8,9].map(n=>'<option value="'+n+'">'+
+        <select id="we-stride">${[1.5,2,3,4,5,6,7,8,9].map(n=>'<option value="'+n+'">'+
           (2304*n).toLocaleString('en-US')+' m² · '+(n+' chunks')+'</option>').join("")}</select>
         ${bars.map(([key,label,unit,min,max])=>`
           <div class="we-line"><label for="we-${key}">${label}</label><output id="we-value-${key}"></output></div>

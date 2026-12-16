@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.8.25"
+version: "0.8.28"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-16 1:56 AM EST
+updated: 2026-12-16 2:08 AM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -180,3 +180,6 @@ related: []
 - 2026-12-16 1:55 AM EST · **meadow handoff** · [Generator 5](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) puts land animals within sight more often. Offline Chrome showed the seed 42 walk from Xenoceratops to Nigersaurus. Checked the updated seed dialog, editor parity, return and reload after a rescue, and older layouts. The 48-seed comparison found more choices and shorter gaps. Some turns still show more than three and meadow alerts increased. Jesse judges pace and danger. Leave control, save naming and sound work with their owners.
 - 2026-12-16 1:56 AM EST · **savenames** · The [saved world menu](../../plans/now.md#delete-saved-worlds-inside-the-game) now shows dates and optional names. Offline Chrome passed rename without reordering, recovery, reuse, deletion and portable reopening with test saves. README and changelog updated. Jesse can judge recognition with his own outings. Footing retains the controls work.
 - 2026-12-16 1:56 AM EST · **footing** · [Jumping and dinosaur contact](../../plans/now.md#jumping-and-dinosaur-contact) and the injured herbivore label are ready for Jesse to try. Offline Chrome passed a missed rescue and retry, jumping a low rock, save recovery, helicopter controls and contact from both directions. The check uses rounded bodies. Individual limb contact, injury animation and gate spacing remain open. README, Now, Next and changelog reflect the changes.
+- 2026-12-16 2:01 AM EST · **landfall** · Jesse still finds the island empty. I own denser land placement across the island, the matching editor and save settings, and the wildlife guidance. Jesse will playtest this change himself.
+- 2026-12-16 2:02 AM EST · **landfall handoff** · [New worlds](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) now propose twice as many sites across open land, closer trail stops and fewer predators per draw. Older saves keep their rules. Jesse requested no tests and will judge the change in play.
+- 2026-12-16 2:08 AM EST · **carnivores handoff** · Jesse liked the [land dinosaur density](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) and chose a 16% predator chance. I changed the new world default from 8% to 16% only. Jesse will playtest it. Existing saves keep their settings.

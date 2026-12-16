@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.24.0"
+version: "0.24.1"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-16 1:56 AM EST
+updated: 2026-12-16 2:02 AM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -120,11 +120,11 @@ The game is plain web files: HTML, JavaScript and CSS. It runs entirely on your 
 
 ## Compare wildlife layouts for playtesting
 
-For a temporary test, double-click [the world editor](game/engine/debug/editor.html) in Chrome or Edge. Choose seed **42** and **Generate**. Switch between **A · Family** and **B · Trial**. A uses the current game. B starts with wider spacing. **Meadow chance** controls whether the game tries to place land animals beyond the gate and on either side. Every dinosaur starts at least 31 m from camp.
+For a temporary test, double-click [the world editor](game/engine/debug/editor.html) in Chrome or Edge. Choose **Random seed**. Switch between **A · Family** and **B · Trial**. A uses the current game. B starts with wider spacing. **Meadow chance** controls whether the game tries to place land animals beyond the gate and on either side. Every dinosaur starts at least 31 m from camp.
 
 Click open land to estimate what a player could spot in a full turn. The white frame shows the nine detailed terrain tiles. The map estimates sightings using distance and cover. Check the full view in play, then walk 10 m and turn again. **Play from camp** always starts the selected layout at Beach Base. Use **Back to editor** to discard the test and return to the comparison.
 
-For a walk with the family, choose **Saved worlds** on the title screen. Expand **Start fresh on the same island** or **Start from a seed**. Enter **42** and choose **New from seed**. Walk through the gate towards the Xenoceratops. Turn left and look across the grass for a Nigersaurus. The flying animal overhead is a separate sighting.
+For a walk with the family, choose **New World** on the title screen. Pick a direction and look for the next land dinosaur as you approach the first. **Continue** keeps the original wildlife layout of a saved world.
 
 The editor remembers the seed, selected layout and one named trial in this browser when local storage is available. **Reset B** restores the trial defaults. Test play never saves progress. Open [index.html](index.html) for family play.
 
