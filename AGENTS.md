@@ -1,37 +1,38 @@
 ---
 id: builds-alpha-dino-island-agents
-version: "0.2.0"
+version: "0.3.0"
 title: Alpha Dino Island
 created: 2026-12-06 8:23 AM EST
-updated: 2026-12-08 10:22 PM EST
+updated: 2026-12-15 7:59 PM EST
 related: []
 ---
 
 # Alpha Dino Island
 
-Alpha Dino Island is a first-person dinosaur and alphabet game a parent and child play together in the browser. It opens by double-clicking `index.html`, offline, with nothing to install, and it must stay that way.
+A grown-up steers and a child spots dinosaurs and answers letters. Preserve offline play by double-clicking `index.html` with nothing to install.
 
 ## Read first
 
-1. [README.md](README.md): what the game is, and the folder tree saying what goes where.
-2. [handbook/](handbook/): Standards for how all the work here is done.
-3. The `STANDARDS.md` that covers the folder you're changing: its own, or the nearest one above it. The standards are the game's design: what each part of the game is, how it must work and what good enough looks like, in every version. `game/STANDARDS.md` holds what is true of the whole game.
-4. [plans/](plans/): the changes still to be made to that design: what is being built now, what comes next, what is paused, and the questions waiting on the user.
+1. On starting or resuming, read the request and the opening of [Now](plans/now.md). Identify what the user has authorized, what comes next and what must stay intact. A discussion can end in chat. Choosing a design, authorizing implementation, accepting a build and publishing it are separate decisions.
+2. Use the [project map](README.md#how-the-repository-is-organized), [game standard](game/STANDARDS.md) and the affected folder standards. A folder inherits the nearest standard above it. Check the running version or source before saying what works today. The map also describes intended behavior.
+3. Use the [handbook index](handbook/STANDARDS.md) for the work at hand. Follow a change across every affected part. When sharing work, [check the coordination log](handbook/workflow.md#working-alongside-other-sessions) and reread files immediately before editing.
 
-## Always
-
-- Everything you produce while working goes in `agents-workshop/`. Create no new document or folder anywhere else unless a document in `plans/` or a `STANDARDS.md` calls for it. When it does, make sure you adhere to the `handbook/`
-- The user makes every commit.
+For a handoff or a planning request, recover [what was decided](handbook/knowledge.md) and follow [Plans](plans/STANDARDS.md). Use [Writing](handbook/writing.md) for project text, including proposals in chat. For implementation, state what would pass before changing behavior, follow [Code](handbook/code.md) and [check the combined result](handbook/verification.md).
 
 ## Decision needed flag
 
-When the documents can't settle something, stop and ask the user in the chat. Never settle it silently. Start the message with **Decision needed-flag**, say which of the situations below it is, what you found in plain words, and what each choice would mean for someone playing. Once the user answers, write their answer into the document it affects, so the same question never comes up twice.
+Within authorized work, use the [principles](handbook/principles.md) to choose methods, names and placement. Bring the user choices that change the intended experience, priorities, scope, shared responsibilities or organization. The user approves changes to what standards and the handbook require, judges feel, accepts builds, makes every commit and decides when to publish. Within the authorized work, fix wording and links that preserve meaning without asking again. Changing “may” to “must” changes the rule. Obtain explicit authority for destructive actions.
 
-| Situation | Example |
+| A contributor can decide | The user decides |
 | --- | --- |
-| Something has no home, or could go in two places | A new kind of file no `STANDARDS.md` covers |
-| Two documents, or a document and the user's words in chat, disagree | A document in `plans/` says one thing and a `STANDARDS.md` another |
-| A plan is silent or vague where the work needs a choice | A feature with no way to tell when it works |
-| Something can't be built the way it is described | The browser can't do it offline, or it is too slow |
-| Adding, removing, renaming or moving a folder, or changing what a folder is for | A new part of the game that needs its own folder |
-| A result needs the user's judgment | A build is ready to play |
+| Use the existing species template for an approved addition. | Should the game introduce flight for animals? |
+| Choose how to record an agreed rescue. | Should a fallen animal ever become permanently unavailable? |
+| Replace a loading method while preserving offline play. | Which requirement can change if none of the available methods work? |
+
+If a choice is open, explain its effect in a review. When the assignment depends on the answer, pause only the affected work. Start the message with **Decision needed-flag**. Ask the first question the others depend on. Show the consequences for a family or contributor and recommend a choice with reasons. If authority, scope and dates cannot resolve conflicting directions, show both with their dates. Keep the decision and reason where they govern the work when recording is in scope.
+
+## Leave work usable
+
+Keep working materials in the [agents workshop](agents-workshop/STANDARDS.md). Create files or folders elsewhere only where a plan or standard provides for them. Keep family saves and private evidence local.
+
+Use [Done](handbook/done.md) and [Audit](handbook/audit.md) to judge completion. Lead with any failure affecting the next decision. For read-only work, answer in chat. After edits, follow [Workflow](handbook/workflow.md#ending-a-session).

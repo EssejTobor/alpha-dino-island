@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.3.4"
+version: "0.3.5"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-09 1:14 AM EST
+updated: 2026-12-15 7:59 PM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -134,3 +134,4 @@ related: []
 - 2026-12-09 12:24 AM EST · The [family setup guide](../../README.md#how-to-get-the-game-on-your-computer) links directly to the ZIP from `main`. The two GitHub pictures highlight Code and Download ZIP. Generic examples show saving and unzipping in Downloads so families can follow along without seeing anyone’s personal folders. The New World picture came from a fresh copy of the public ZIP. That copy opened offline in Chrome and Edge on Windows, answered a letter question and flew the helicopter.
 - 2026-12-09 1:05 AM EST · The user wants readers to recognize the actual page. The download steps now show the two supplied screenshots at their original framing, each with one arrow. Windows and Mac have separate numbered unzip instructions. The README header is back at 0.12.0.
 - 2026-12-09 1:14 AM EST · The Windows pictures show the actual Save As window, Extract All menu item and Extract button. A disposable Downloads folder supplied the example. All six pictures opened beside their instructions at desktop and phone widths.
+- 2026-12-15 7:59 PM EST · Contributor guidance now starts with [the request and current assignment](../../AGENTS.md#read-first). [Knowledge](../../handbook/knowledge.md) covers handoffs, [Audit](../../handbook/audit.md) covers independent review and [Plans](../../plans/STANDARDS.md) distinguishes suggested tests from commitments. Keep missing historical reasons with paused work until a choice depends on them. The gameplay milestone still awaits [approval](../../plans/questions.md#approve-the-first-outing).

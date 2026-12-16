@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-readme
-version: "0.12.0"
+version: "0.13.0"
 title: Alpha Dino Island
 type: index
 summary: A first-person dinosaur and alphabet game a parent and child play together in the browser, offline. How to get it, how to play it, and how the repository and the game are organized.
 created: 2026-12-05 5:50 PM EST
-updated: 2026-12-09 1:09 AM EST
+updated: 2026-12-15 7:59 PM EST
 tags: [alpha-dino-island, game, dinosaurs, alphabet, structure, standards, plans]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -117,8 +117,8 @@ alpha-dino-island/
 ├── README.md             What the game is, how to play it, and how the repository and the game are organized.
 ├── AGENTS.md             What every agent reads first: where to start reading, and when to stop and ask
 │                         the user.
-├── CLAUDE.md             One line that loads AGENTS.md for Claude Code.
-├── CHANGELOG.md          What changed in each version, newest first.
+├── CLAUDE.md             Loads AGENTS.md for Claude Code.
+├── CHANGELOG.md          Game releases and separately dated changes to how contributors work.
 ├── CREDITS.md            Every model made by someone else: its title, author, source, licence, and what
 │                         we changed. Ships with the game, as the models' licences require.
 ├── LICENSE               What others may do with the game's own code.
@@ -127,22 +127,24 @@ alpha-dino-island/
 │   │                     idea to release, what finished looks like, how work is checked, how documents
 │   │                     and code are written. Written once for the whole repository, and updated as
 │   │                     we find better ways of working.
-│   ├── principles.md     The principles everything here follows.
+│   ├── principles.md     How to make decisions when an example doesn't cover the case.
+│   ├── knowledge.md      How to preserve decisions, evidence and shared meanings across sessions.
 │   ├── workflow.md       How work moves from an idea to a release; working with the user and other sessions.
 │   ├── done.md           What finished looks like for each kind of work.
 │   ├── verification.md   How each kind of work is checked, and by whom.
+│   ├── audit.md          When a fresh reviewer can catch an important mistake.
 │   ├── documents.md      Document names, metadata, versions, root files, and how standards are written.
 │   ├── writing.md        How every document is written.
 │   └── code.md           How the game's code is written.
 │
 ├── plans/                ALL WORK NOT YET FINISHED. On release, the items in now.md become the version's
 │   │                     entry in CHANGELOG.md, and now.md is rewritten for the next version.
-│   ├── now.md            The version being built: each item's what, why, done when, and evidence so far.
-│   ├── next.md           What comes after it, in order: each item's what, why and done when.
-│   ├── on-hold.md        Work the user has paused, each with the reason.
+│   ├── now.md            Where to resume, what is authorized, what needs a decision and what has been checked.
+│   ├── next.md           The roadmap, including agreed work, recommended order and longer-term possibilities.
+│   ├── on-hold.md        Work the user has paused, with the reason when known.
 │   └── questions.md      Questions waiting on the user, each with what it blocks.
 │
-├── game/                 EVERYTHING THAT SHIPS: the game a family copies and plays.
+├── game/                 The playable game and its contributor guidance. The portable copy includes runtime files and credits.
 │   │
 │   ├── world/            EVERYTHING THAT PHYSICALLY EXISTS. Builds itself chunk by chunk from the seed.
 │   │   │                 Holds the generator that runs each chunk through the folders below in order.

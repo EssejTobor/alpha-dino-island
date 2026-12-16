@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-agents-workshop-standards
-version: "0.9.2"
+version: "0.9.3"
 title: Agents workshop standards
 type: standard
 summary: Where contributors keep tools, private checks and the public images for the family README.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-09 1:05 AM EST
+updated: 2026-12-15 7:55 PM EST
 tags: [standards, workshop, agents, checks, playtests, notes, docs]
 related: [alpha-dino-island-handbook-verification]
 ---
@@ -26,7 +26,7 @@ related: [alpha-dino-island-handbook-verification]
 
 Saved worlds, local check scripts, test and playtest screenshots, recordings, measurements and family playtest notes stay on the developer’s machine. Git ignores these files, and the [portable file list](tools/playable-files.cjs) leaves the workshop out of the family’s copy. The [artist and licence inventory](checks/archive-update/source-inventory.json) is public source attribution for the models. It can be read alongside the [credits](../CREDITS.md).
 
-There is no miscellaneous folder. Anything without a place is a decision for the user (see `AGENTS.md`).
+Use the existing categories for new examples of an established kind. If a new responsibility is needed, follow [the decision rule](../AGENTS.md#decision-needed-flag).
 
 ## Good enough
 
@@ -38,4 +38,4 @@ There is no miscellaneous folder. Anything without a place is a decision for the
 
 - Go through each folder and confirm each file matches the folder's description above.
 - In the rendered README, check that each walkthrough image opens at the step it illustrates and that the written step makes sense on its own.
-- Run the documentation checks in `handbook/verification.md`.
+- Use the applicable [documentation checks](../handbook/verification.md#documentation-checks).

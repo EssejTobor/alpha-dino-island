@@ -1,34 +1,33 @@
 ---
 id: alpha-dino-island-handbook-principles
-version: "0.1.2"
+version: "0.2.0"
 title: Principles
 type: standard
-summary: The principles the repository's structure and all work on the game follow.
+summary: "How to choose a method and keep responsibilities recognizable across the game."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-08 10:23 PM EST
+updated: 2026-12-15 7:52 PM EST
 tags: [handbook, principles, structure, naming]
 related: [alpha-dino-island-handbook-standards]
 ---
 
 # Principles
 
-These principles shape the repository and the work in it. A folder's standard, a plan or a piece of code that conflicts with one of them is wrong, or the principle needs changing with the user.
+A family describes one experience. A contributor should be able to find the decisions behind it, change the parts that need to agree and explain what stayed intact.
 
 ## How the repository is organized
 
-- **The structure reflects what things are.** Folders are organized by what exists in the game and what it does, not by programming technique. A name and a location should tell a newcomer what something is, so they can work out parts of the system nobody has explained.
-- **Knowledge sits at the level where it is true.** What holds for the whole repository is in the README, `AGENTS.md` and this handbook. What holds for one part of the game is in that part's `STANDARDS.md`. A reader can understand the whole first and take in detail only where they are working.
-- **Ambiguity shows itself.** Everything has exactly one place, and the place says what it is. If something could go in two places, or in none, the structure is unclear; that is a **Decision needed-flag** (see `AGENTS.md`), not something to settle alone.
-- **A thing's location does not limit what it connects to.** Each thing has one home, but anything may use or refer to it. The folder tree says where things belong; links and references say what informs what.
-- **No miscellaneous folders.**
-- **The structure changes only with the user.**
+- Start with what someone sees or does. The [project map](../README.md#how-the-repository-is-organized) names the things in the game. The folder for a thing holds what is particular to it. Keep shared rules at the level where they apply.
+- Distinguish who chooses from who carries out the choice. Wildlife determines how an animal responds to a rescue. Gameplay awards points. The card presents the result. Changing a reward should leave the animal’s movement alone.
+- Explain a shared rule once. Link the consequence where someone could miss it. Give every responsibility a recognizable home. If two places claim it, trace their actual uses before proposing an organizational change. There is no miscellaneous folder.
 
 ## How things are named
 
-- **Name the thing what it is, or use the name the industry already uses.** Test a name by describing it: if the first word of the description is a better name, use that word.
-- **Prefer the standard way.** Where game, software or web development already has an established approach or name, use it rather than inventing one.
+Prefer the established name when it describes the same thing. Try explaining the name to someone who has just played. If “resident” could mean a species or an individual, show the [difference](knowledge.md#terms-and-distinctions) where it matters. Follow [file conventions](documents.md#names).
 
 ## How work is directed
 
-- **Be clear about purpose and about what counts as good evidence; leave the method free.** Plans and standards say what matters and what finished looks like. How to get there is the worker's judgment, unless a standard says otherwise.
-- **Plain words.** Describe the game by what the player sees and does. Give distances in metres and areas as side × side, for example 34 m × 34 m.
+Start with what the grown-up and child should be able to do together. Choose the smallest change that can demonstrate it. Keep working behavior unless the request changes it. A playable comparison can settle a question of feel when a trial is authorized.
+
+Specify the result, constraints and evidence. Prescribe a technique only when it affects those. If an existing pattern works, reuse it. Explain which need justifies a departure. Use [the decision rule](../AGENTS.md#decision-needed-flag) for questions of intent and authority.
+
+A useful correction helps the next contributor avoid the same mistake. Put the reason and the check where someone making a similar change will encounter them.

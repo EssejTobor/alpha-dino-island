@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.2.0"
+version: "0.3.0"
 title: Alpha Dino Island changelog
 type: changelog
-summary: Released versions of the game and their recorded checks.
+summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-08 11:23 PM EST
+updated: 2026-12-15 8:00 PM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,12 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Contributor guidance — 2026-12-15
+
+A contributor resuming work now starts with the request and [current assignment](plans/now.md). The [handbook](handbook/STANDARDS.md) explains how to carry decisions and their reasons through a change, keep experiments separate from requirements and choose checks that can expose a misleading success. Paused work retains unknown reasons without making them immediate questions.
+
+Two fresh contributors tried eight requests. Their findings led to clearer instructions for wording corrections, required templates, observation-only animals and the open movement choice for Quetzalcoatlus. They rechecked those cases. Local evidence is in `agents-workshop/checks/2026-12-15-contributor-guidance.md`. Offline Chrome and Edge opened the existing game, accepted a letter and resumed exploration. The game remains at 0.11.0. The proposed first outing still awaits approval.
 
 ## 0.11.0 — 2026-12-08
 

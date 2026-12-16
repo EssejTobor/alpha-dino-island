@@ -1,50 +1,62 @@
 ---
 id: alpha-dino-island-handbook-verification
-version: "0.3.2"
+version: "0.4.0"
 title: Verification
 type: standard
-summary: How each kind of work is checked, by whom, and what you see when each check passes.
+summary: "How to test plausible failures, protect comparisons and distinguish software behavior from a family’s experience."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-08 11:22 PM EST
+updated: 2026-12-15 7:59 PM EST
 tags: [handbook, verification, checks, playtest]
 related: [alpha-dino-island-handbook-done]
 ---
 
 # Verification
 
-How each kind of work is checked, and by whom. The agent doing the work runs the checks; the user judges whether the game plays right. No check needs tools to be installed. Results go in `agents-workshop/checks/`; playtest notes in `agents-workshop/playtests/`.
+Ask how a change could appear to succeed while missing its purpose. Choose a check that would expose that mistake. Keep the starting state, expected result, action, observation and limits together. Record the version, date and conditions that affect the comparison. Use a protected reference when the same mistake could change both sides. See [Audit](audit.md) for when another contributor can help.
 
 ## Who checks what
 
-| Check | Who | When |
-|---|---|---|
-| The game opens and plays | The agent | After every change to the game |
-| Same seed, same world | The agent | After every change that should not alter the world |
-| Documentation checks | The agent | After any change to documents or folders, and before every release |
-| Playtest | The user | Before every release |
-| Acceptance of a build | The user | Release |
+| Work | Applicable checks |
+| --- | --- |
+| Discussion or review | Verify claims at their source. Report in chat. |
+| Document correction | Read in context and check the affected fact, links and revision. |
+| Change to a shared practice | Use the [documentation checks](#documentation-checks) and try an ordinary request that relies on the change. |
+| Tool | Repeat with known input and separate output. Confirm originals and earlier results survived. |
+| Game change | Run the [offline opening check](#the-game-opens-and-plays), exercise affected routes and compare what must stay the same. |
+| Release | Check the integrated copy, versions, credits, documentation, remaining limits and affected routes. The user playtests and accepts the candidate. |
+
+Contributors perform the technical checks. Keep substantial results and test worlds in [local checks](../agents-workshop/STANDARDS.md). Distinguish a simulation, an earlier report, a fresh browser run and a family observation.
 
 ## The game opens and plays
 
-Turn the network off, double-click `index.html` in Chrome and then in Edge, and start a new world. It passes when the game opens in both, a letter question can be answered, and nothing shows an error.
+With the network unavailable, open `index.html` directly in Chrome and Edge. Start a new world, reach a letter question, enter an answer, check the result and return to play without errors. For delivery, repeat from a clean portable copy and check the assets loaded on the affected routes. Name any untested environment.
 
 ## Same seed, same world
 
-Before the change, start a new world with seed 42 and take screenshots at camp, at the helipad and at Heron Lake, noting which animals are visible. After the change, do the same. It passes when the screenshots match and the same animals stand in the same places.
+Before a change that should preserve generation, record seed 42 at camp, the helipad and Heron Lake. Compare screenshots and resident identities and positions under matching settings afterwards. Control the viewpoint, elapsed time, browser, viewport and rendering conditions. Explain any difference. If an intentional change moves animals, retain the old comparison and check unchanged terrain and landmarks separately.
+
+For a claim across worlds, include a contrasting and an unfamiliar seed. Record the route, sample size, settings, exceptions and what the measurement misses. Changing one variable at a time helps distinguish an effect of layout from one of visibility.
+
+## Follow the affected routes
+
+| Claim | What would expose a false success? |
+| --- | --- |
+| Encounters are spread out | Compare actual turns and walks through varied cover. Count simultaneous threats, groups, overlaps and gaps between playable questions. A static line of sight can include a healthy animal with no question. |
+| An animal moves convincingly | Watch from safety and on approach. Inspect position, gait, foot contact and clearance during turns. Idle animation can play while the animal stays fixed. |
+| A rescue works | Compare the same individual before and after. Check the wrong-answer case, return of control, reward and condition after leaving. A score change proves only part of the result. |
+| A save survives | Record the expected individual and progress before saving. Fully restart the browser offline and compare. Try an interrupted write. Check that a failure is visible and the last good checkpoint remains usable. When testing deletion, cancel first, then confirm and reopen. Check a second world and any exported copy. |
+| An editor predicts play | Compare map and starting scene before movement. An independent known location can expose a shared coordinate error. Check that exploring a test copy leaves family saves unchanged. |
+| A change preserves performance | Compare the same route, hardware and quality. Inspect long frames during first visits and growth after repeated crossings as well as average speed. |
+
+Choose cases that apply to the version under test. Examples of future features do not establish that they ship today.
+
+## Family playtest
+
+Give the family a starting point and let them try it before explaining the desired reaction. What does the child notice? Can they distinguish a grazer needing help from a stunned hunter? Does the grown-up have time to talk? Record what they did or said, the help given and what remains uncertain. Correct input alone cannot establish learning. Keep identifying details and playtest material private.
 
 ## Documentation checks
 
-| # | What to do | It passes when |
-|---|---|---|
-| 1 | Go through the folder tree in `README.md` and open each folder it names. | Every folder the tree names exists. |
-| 2 | Go through every folder in the repository and find it in the tree. | Every folder appears, except repeated folders made one per item: species folders and dated playtest folders. |
-| 3 | Open each folder that has a standard: `game/`, `game/world/`, `game/world/places/`, `game/world/wildlife/`, `game/engine/`, `plans/`, `handbook/`, `agents-workshop/`. | Each has a `STANDARDS.md` with the sections "How work is done here", "Good enough" and "How we check". |
-| 4 | In each `STANDARDS.md`, match every "Good enough" statement with a line in "How we check". | Every statement has a check saying what to look at or do and what you see. |
-| 5 | Open every folder that has no files of its own. | Each holds a `.gitkeep`. |
-| 6 | Open every Markdown document except the two instruction files, `AGENTS.md` and its one-line loader `CLAUDE.md`. | Each starts with the metadata header described in `documents.md`, with no `status` field. |
-| 7 | List the `id` of every document. | No two documents share an `id`. |
-| 8 | Search the repository for retired words: "Blueprint question", "Does not belong here", `design/`, `blueprint/`, `history/`, "build document". | None is found, except in past entries of `CHANGELOG.md` and the coordination log. |
-| 9 | Follow every link between documents. | Each opens the file, and the heading, it names. |
-| 10 | Read the standards and the handbook for any statement that appears twice. | No statement appears in more than one document. |
-
-If a check fails, fix it in the same piece of work. If the fix would change what a folder is for, it is a **Decision needed-flag** (see `AGENTS.md`).
+- Compare the [project map](../README.md#how-the-repository-is-organized) and the folders both ways, accounting for repeated groups. Check approved empty folders for `.gitkeep` and identify the governing standard for each area.
+- Check [headers and revisions](documents.md#metadata), unique IDs, related IDs and links to files and headings. Look for obsolete terms and competing versions of the same rule in active guidance. Preserve dated history.
+- Check each shared standard’s three sections. Match each consequential condition to a check with an observable result. Check [plans](../plans/STANDARDS.md#how-we-check) against the actual scope and permission.
+- Try the reader’s task from its usual entry point. Compare the answer with the source. Include a nearby exception. Repair misleading instructions and rerun the affected check.

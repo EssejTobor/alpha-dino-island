@@ -1,26 +1,44 @@
 ---
 id: alpha-dino-island-handbook-writing
-version: "0.1.0"
+version: "0.2.0"
 title: Writing
 type: standard
-summary: How every document in the repository is written, so anyone arriving without the earlier conversation can understand and use it.
+summary: "How to write for families and contributors, explain a choice and test whether a reader can use it."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-08 6:39 PM EST
+updated: 2026-12-15 7:52 PM EST
 tags: [handbook, writing, documentation]
 related: [alpha-dino-island-handbook-documents]
 ---
 
 # Writing
 
-Write so the user, or anyone arriving without the earlier conversation, can understand a document at a glance:
-- **Open with what the document is and where things stand.**
-- **Say the thing itself, then link the source.** A sentence should make sense without following its link.
-- **Explain any label, code or abbreviation** the first time it appears.
-- **One idea per sentence where possible.**
-- **Keep exact names, numbers and commands** wherever someone needs them to do the work.
-- **Describe the game by what the player sees and does.** Give distances in metres and areas as side × side, for example 34 m × 34 m.
-- **Keep what was decided, what is only proposed, and what has been checked clearly apart.**
+Start with what the reader needs to understand, decide, try or verify. A family and a contributor can need different explanations of the same event. Keep the facts consistent.
 
-Two more conditions apply to every document that plans or standardizes work:
-- **Keep the reasoning that makes a decision usable.** When a cause explains why something must change, keep the cause with the change, for example why the dinosaurs crowd the player, not only that they should not.
-- **Describe what finished looks like; do not script every step.** A standard or plan says what must be true and how to tell. How to get there is left to the person doing the work, unless the order matters.
+## Choose the opening
+
+| Reader’s task | Useful first information |
+| --- | --- |
+| Help an injured animal | What to look for, which control to use and what a successful rescue looks like. |
+| Decide on a new opening | What a child can see from the beach, where the first encounter happens and what should remain peaceful. |
+| Investigate a stationary predator | Where to stand, which animal to watch, how long to wait and which part of its behavior to observe. |
+| Resume a plan or judge a result | The current outcome, next action and any limit that affects the decision. |
+
+Put the answer in the sentence. Link the source for someone who wants to investigate. Use headings people can find again. Give each idea room. Use a table for comparisons and number steps when order matters. Keep exact labels, filenames, seed values, units and conditions when someone needs them. Give distances in metres and dimensions as side × side. Explain unfamiliar terms on first use.
+
+## Keep the reason that changes the choice
+
+“Move the predator farther away” omits the behavior that prompted the request. A contributor could move it successfully and still leave it frozen. A more useful account follows.
+
+> The opening should let the child watch a moving dinosaur from safety. In 0.11.0 the [tutorial](../game/world/wildlife/habits.js) holds the predator still while the player is safe or more than 18 m away. Moving the animal beyond the gate changes its starting point. Check movement while the player waits at camp and check that approaching still leads to an encounter.
+
+Keep the problem, constraint, decision and effect together. Name which part controls a choice, who uses it and which neighboring behavior should remain independent. Explain a failed approach if a reader might otherwise repeat it. Keep the [strength of each claim](knowledge.md#how-to-use-a-handoff) through the opening, examples and checks.
+
+## Make the boundary clear
+
+Say who acts, under what conditions and what they should observe. Include a nearby case with a different outcome. “Delete a world” needs a way to identify which world. Trying two different seeds could conceal a deletion keyed by seed. Two independent worlds from the same seed would expose it.
+
+Describe the intended outcome before giving implementation advice. For results, distinguish the threshold from the observation, include the version and conditions, and say what remains uncertain. A child answering with the first letter highlighted leaves open whether they can identify it by sound.
+
+## Check the writing through use
+
+For a small correction, read the passage in context and verify the affected fact or link. For substantial writing, try the reader’s task without the chat. Can they explain the reason, take the next action and handle a similar case where the answer changes? Compare with the original for omitted limits or invented obligations. If a message explains a consequential point better, improve the document. Recheck the affected example, links and acceptance conditions.
