@@ -17,7 +17,7 @@
       (h.siteId===null || (typeof h.siteId==="string" && h.siteId.length>0 && h.siteId.length<=120));
   }
   function validate(w, validWildlife) {
-    if(w?.formatVersion!==5 || ![3,4,5,I.generatorVersion].includes(w.generatorVersion) || w.catalogueVersion!==2)
+    if(w?.formatVersion!==5 || ![3,4,5,6,I.generatorVersion].includes(w.generatorVersion) || w.catalogueVersion!==2)
       throw Error("This world needs the game version that created it. Its file is unchanged.");
     if(!I.validPopulationSettings(w.population,w.generatorVersion))throw Error("Invalid wildlife settings.");
     if(!integer(w.watershedX,168,1e7) || (w.watershedX-168)%144!==0)

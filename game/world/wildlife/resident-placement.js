@@ -8,12 +8,14 @@
       x,z,homeX:x,homeZ:z,yaw,status,wounds:0,end:0,deadline:0,attempted:false,waiting:serial>0};
   }
 
-  I.makePopulation=(park,seed,trial,version=I.generatorVersion)=>{
+  // From generator 7, history(x,z) reports the letters the family has seen
+  // and those already placed nearby, so new land can respond to the outing.
+  I.makePopulation=(park,seed,trial,version=I.generatorVersion,history=null)=>{
     const rules=trial||I.placementDefaults;
     const legacy=version===3;
     const generator=legacy?I.populationV3:I;
     const site=generator.makeSites(park,seed,rules,version);
-    const choose=generator.makeEncounters(seed,rules,site);
+    const choose=generator.makeEncounters(seed,rules,site,version,history);
     const swimmer=legacy?I.populationV3.marineSpawn.bind(null,park,seed):I.makeWaterPopulation(park,seed);
     function candidate(cx,cz,slot,serial){
       if(slot<3)return null;

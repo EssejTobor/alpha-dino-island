@@ -23,6 +23,7 @@
       if(r.encounter!==undefined && (!Object.hasOwn(I.encounters,r.encounter) ||
         r.slot>=3 || (r.encounter==="roaming")!==I.species[r.key].predator))return false;
       if(r.started!==undefined && typeof r.started!=="boolean")return false;
+      if(r.seen!==undefined && typeof r.seen!=="boolean")return false;
       if(I.species[r.key].aerial || Boolean(I.species[r.key].aquatic)!==(r.slot>=3) || (r.slot>=3 && !Number.isFinite(r.swimPhase)))return false;
       if((r.status==="down" || r.status==="healed") && I.species[r.key].predator) return false;
       if((r.status==="retreat" || r.status==="stunned") && !I.species[r.key].predator) return false;
@@ -36,7 +37,19 @@
     const cells=new Map();
     const deadlines=new Set(),attempts=new Set();
     const vacant=new Map();
-    const population=I.makePopulation(park,seed,experiment,version);
+    // Letters the family has met anywhere, and unseen letters already waiting
+    // within 250 m of a new site. Generator 7 uses both to avoid repeats.
+    function history(x,z){
+      const seen=new Map(),near=new Map();
+      for(const r of records.values()){
+        const letter=I.species[r.key].letter;
+        if(r.seen)seen.set(letter,(seen.get(letter)||0)+1);
+        else if(r.status!=="retired" && Math.hypot(r.homeX-x,r.homeZ-z)<250)
+          near.set(letter,(near.get(letter)||0)+1);
+      }
+      return {seen,near};
+    }
+    const population=I.makePopulation(park,seed,experiment,version,history);
     function bucket(cell){
       if(!cells.has(cell)) cells.set(cell,new Set());
       return cells.get(cell);

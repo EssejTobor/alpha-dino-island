@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.15.2"
+version: "0.15.3"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-16 12:54 PM EST
+updated: 2026-12-17 8:59 PM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,12 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Wildlife responds to the family — 2026-12-17
+
+New worlds use [wildlife generator 7](game/world/wildlife/STANDARDS.md). Open country has about 10% more possible sites. Predators rise from 16% to 32%, most other animals start injured and healthy grazers drop to about 15%. A land animal the family has seen clearly within 80 m is remembered in the save. Each letter the family has seen becomes less likely on land generated afterwards, so two outings on the same seed can now differ. Saved worlds from generators 3 to 6 keep their rules.
+
+Not yet played or tested. Jesse asked to skip browser checks. [Now](plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) lists what to watch on the first walk.
 
 ## Spinosaurus crosses inland water — 2026-12-16
 

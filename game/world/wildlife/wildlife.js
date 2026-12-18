@@ -47,6 +47,11 @@
       let attacker=null;
       for(const a of wildlife.actors){
         if(!a.active) continue;
+        // Remember land animals the family has had a clear view of. Generator 7
+        // makes their letters less likely on land that has not been created yet.
+        if(think && !a.spec.aquatic && !a.record.seen &&
+          wildlife.flat(a.position,player.x,player.z)<=80 &&
+          wildlife.visibleToPlayer(a.position.x,a.position.z,player,a.spec.reachHeight))a.record.seen=true;
         if(a.distant && !a.resolved){
           // Keep a breathing pose at a lower rate. No distant pursuits.
           if(think){
