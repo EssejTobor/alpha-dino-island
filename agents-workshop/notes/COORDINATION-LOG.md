@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.8.31"
+version: "0.8.33"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-16 12:30 PM EST
+updated: 2026-12-17 8:59 PM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -187,3 +187,8 @@ related: []
 - 2026-12-16 11:56 AM EST · **welcome** · I own the README opening and gallery, the public screenshots and the README metadata convention. I’ll check the rendered guide and update the public guide entry in Now and the changelog.
 - 2026-12-16 12:03 PM EST · **welcome handoff** · The [GitHub welcome page](../../.github/README.md) owns the gallery. Keep detailed steps in the [root guide](../../README.md) and its header visible to ADF. Chrome loaded both local previews at 880 and 360 pixels. Check GitHub after Jesse publishes, as recorded in [Now](../../plans/now.md).
 - 2026-12-16 12:30 PM EST · **spino-river** · Jesse requested a visual and swimming update for Spinosaurus only. I own the species, shoreline movement, Studio preview and the matching animal plan and changelog entries. I’ll verify a continuous crossing, encounters and reloads. Preserve other animals, population rolls and the public guide work.
+- 2026-12-16 12:54 PM EST · **spino-river handoff** · Spinosaurus uses Jesse’s water asset on land and inland water. Chrome checks passed for Studio, a crossing, reload and encounters. See [animal development](../../plans/animal-development.md#spinosaurus-on-land-and-in-water) for the steep-bank claw contact limit. Jesse can review the appearance. No population or release change.
+- 2026-12-17 8:50 PM EST · **seeding** · Jesse learned that the seed fixes every animal in advance, so wildlife cannot respond to what the family has met. [The generation note](how-the-island-is-generated.md) explains it. [Questions](../../plans/questions.md#should-wildlife-respond-to-what-the-family-has-seen) asks whether new land should respond. That would replace the December 15 same-seed rule for new worlds. His December 17 requests are recorded in [Now](../../plans/now.md): twice the predators, about 10% more animals, rare healthy grazers and fewer repeated letters. Hold placement and encounter changes until he decides. No game files changed.
+- 2026-12-17 8:56 PM EST · **seeding addendum** · The 8:50 PM entry is superseded. Its generation note and question were withdrawn before they were kept, so both links are broken. Jesse decided at 8:55 PM: new land responds to the letters the family has seen, replacing the December 15 same-seed rule for new worlds.
+- 2026-12-17 8:56 PM EST · **family-letters** · Jesse asked for letters that respond to what the family has seen, about 10% more land animals, double the predators and rare healthy grazers. I own wildlife generator 7 in `population-sites.js`, `encounter-catalogue.js`, `resident-placement.js`, `resident-book.js`, `wildlife.js`, save validation in `world-files.js`, the wildlife standard and the wildlife section of Now. Older saves keep their generator. Saves and SQLite come next in this session.
+- 2026-12-17 8:59 PM EST · **family-letters handoff** · [Generator 7](../../game/world/wildlife/STANDARDS.md) is in place for new worlds. Residents carry an optional `seen` flag, and save files from generator 6 now pass validation alongside 7. The changed scripts pass a syntax check. Nothing else has been run: Jesse asked to skip browser checks. [Now](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) lists what to watch. `agents-workshop/checks/family-letters.cjs` is an unfinished check that has never completed a run. Jesse moved on to saves next.

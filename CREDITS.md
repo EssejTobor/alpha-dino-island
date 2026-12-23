@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-credits
-version: "0.3.2"
+version: "0.3.3"
 title: Alpha Dino Island asset credits
 type: credits
 summary: The artists, models, sounds, licences and adaptations used by the game.
 created: 2026-12-08 10:35 PM EST
-updated: 2026-12-16 1:48 AM EST
+updated: 2026-12-16 12:49 PM EST
 tags: [credits, models, licences]
 related: [alpha-dino-island-readme]
 ---
@@ -16,7 +16,9 @@ The distant growl combines a public-domain [alligator bellow](https://commons.wi
 
 [Quetzalcoatlus by kenchoo](https://sketchfab.com/3d-models/quetzalcoatlus-9c11a18eabe740e2850a0ab1c4c90eba) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The game combines its four meshes, retains its base color map and skeleton, and adapts the animation for gliding, climbing and banking.
 
-The rigs, mesh shapes and skin patterns of the 28 fossil-based dinosaurs were made for this game. The park architecture, climate and vegetation, helicopter, gauntlet, sound synthesis, interface and reserve insignia are original procedural work. The font stack uses fonts already installed on the player's computer.
+[Spinosaurus](https://sketchfab.com/3d-models/spinosaurus-4f2332ee93874d59a55fb60ed2873ec2) by [Julian Johnson-Mortimer](https://sketchfab.com/FreddyFoxFreddy) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The game straightens the posed tail, mirrors and refits the limbs, reduces the mesh for two viewing distances, compresses the six textures and adds a skeleton and land and water animation.
+
+The original 28 dinosaur studies used rigs, mesh shapes and skin patterns made for this game. The park architecture, climate and vegetation, helicopter, gauntlet, sound synthesis, interface and reserve insignia are original procedural work. The font stack uses fonts already installed on the player's computer.
 
 The creature shapes use the Natural History Museum’s reconstructions as proportion and silhouette references. The models have game-specific coloration and animation. The original island Velociraptor study is feathered, the Spinosaurus has a long snout and deep tail, and the Brachiosaurus has high forequarters. [Natural History Museum Dino Directory](https://www.nhm.ac.uk/discover/dino-directory.html)
 

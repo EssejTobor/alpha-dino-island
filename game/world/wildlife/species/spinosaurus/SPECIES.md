@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-species-spinosaurus
-version: "0.2.0"
+version: "0.3.0"
 title: Spinosaurus
 type: reference
 summary: Spinosaurus in the playable island, including its habitat, movement, interactions and model.
 created: 2026-12-08 10:40 PM EST
-updated: 2026-12-15 8:34 PM EST
+updated: 2026-12-16 12:49 PM EST
 tags: [species]
 related: [alpha-dino-island-world-wildlife-standards]
 ---
@@ -21,8 +21,8 @@ related: [alpha-dino-island-world-wildlife-standards]
 
 ## Body
 
-- Giant. In its initial model pose it measures 12.91 m long, 4.42 m tall and 2.11 m wide. The species definition uses 12.9 m for length, 2.28 m for targeting height and 1.02 m for collision radius.
-- Movement: walks at 1.05 m/s, with a fast speed of 2.48 m/s.
+- Giant. In its initial model pose it measures 12.41 m long, 5.23 m tall and 2.29 m wide. The species definition uses 12.9 m for length, 2.28 m for targeting height and 1.02 m for collision radius.
+- Movement: walks at 1.05 m/s, swims at 1.65 m/s and can pursue at 2.48 m/s.
 - Diet: Meat.
 
 ## Where it lives
@@ -33,14 +33,14 @@ related: [alpha-dino-island-world-wildlife-standards]
 
 ## How it behaves
 
-Patrols, hunts and retreats. The [species definition](species.js) supplies its individual traits.
+A patrol near inland water can cross a channel or swim out and return. Spinosaurus wades, folds its legs and sweeps its tail as the water deepens. It keeps its snout and sail above the surface. It can pursue a wading player. The [shoreline rules](shore.js) keep it out of open sea and protected areas. The swimming style is a game interpretation. See the field guide for the evidence and uncertainty.
 
 ## With the player
 
-Use the gauntlet to stun it and answer its letter question.
+Aim at the sail from shore or the body underwater. Answer S to stun the same animal wherever you meet it.
 
 ## Look
 
-The island’s articulated land rig. The [species definition](species.js) selects the animal’s shape and skin. The game generates the artwork locally.
+Both distance levels use [Julian Johnson-Mortimer’s model](../../../../../CREDITS.md). The [27-joint rig](motion.js) drives both. Try Wade, Swim and River crossing in Dinosaur Studio.
 
-Its [anatomy](anatomy.js) defines the species-specific model parts.
+The [older sail study](anatomy.js) remains available to the original model builder.

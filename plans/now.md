@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-now
-version: "0.22.3"
+version: "0.23.0"
 title: Now
 type: plan
-summary: Jesse likes the current density. New worlds keep that spacing and give land predators a 16% chance.
+summary: New worlds use generator 7, with about 10% more land animals, mostly predators and injured animals, and letters that respond to what the family has seen. Untested.
 created: 2026-12-08 9:20 PM EST
-updated: 2026-12-16 12:03 PM EST
+updated: 2026-12-17 8:59 PM EST
 tags: [plan, now, letters, pronunciation, saving, wildlife]
 related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha-dino-island-handbook-verification]
 ---
@@ -22,7 +22,7 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha
 
 **Try [jumping and dinosaur contact](#jumping-and-dinosaur-contact).** Run toward a low rock and tap **Space**. Approach a grazer straight on, then at an angle. Look for the amber injury label and try a rescue.
 
-**Try the [new mix of dinosaurs](#more-dinosaurs-and-more-letters-on-the-same-walk).** Choose **New World** for the same density with a 16% predator chance. **Continue** keeps the saved world’s settings. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release.
+**Try the [December 17 mix of dinosaurs](#more-dinosaurs-and-more-letters-on-the-same-walk).** Choose **New World** for about 10% more land animals, mostly predators and injured animals, and fewer repeated letters. **Continue** keeps the saved world’s settings. Nobody has played or tested this mix yet. [0.11.0](../CHANGELOG.md#0110--2026-12-08) remains the accepted release.
 
 **Working in parallel.** Check the [latest handoffs](../agents-workshop/notes/COORDINATION-LOG.md) and [shared editing steps](../handbook/workflow.md#working-alongside-other-sessions) before changing shared files. Keep [animal development](animal-development.md) separate from wildlife design. Update the affected plan when a decision changes the next action. Earlier drafts and committed revisions are in [Plan history](../archive/STANDARDS.md).
 
@@ -43,6 +43,10 @@ related: [alpha-dino-island-plans-standards, alpha-dino-island-plans-next, alpha
 **December 16 playthrough.** Jesse crossed Sunbreak Meadow towards the river and saw little to walk towards. The flying animal overhead does not count. On a full turn the family should usually see one to three land dinosaurs, with another to head towards when they reach the first. The earlier one-sighting goal left the ground around camp too empty.
 
 **December 16 density.** [Generator 6](../game/world/wildlife/STANDARDS.md) doubled the number of possible spots on open land, put sites closer together on trails and brought both side sightings closer to the gate. Jesse found the density right in the world he tried. Keep those settings.
+
+**December 17 decision.** Jesse found too many healthy herbivores: “grazers and stuff should be the rare case.” He asked for about 10% more animals and double the predators. He also wants each letter the family meets to become less likely afterwards. That replaces the December 15 rule that the same seed always produces the same animals, which Jesse rejected. [Generator 7](../game/world/wildlife/STANDARDS.md) does all of this for new worlds. Defaults: 32% predators and 78% injured among the rest, about 15% healthy grazers. Each land animal is marked seen once it is within 80 m in clear view, and the save keeps that mark. A letter becomes rarer each time it is seen and when an unseen animal with that letter already waits within 250 m. Land the family has reached keeps its animals. Older saves keep their generator.
+
+**Not yet checked.** Jesse asked to skip browser verification. Nothing has run generator 7. Things to watch on the first walk: the game loads without errors, the island looks about 10% fuller, healthy grazers are uncommon, and a letter seen early rarely returns. The unfinished check `agents-workshop/checks/family-letters.cjs` was written for these questions and has never completed a run. The world editor still previews unexplored land as if the family had seen nothing.
 
 **December 16 carnivores.** Jesse’s child especially wants to see carnivores. The 8% predator chance left too few. Jesse chose 16% for new worlds. More of the same land encounters can now be predators. Keep predator frequency separate from aggression and camp safety. Jesse will playtest the mix himself.
 
@@ -147,7 +151,7 @@ These settings describe the December 15 experiment. See the [meadow walk](#more-
 
 ## Crossing a river
 
-**December 16 playtest.** Jesse wanted to keep exploring without a detour to a bridge. Walkers can now cross inland water, including Heron Lake. The player’s feet stay within 55 cm of the surface even over a deep channel. Beyond the coastline, walking requires a shallow bottom or a deck. The actual riverbed, dry footing for land animals and helicopter exits stay unchanged. [Water play](on-hold.md#water-play) remains on hold.
+**December 16 playtest.** Jesse wanted to keep exploring without a detour to a bridge. Walkers can now cross inland water, including Heron Lake. The player’s feet stay within 55 cm of the surface even over a deep channel. Beyond the coastline, walking requires a shallow bottom or a deck. The actual riverbed and helicopter exits stay unchanged. Land animals still need dry footing except for [Spinosaurus](animal-development.md#spinosaurus-on-land-and-in-water), which can wade and swim inland. [Water play](on-hold.md#water-play) remains on hold.
 
 **Offline Chrome check.** On seed 42, a player crossed Fern River, Willow Channel, Tidegate Estuary and Heron Lake in both directions, jumped and resumed a save in Willow Channel, and used the bridge near camp. Walking and jumping stopped at the ocean off camp and at the channel mouth. The check exposed a tile edge where the camera lost its height. The terrain sampler now uses the last valid cell there.
 

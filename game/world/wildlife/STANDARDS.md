@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-world-wildlife-standards
-version: "0.7.0"
+version: "0.8.0"
 title: Wildlife standards
 type: standard
 summary: The standard for how animals live together, and the standard every species folder meets.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-16 2:02 AM EST
+updated: 2026-12-17 8:59 PM EST
 tags: [standards, wildlife, species, habits, herds]
 related: [alpha-dino-island-world-standards]
 ---
@@ -16,13 +16,14 @@ related: [alpha-dino-island-world-standards]
 
 ## How work is done here
 
-New worlds use wildlife generator 6. The family wants to choose a path from one land dinosaur to the next. Aim for one to three visible on a full turn, with room to approach. Exclude the coastal flight and swimmers from this count.
+New worlds use wildlife generator 7. Its land animals depend on the seed and on what the family has already seen, so two outings on the same seed can differ. The family wants to choose a path from one land dinosaur to the next. Aim for one to three visible on a full turn, with room to approach. Exclude the coastal flight and swimmers from this count.
 
 - [Locations](population-sites.js) use the seed, paths, ground and neighbouring proposals. The family layout tries a site beside the path beyond the gate and two more at different distances across the meadow. All must start at least 31 m from arrival. At the family setting, at most one of those three can be a predator.
-- In open country the default allows one proposed site per 3,456 m². Sites are about 52 m apart along a row and rows are about 66 m apart. The inland path also has a possible site every 52 m. Footing, separation and cover can leave gaps. Turning or changing detail never adds or removes residents.
-- [Encounters](encounter-catalogue.js) choose danger and condition first. Within each 288 m × 432 m area, prefer an unused compatible initial before drawing a species. Predator-only initials get extra weight on existing predator draws. A first letter cannot turn a grazer into a threat. A repeat across areas is possible.
+- In open country the default allows one proposed site per 3,110 m², about 10% more than generator 6. Sites are about 52 m apart along a row and rows are about 60 m apart. The inland path also has a possible site every 52 m. Footing, separation and cover can leave gaps. Turning or changing detail never adds or removes residents.
+- [Encounters](encounter-catalogue.js) choose danger and condition first. Generator 7 defaults to 32% predators and 78% injured among the rest, so about 53% of land animals are injured and about 15% are healthy grazers. The letter is chosen when the family first comes near a site. Its weight is divided by 1 + 3 × the sightings of that letter so far + 2 × the unseen animals with that letter within 250 m. One sighting of A leaves A a quarter as likely. Predator-only initials keep extra weight on predator draws. A first letter cannot turn a grazer into a threat. Generators 4 to 6 instead prefer an unused initial within each 288 m × 432 m area.
+- A land animal counts as seen once it has been within 80 m with a clear view ahead of the player. The flag is saved with the animal.
 - [Placement](resident-placement.js) checks body clearance, slope and dry ground. Land habitat tags and art priorities do not affect selection. [Swimmers](swimming.js) need water with room for their swimming loop. Neither land nor water guarantees a species at a landmark.
-- The [resident book](resident-book.js) remembers individuals and empty areas. Continue keeps the saved generator, including [version 3](population-v3.js) and the version 4 and 5 layouts in [Locations](population-sites.js), even on first visits to unexplored areas. New from seed creates a separate outing with the latest rules.
+- The [resident book](resident-book.js) remembers individuals and empty areas. Continue keeps the saved generator, including [version 3](population-v3.js) and the version 4 to 6 layouts in [Locations](population-sites.js), even on first visits to unexplored areas. New from seed creates a separate outing with the latest rules.
 
 The [question card](../../ui/question-card.js) shows the full name and pronunciation when it opens. Include each real animal’s field guide in the entry page. Fictional residents supply a pronunciation in their species definition.
 

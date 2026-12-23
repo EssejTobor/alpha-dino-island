@@ -47,6 +47,11 @@
       let attacker=null;
       for(const a of wildlife.actors){
         if(!a.active) continue;
+        // Remember land animals the family has had a clear view of. Generator 7
+        // makes their letters less likely on land that has not been created yet.
+        if(think && !a.spec.aquatic && !a.record.seen &&
+          wildlife.flat(a.position,player.x,player.z)<=80 &&
+          wildlife.visibleToPlayer(a.position.x,a.position.z,player,a.spec.reachHeight))a.record.seen=true;
         if(a.distant && !a.resolved){
           // Keep a breathing pose at a lower rate. No distant pursuits.
           if(think){
@@ -78,7 +83,7 @@
         else wildlife.locomote(a,dt,player);
         if(a.record.status==="retreat") a.group.scale.setScalar(a.scale*clamp((a.record.end-time)*2,.02,1));
         a.tick+=dt;
-        a.model.animate(a.tick,a.speed,a.state,a.animPhase);
+        a.model.animate(a.tick,a.shore?.speed??a.speed,a.state,a.animPhase);
       }
       return attacker;
     }
@@ -92,7 +97,7 @@
     function newSighting(player) {
       let best=null,nearest=Infinity;
       for(const a of wildlife.actors){
-        if(!a.active || Boolean(a.spec.aquatic)!==Boolean(player.diving) || a.resolved || wildlife.discovered.has(a.key)) continue;
+        if(!a.active || (Boolean(a.spec.aquatic)!==Boolean(player.diving) && !a.shore?.swim) || a.resolved || wildlife.discovered.has(a.key)) continue;
         const d=wildlife.flat(a.position,player.x,player.z);
         if(d<nearest){best=a;nearest=d;}
       }
@@ -104,6 +109,7 @@
       clock:()=>thinkAt,
       snapshot:()=>wildlife.actors.map(a=>({id:a.id,key:a.key,active:a.active,distant:a.distant,charmed:a.charmed,resolved:a.resolved,state:a.state,
         x:a.position?.x,y:a.position?.y,z:a.position?.z,yaw:a.yaw,speed:a.speed,tick:a.tick,nextThink:a.nextThink,respawnAt:a.respawnAt,until:a.until,
+        ...(a.shore?{waterDepth:a.shore.depth,swimWeight:a.shore.swim}:{}),
         status:a.record.status,deadline:a.record.deadline,attempted:a.record.attempted,cell:a.record.cell,
         targetId:a.attack ? (a.attack.id || "player") : a.prey?.id,wounds:a.wounds}))
     };

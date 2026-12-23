@@ -5,13 +5,16 @@
   const I=window.DinoIsland, size=I.chunkSize;
   const adjustment=3, clearance=2*adjustment; // both neighbours can shift to avoid cover
   const minimumStart=31;
-  I.generatorVersion=6;
-  I.placementDefaults=Object.freeze({stride:1.5,gap:40,occupancy:98,opening:100,predators:16,injured:38,travelling:35,resting:28,groups:0,size:3});
+  // Generator 7 (December 17): about 10% more open-country sites, twice the
+  // predators of generator 6 and most remaining animals injured, so a
+  // healthy grazer is the rare case. Letters respond to what the family saw.
+  I.generatorVersion=7;
+  I.placementDefaults=Object.freeze({stride:1.35,gap:40,occupancy:98,opening:100,predators:32,injured:78,travelling:35,resting:28,groups:0,size:3});
 
-  I.populationLimits={stride:[1.5,9],gap:[40,110],opening:[0,100],occupancy:[0,100],predators:[0,100],injured:[0,100],travelling:[0,100],resting:[0,100],groups:[0,100],size:[2,3]};
+  I.populationLimits={stride:[1.35,9],gap:[40,110],opening:[0,100],occupancy:[0,100],predators:[0,100],injured:[0,100],travelling:[0,100],resting:[0,100],groups:[0,100],size:[2,3]};
   I.validPopulationSettings=(values,version=I.generatorVersion)=>Object.entries(I.populationLimits).every(([key,[min,max]])=>{
     const n=values?.[key];
-    if(key==="stride" && n<3)return version>=6 && (n===1.5 || n===2);
+    if(key==="stride" && n<3)return version>=6 && (n===1.5 || n===2) || version>=7 && n===1.35;
     return Number.isInteger(n) && n>=min && n<=max;
   });
 

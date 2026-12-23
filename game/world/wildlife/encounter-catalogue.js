@@ -31,9 +31,9 @@
     return role()*100<rules.resting?"resting":"grazing";
   }
 
-  // Assign initials without replacement locally. Each 288 by 432 m area is
-  // shuffled independently, including sites beyond the current view.
-  I.makeEncounters=(seed,rules,site)=>{
+  // Generators 4 to 6 assign initials without replacement locally. Each 288
+  // by 432 m area is shuffled independently, including sites beyond the view.
+  I.makeEncounters=(seed,rules,site,version=I.generatorVersion,history=null)=>{
     const species=I.species, pools=[new Map(),new Map()];
     for(const key of Object.keys(species).sort()){
       const s=species[key];
@@ -70,6 +70,22 @@
         plans.set(x+","+z,{key,encounter});
       }
     }
+    // Generator 7 decides a site's letter when the family first comes near
+    // it. Each sighting of a letter makes it less likely on land generated
+    // afterwards, and an unseen animal nearby discourages a close repeat.
+    // The save then keeps whatever was chosen.
+    if(version>=7)return (cx,cz)=>{
+      const p=site(cx,cz);
+      if(!p)return null;
+      const encounter=activity(seed,rules,cx,cz,p);
+      const role=+(encounter==="roaming"), options=letters[role];
+      const {seen,near}=history?history(p.x,p.z):{seen:new Map(),near:new Map()};
+      const chance=l=>weight(role,l)/(1+3*(seen.get(l)||0)+2*(near.get(l)||0));
+      let ticket=I.siteRandom(seed,cx,cz,31)()*options.reduce((sum,l)=>sum+chance(l),0);
+      const letter=options.find(l=>(ticket-=chance(l))<0) || options[options.length-1];
+      const group=pools[role].get(letter);
+      return {key:group[Math.floor(I.siteRandom(seed,cx,cz,32)()*group.length)],encounter};
+    };
     return (cx,cz)=>{
       const id=cx+","+cz;
       if(!plans.has(id))plan(Math.floor((cx+3)/width)*width-3,Math.floor((cz+depth-1)/depth)*depth-depth+1);

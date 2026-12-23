@@ -11,12 +11,16 @@ window.DinoIsland.createHunting = function (wildlife) {
   }
 
   function sight(a,point,eyeY) {
-    wildlife.probeA.copy(a.position);wildlife.probeA.y+=Math.min(2,a.spec.reachHeight*a.scale);
+    wildlife.probeA.copy(a.position);wildlife.probeA.y+=a.shore?(2.5+a.shore.swim)*a.scale:Math.min(2,a.spec.reachHeight*a.scale);
     wildlife.probeB.set(point.x,eyeY,point.z);
     return wildlife.park.clearSight(wildlife.probeA,wildlife.probeB);
   }
 
-  function seesAnimal(a,b) {return sight(a,b.position,wildlife.park.ground(b.position.x,b.position.z)+Math.min(2,b.spec.reachHeight*b.scale));}
+  function seesAnimal(a,b) {
+    const height=b.shore?b.position.y+(2.5+b.shore.swim)*b.scale:
+      wildlife.park.ground(b.position.x,b.position.z)+Math.min(2,b.spec.reachHeight*b.scale);
+    return sight(a,b.position,height);
+  }
 
   function away(a,from,range) {
     const dx=a.position.x-from.x,dz=a.position.z-from.z,d=Math.hypot(dx,dz)||1;

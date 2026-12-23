@@ -1,3 +1,4 @@
+window.DinoIsland.speciesArt.spino = "game/world/wildlife/species/spinosaurus/model.js";
 window.DinoIsland.originalSpecies("spino", "Spinosaurus", "S", true, "marsh", 1.05, 2.48, 13, .59, 2.28, 1.02, 12.9, "spino");
 window.DinoIsland.originalBuilds.spino = {
     display:[.88,.14,.116],lowSnout:true,padOffset:.007,
