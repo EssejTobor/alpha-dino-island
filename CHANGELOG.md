@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-changelog
-version: "0.15.3"
+version: "0.15.4"
 title: Alpha Dino Island changelog
 type: changelog
 summary: "Game releases, contributor guidance changes and their recorded checks."
 created: 2026-12-08 11:09 PM EST
-updated: 2026-12-17 8:59 PM EST
+updated: 2026-12-24 10:49 AM EST
 tags: [releases, verification]
 related: [alpha-dino-island-readme]
 ---
@@ -13,6 +13,12 @@ related: [alpha-dino-island-readme]
 # Alpha Dino Island changelog
 
 Historical entries describe their released versions. Paths in code formatting identify evidence kept on the original development machine. The [model inventory](agents-workshop/checks/archive-update/source-inventory.json) and [credits](CREDITS.md) are in the repository.
+
+## Handbook principles that travel to other projects — 2026-12-24
+
+Jesse replaced the [writing standard](handbook/writing.md) and asked for [Knowledge](handbook/knowledge.md) to state principles that would hold for another game or project. Its examples now come from building games and software. This game’s terms moved to the [game standard](game/STANDARDS.md#terms), which also holds the rule for metres and dimensions. The rule for headings moved to [Documents](handbook/documents.md#names). [Workflow](handbook/workflow.md) leads with the general principle and keeps its table of game checks.
+
+The seed entry and the [world standard](game/world/STANDARDS.md) now reflect Jesse’s December 17 decision that land animals respond to what the family has seen. Checked links and headings in the changed files. An agent who hadn’t seen the sources read a draft of Knowledge and tried three new cases. That led to three wording repairs. Gameplay is unchanged.
 
 ## Wildlife responds to the family — 2026-12-17
 

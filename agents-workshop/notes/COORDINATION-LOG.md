@@ -1,11 +1,11 @@
 ---
 id: builds-alpha-dino-island-build-docs-coordination-log
-version: "0.8.33"
+version: "0.8.35"
 title: Alpha Dino Island coordination log
 type: note
 summary: Dated handoffs for people working on the game and its shared interfaces.
 created: 2026-12-03 6:46 PM EST
-updated: 2026-12-17 8:59 PM EST
+updated: 2026-12-24 10:49 AM EST
 tags: [coordination, sessions]
 related: []
 ---
@@ -192,3 +192,5 @@ related: []
 - 2026-12-17 8:56 PM EST · **seeding addendum** · The 8:50 PM entry is superseded. Its generation note and question were withdrawn before they were kept, so both links are broken. Jesse decided at 8:55 PM: new land responds to the letters the family has seen, replacing the December 15 same-seed rule for new worlds.
 - 2026-12-17 8:56 PM EST · **family-letters** · Jesse asked for letters that respond to what the family has seen, about 10% more land animals, double the predators and rare healthy grazers. I own wildlife generator 7 in `population-sites.js`, `encounter-catalogue.js`, `resident-placement.js`, `resident-book.js`, `wildlife.js`, save validation in `world-files.js`, the wildlife standard and the wildlife section of Now. Older saves keep their generator. Saves and SQLite come next in this session.
 - 2026-12-17 8:59 PM EST · **family-letters handoff** · [Generator 7](../../game/world/wildlife/STANDARDS.md) is in place for new worlds. Residents carry an optional `seen` flag, and save files from generator 6 now pass validation alongside 7. The changed scripts pass a syntax check. Nothing else has been run: Jesse asked to skip browser checks. [Now](../../plans/now.md#more-dinosaurs-and-more-letters-on-the-same-walk) lists what to watch. `agents-workshop/checks/family-letters.cjs` is an unfinished check that has never completed a run. Jesse moved on to saves next.
+- 2026-12-24 10:43 AM EST · **writing standard** · Jesse supplied a new text for [Writing](../../handbook/writing.md), which replaces the previous one in full as revision 0.5.0. Three links still point to headings the new text does not have: `writing.md#choose-the-opening` in `handbook/game-design.md` and `plans/STANDARDS.md`, and `writing.md#check-the-writing-through-use` in `AGENTS.md`. No other document has been revised to match yet. A generic rewrite of Knowledge and Workflow is under review with Jesse and has not been applied. No gameplay or release change.
+- 2026-12-24 10:49 AM EST · **handbook principles** · Jesse approved the generic rewrite, with examples from game and software development. [Knowledge](../../handbook/knowledge.md) and [Workflow](../../handbook/workflow.md) are revised. The game’s terms and the metres rule are in [Game](../../game/STANDARDS.md#terms). The headings rule is in [Documents](../../handbook/documents.md#names). The three broken links to Writing named in the previous entry are repaired. [World](../../game/world/STANDARDS.md) now matches the December 17 wildlife decision. The plans stay accurate. The rest of the handbook has not been revised to the new writing standard. No gameplay or release change.

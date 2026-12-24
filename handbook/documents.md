@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-documents
-version: "0.7.1"
+version: "0.8.0"
 title: Documents
 type: standard
 summary: "Where guidance belongs, how to write folder standards and how to maintain document identity."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-16 12:02 PM EST
+updated: 2026-12-24 10:49 AM EST
 tags: [handbook, documentation, metadata, naming, versions, standards]
 related: [alpha-dino-island-handbook-writing, alpha-dino-island-handbook-verification]
 ---
@@ -61,6 +61,7 @@ Code files and model files do not carry this header. They are described by the `
   - `AGENTS.md`: how to work on the game, for agents and people alike;
   - `CREDITS.md`: credits for work made by others.
 - **Other documents and code files:** lowercase words joined by hyphens, for example `camp.js`, `chunk-generator.js`. The documents in `plans/` are named in `plans/STANDARDS.md`.
+- **Headings:** use words someone could find by looking for their question. The first sentence under a heading should make sense to someone who followed a direct link.
 - **A document covers one subject.** Give a subject a separate document when its decisions need independent maintenance and the project structure provides for it. Link from the original. Length alone is no reason to split.
 
 ## The files at the repository's root

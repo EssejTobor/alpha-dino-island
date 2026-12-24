@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-game-standards
-version: "0.6.1"
+version: "0.7.0"
 title: Game standards
 type: standard
 summary: The standard for everything that ships. How work in game/ is done, what good enough looks like, and how we check it.
 created: 2026-12-06 7:56 AM EST
-updated: 2026-12-15 11:30 PM EST
+updated: 2026-12-24 10:49 AM EST
 tags: [standards, game, gameplay, ui, saved-worlds]
 related: [alpha-dino-island-world-standards, alpha-dino-island-engine-standards]
 ---
@@ -24,11 +24,26 @@ A deliberate gauntlet hit on a predator or a fallen herbivore opens the question
 
 ### Where changes belong
 
-Each thing's code, numbers and models live in the folder for that thing, as the README's tree describes. A number that tunes something lives with the thing it describes. Nothing produced while working (tests, screenshots, notes) is kept in `game/`; it goes to `agents-workshop/`.
+Each thing's code, numbers and models live in the folder for that thing, as the README's tree describes. A number that tunes something lives with the thing it describes. Give distances in metres and dimensions as side × side. Nothing produced while working (tests, screenshots, notes) is kept in `game/`; it goes to `agents-workshop/`.
 
 Where meaning and appearance meet, they are kept apart. `gameplay/` decides what something means: what a letter question asks and whether an answer is right (`letters/`), how hearts are lost and regained (`health/`), and how the streak, score, rewards and notebook grow (`progress/`). `ui/` decides how that looks and reads on screen: cards, hearts and score, compass, map, menus, notebook pages, title screen, lettering and colours, one file per screen or card plus shared styles. A physical thing stays in `world/` even when gameplay gives it meaning: the medical supply lies in `world/items/`, the heart it restores is `gameplay/health/`; Godzilla's model and hug are in his species folder, his visit as a reward is `gameplay/progress/`.
 
 A family can keep its exported JSON worlds in `saved-worlds/` or choose another folder. [Saving](engine/saving/world-files.js) handles browser checkpoints and portable files. Every saved world, including any used to test an older version, stays on the machine that owns it. The [0.12.0 plan](../plans/now.md#delete-saved-worlds-inside-the-game) covers deleting worlds from the menu.
+
+### Terms
+
+Use these distinctions when a different reading would change the work. The owning standards define the actual behavior.
+
+| Terms | A case that separates them |
+| --- | --- |
+| Seed and world identity | A seed and the same generation rules reproduce the same terrain and places. In new worlds, land animals also depend on what the family has already seen, so two outings on one seed can differ. Deleting one must leave the other intact. |
+| Species, individual and herd | Two Triceratops can share traits and travel together. Healing one changes that individual. A species name or herd membership cannot identify the rescue. |
+| Generated, active, drawn and visible | A resident can have a record while its movement sleeps. A model can be drawn behind a hill. Counting records or active animals cannot tell us what a child sees. |
+| Density and encounter frequency | Density counts animals in an area. Frequency depends on the route, speed and the kind of encounter counted. A healthy grazer can be a sighting without offering a letter question. |
+| Rendering and interaction range | A distant animal may be recognizable long before the player can act. Check the view and the offered action separately. |
+| Model and collision boundary | A visible tail can cross the gate even if the space reserved for the body fits. Check both while turning. |
+| Injury, incapacitation and death | A wounded animal may still move. In 0.11.0 a fallen grazer can be rescued. A motionless pose alone cannot establish permanent death. |
+| Progress, world state and persistence | Credit for a correct answer belongs to progress. The animal’s condition belongs to the world. Persistence means the relevant records survive into a later session. Test both after reopening. |
 
 ## Good enough
 
