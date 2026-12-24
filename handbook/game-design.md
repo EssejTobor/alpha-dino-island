@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-game-design
-version: "0.2.0"
+version: "0.2.1"
 title: Game design and systems engineering
 type: standard
 summary: "How to turn a family play goal into a recommendation, a testable model and an implementation handoff."
 created: 2026-12-15 11:52 PM EST
-updated: 2026-12-16 12:14 AM EST
+updated: 2026-12-24 10:49 AM EST
 tags: [handbook, game-design, engineering, simulation]
 related: [alpha-dino-island-handbook-knowledge, alpha-dino-island-handbook-verification, alpha-dino-island-plans-standards]
 ---
@@ -41,6 +41,6 @@ When numbers drive the choice, do the least analysis that can distinguish the al
 
 ## Hand off the recommendation
 
-Use [Writing](writing.md#choose-the-opening) to lead with how the outing changes and why. State the strongest drawback and what evidence would reverse the choice. Give the next contributor the proposed rules, ownership, units, failure cases, checks and remaining decisions. Trace the [affected routes](workflow.md#follow-the-change-through-play) so a contributor can explain what a later implementation should preserve. A small repair may need only one worked example.
+Use [Writing](writing.md#organize-for-use) to lead with how the outing changes and why. State the strongest drawback and what evidence would reverse the choice. Give the next contributor the proposed rules, ownership, units, failure cases, checks and remaining decisions. Trace the [affected routes](workflow.md#follow-the-change-through-play) so a contributor can explain what a later implementation should preserve. A small repair may need only one worked example.
 
 For an authorized planning assignment, [update the affected plan](../plans/STANDARDS.md#keeping-plans-current) and link the evidence. Keep proposed targets provisional in the checks as well as the text. A design review can end with a recommendation. Implementation begins when authorized. Jesse and the family judge whether the result is enjoyable.

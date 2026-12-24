@@ -1,9 +1,9 @@
 ---
 id: builds-alpha-dino-island-agents
-version: "0.6.0"
+version: "0.6.1"
 title: Alpha Dino Island
 created: 2026-12-06 8:23 AM EST
-updated: 2026-12-16 12:14 AM EST
+updated: 2026-12-24 10:49 AM EST
 related: [alpha-dino-island-readme, alpha-dino-island-handbook-standards, alpha-dino-island-plans-now]
 ---
 
@@ -50,7 +50,7 @@ If a decision blocks work, pause only that part. Start with **Decision needed-fl
 
 Before drafting or revising project text, including proposals in chat, consult [Writing](handbook/writing.md). Start with the answer Jesse needs. Keep the reason, tradeoff and supporting evidence easy to find for someone who missed the conversation.
 
-For a correction that preserves meaning, read the passage in context and check the fact or link. Changing “could” to “will” can commit the team to a feature. For substantive writing, compare the [original sources and terms](handbook/knowledge.md) with the result. Distinguish what Jesse chose, what we recommend, what exists and what was verified. [Try the reader’s task](handbook/writing.md#check-the-writing-through-use) and a nearby case where the answer changes.
+For a correction that preserves meaning, read the passage in context and check the fact or link. Changing “could” to “will” can commit the team to a feature. For substantive writing, compare the [original sources and terms](handbook/knowledge.md) with the result. Distinguish what Jesse chose, what we recommend, what exists and what was verified. [Try the reader’s task](handbook/writing.md#the-verification-loop-test-the-document-before-finishing) and a nearby case where the answer changes.
 
 ## Verify and hand over
 

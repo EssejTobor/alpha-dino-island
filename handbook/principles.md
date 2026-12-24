@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-principles
-version: "0.4.0"
+version: "0.4.1"
 title: Principles
 type: standard
 summary: "How to choose a method and keep responsibilities recognizable across the game."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-16 12:11 AM EST
+updated: 2026-12-24 10:49 AM EST
 tags: [handbook, principles, structure, naming]
 related: [alpha-dino-island-handbook-standards]
 ---
@@ -22,7 +22,7 @@ Jesse should be able to describe a change once. A contributor arriving later sho
 
 ## How things are named
 
-Prefer the established name when it describes the same thing. Try explaining the name to someone who has just played. If “resident” could mean a species or an individual, show the [difference](knowledge.md#terms-and-distinctions) where it matters. Follow [file conventions](documents.md#names).
+Prefer the established name when it describes the same thing. Try explaining the name to someone who has just played. If “resident” could mean a species or an individual, show the [difference](../game/STANDARDS.md#terms) where it matters. Follow [file conventions](documents.md#names).
 
 ## How work is directed
 

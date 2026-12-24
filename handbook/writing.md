@@ -1,121 +1,156 @@
 ---
 id: alpha-dino-island-handbook-writing
-version: "0.4.0"
-title: Writing
+version: "0.5.0"
+title: Writing project documents
 type: standard
-summary: "How to explain a decision to Jesse, preserve its meaning for a contributor and verify that each reader can use the account."
+summary: "What makes a document clear, precise and useful, and how to tell whether a reader understood what the author meant."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-16 12:14 AM EST
+updated: 2026-12-24 10:42 AM EST
 tags: [handbook, writing, documentation]
 related: [alpha-dino-island-handbook-documents]
 ---
 
-# Writing
+# Writing project documents
 
-Write so Jesse can make a decision and someone who missed the conversation can carry it out for the right reason. Both readers need the same explanation. Give them a common starting point, then let each go as deep as the work requires.
+Suppose you tell a packer, “Finish next-day orders by noon.” If the carrier starts coming at eleven, does the deadline move too?
 
-For project proposals, including proposals in chat, write as the person responsible for the technical work explaining it to the person responsible for the game. Do the analysis. Explain its consequence in ordinary language. Recommend a course of action and make it easy to challenge. A reader should never have to interpret a table of measurements or read code to discover your recommendation.
+> Finish next-day orders before the carrier picks them up or they'll arrive a day late. Pickup is currently at noon.
 
-## Choose the opening
+Now the packer can answer without you. The pickup time can change. The reason for the deadline still holds.
 
-Before drafting, decide what the reader should be able to understand, choose, do or check. Read the request, corrections and [governing sources](knowledge.md#how-to-use-a-handoff). If two readings would lead to different work, look for the decision that settles it. Bring Jesse only the [choice that still needs his judgment](../AGENTS.md#decision-needed-flag).
+Good writing gives someone who missed the discussion enough understanding to think for themselves. Sometimes that includes knowing exactly what nobody has figured out yet.
 
-“Write up the Studio exit” can mean several things. The opening should answer the question the reader actually has.
+- **Understanding.** Readers can explain the point in their own words, say why it matters and carry the reasoning into a new situation.
+- **Operational exactitude.** Readers agree on what's known, what's open and what's required, allowed or forbidden. When a rule settles a question, they reach the same answer. When the choice is theirs, they know the goal and the limits.
+- **Economy of expression.** Make the point easy to grasp on the first reading. A sentence that saves someone from guessing earns its place. When two versions are equally clear and useful, prefer the shorter one.
 
-| Reader’s task | A useful opening |
+## Where this standard applies
+
+This standard covers project Markdown and documents Jesse asks you to write, revise or review in a chat. A creative passage follows its brief and approved editorial choices wherever it appears.
+
+## Before drafting
+
+**Who will read this, and what should they understand or be able to do afterward?** An essay might change how someone sees a problem. A handoff might help them pick up an idea months later. A standard might settle a question that comes up every day.
+
+**What do you need to understand first?** A conversation can take an hour to arrive at a conclusion that sounds obvious once you've heard the argument. What made it convincing? Why did a tempting alternative fall short? When would the answer change?
+
+Read the whole exchange Jesse asked you to use. Follow each relevant idea through the examples, objections and corrections. What did Jesse endorse? What did he keep coming back to? If material is missing, say how that limits the work.
+
+What would a reader miss if they knew only the conclusion? Find those connections before cutting. Otherwise you'll fill the gaps from memory and won't notice them.
+
+## Organize for use
+
+**What belongs in this document?** Make a detail explicit when leaving it out could change what the reader understands, decides or does.
+
+| Document | What will readers want to know? |
 | --- | --- |
-| Get back to play | If you opened Studio from the Visitor Center, choose **Back to game**, then **Resume** on the island. |
-| Judge a proposed change | If the browser keeps Studio open, the grown-up has to remember which tab to find after dismissing a message. I’d keep the directions beside **Back to game** until they leave. That costs space on a small screen. |
-| Investigate a failure | Enter Studio from the Visitor Center. Choose **Back to game**, then **Resume**. Compare the outing and position with the ones you left. Open Studio directly and check that the return button stays hidden. |
+| Essay | What does the author see that I might have missed? How did they come to see it that way? |
+| Proposal | What do you recommend? Where would it help and why? What would change? |
+| Approval request | What would a yes allow? What stays open? How would we judge success? |
+| Standard | When and where does the rule apply? What does it require and why? How can I check my work? |
+| Handoff | What are we trying to accomplish and why? What's been decided? What's up to me? |
+| Plan | Where are we now? What's the goal? What comes next and what's in the way? |
+| Progress update | What changed? How does that affect the work? |
+| Result or review | What did you check and find? Why does it matter? What's still unverified? |
 
-The middle row illustrates a proposal. The [Studio code](../agents-workshop/tools/dinosaur-studio.js) currently uses an alert if the tab stays open. The family would need to try the alternative to judge whether the extra directions help.
+Several of these questions may take just one sentence to answer.
 
-For a design review, lead with what happens to the family today, what you recommend, why and the strongest drawback. State what the evidence can establish and exactly what approval would cover. Jesse should be able to stop there and explain the choice to someone else.
+Suppose a teacher says, “If students see my solution first, I can't tell whether they could find one themselves. Maybe put the solution behind a button.”
 
-For a plan, give the outcome, current position, next action and anything preventing it. For a standard, explain which decisions belong together and why. For a review, lead with the finding that most affects the next decision. Say what you examined, what went wrong, who it affects and what would settle it. If nothing material failed, say what the check covered and where it stopped.
+A designer could follow “Add a solution button” exactly and still give away the answer. The teacher's own words make a better handoff. They explain why the order matters and leave room for a better idea.
 
-## Give readers a way into the detail
+Has the teacher made a rule for every exercise? No. If the teacher adopts one for placement tests, it might read, “On placement tests, show the solution only after students try the problem. This lets the teacher see how they reason on their own.”
 
-Use a heading someone could find by looking for their question. The first sentence under it should still make sense to someone who followed a direct link. Put the answer in the sentence. Use the link for evidence, instructions or further investigation.
+**When revising, read the existing document in full.** A correction may change one detail and leave the rest intact. Keep what works. Put new material where it changes the reader's understanding and follow its consequences through the document. The reader shouldn't need the conversation to piece the result together.
 
-Develop the reasoning in the order a reader needs it. Start with the experience. Explain why the problem occurs, which alternatives matter and how the proposed change affects the experience. Give the evidence and its limits. Put implementation details and instructions for reproducing the work where a contributor can reach them directly.
+## Choose words that can't be misread
 
-A short opening can support a substantial document. Keep the detail that explains a decision or lets someone act. Remove abandoned discussion, drafting history and repetition unless an earlier failure explains why a tempting approach would fail again. A separate technical document makes sense when the procedure or evidence needs maintenance independently of the decision. Link both ways and keep each fact in one authoritative place.
+**How can you make the idea easy to grasp without changing it?** Start with what the reader already knows. Someone looking up a rule usually wants the answer and its exceptions first. Someone encountering an unfamiliar idea may need to see the problem before the solution makes sense.
 
-Use familiar words. Define unfamiliar terms at first use. Keep the same name for the same thing across the game, plans and handbook. Use [shared terms](knowledge.md#terms-and-distinctions) when a distinction recurs. Explain distinctions where they change the answer. A dinosaur can exist in a saved world, be visible from a trail, or be close enough to interact with. Counting one of these cannot establish the other two.
+If you can explain a sentence more clearly in conversation, try those words on the page. Use familiar words where they carry the full meaning. A technical term can save a paragraph or distinguish things a reader might confuse. Keep it when it does that work. Explain it if it's unfamiliar, then use it consistently.
 
-Use prose for reasoning, tables for comparisons, bullets for independent points and numbered steps when order matters. Keep exact controls, filenames, commands, seed values and tolerances where someone needs them. Give distances in metres and dimensions as side × side. Use a diagram when the arrangement matters and give its conclusion in words.
+Sometimes a single word does most of the work.
 
-## Keep the reason that changes the choice
+- “Only the editor may revise the summary” limits who. “The editor may revise only the summary” limits what.
+- “One code per person” and “one code per visit” give different answers when someone returns.
+- “After” tells us which event came first. “Because” says one caused the other.
 
-For a consequential choice, keep the problem, constraint, recommendation and consequence together. Compare reasonable options against the same goal. Explain why you favour one, what the family gives up and what evidence would change your mind.
+When editing someone else's words, preserve their point of view, emphasis and degree of certainty. Keep distinctive phrasing when it carries meaning or voice. A smoother sentence that turns hesitation into confidence misrepresents the speaker.
 
-Jesse may describe an experience and suggest a fix in the same sentence. Recover the experience first. Treat the suggested method or number as a hypothesis unless he has settled it. Test it, point out a conflict or propose a better way to achieve the goal. Preserve an explicit decision even when you would have chosen differently.
+A table can make a comparison visible at a glance. An example can show where a rule stops applying. Would a shorter statement still let readers make the comparison or recognize the exception?
 
-“Make it easier to get back” gives a contributor a direction. Here is an example of how to explain the reason to someone designing a replacement.
+## Say how settled each claim is
 
-> The grown-up opened Studio to show the child a dinosaur. When they finished, they had to find the island among the browser tabs. Opening the island again could start a different outing. Whatever control we use, the family needs to recognize the way back and continue the outing they left.
+“We could do this” proposes an idea. “We've chosen this” settles a choice. “Start building this” assigns the work.
 
-The last sentence explains what should survive a change of controls. A [check of the return](verification.md#follow-the-affected-routes) can establish continuity. To learn whether the control is easy to find, let the family try it without pointing it out.
+Readers should know who decided what, where it applies, what exists today and what's still open.
 
-When you use a source, preserve the relationships that make it useful. A child needs time to recognize an animal, tell the grown-up and wait for a response. A fast pass might show several animals without leaving time to stop. Explain the sequence before presenting a count. When a reason is unknown, say so. Identify your interpretation and the evidence behind it. Keep quotations exact, mark omissions and distinguish a quotation from a paraphrase or proposed wording.
+“The wait fell from six days to two during the trial” says more than “Service improved.” It still leaves open whether the change caused the improvement or whether it would last.
 
-## Explain how the parts depend on one another
+Sometimes the most useful thing a writer contributes is a connection nobody made explicit in the discussion. If it helps the reader and fits what Jesse has established, include it. Explain what led you to that conclusion and what might change it. Keep your interpretation distinct from the author's own words and decisions.
 
-Explain which part makes a choice, which other parts use it, what must change together and what stays independent. Name a failure that would reveal a broken connection.
+If the argument depends on an assumption, explain what changes if it's wrong. Quote accurately, mark omissions and make clear when you're paraphrasing or proposing wording.
 
-For example, a pronunciation belongs with the animal. The question card and notebook both present it. A correction needs one source and a check in both places. Changing the layout of the notebook should leave the spoken name and letter answer alone. If either display changes to use a shortened name, the child still needs to recognize which dinosaur the question concerns.
+## When to ask Jesse for a decision
 
-### When the same idea appears in several places
+**Ask Jesse when finishing a passage would require you to guess what he means or make a decision for him.** Check the request, the source material and his corrections first. If different wordings preserve his meaning, emphasis and voice, choose the clearest one.
 
-Give each presentation a purpose. A control label helps a grown-up act now. A family guide explains what will happen. A contributor’s note explains which behavior a replacement control must preserve. Check that all three give compatible answers. Someone following a direct link may have missed an earlier explanation. Give them the context they need where they arrive.
+Not every uncertainty blocks progress.
 
-When connecting two subjects, say what the reader learns from seeing them together. A pronunciation on a question card helps the grown-up read a name aloud. Seeing it again in the notebook lets the family practise without waiting for another encounter. That relationship should survive a change in where the notebook opens.
+- **If the work depends on an answer you can't establish**, ask the smallest question that would settle it. For example, two plausible readings of a request might lead to different documents.
+- **If the reader needs to know the question is open**, explain what's unresolved, why it matters and what would settle it. If work depends on the answer, say what can proceed in the meantime.
+- **If the answer wouldn't change what the reader understands or does**, leave the question aside.
 
-## Make the boundary clear
+**Flag a conflict before adopting a new idea, even if you think it's better.** Suppose Jesse wants returning visitors to reach their saved work quickly. You might infer that skipping the introduction would help. If Jesse also decided that everyone must see it on every visit, explain the tradeoff and ask whether he wants an exception. Until he decides, the existing rule stands.
 
-Say who acts, under what conditions, what they should observe and which exception changes the outcome. Specify a method when it protects an agreed constraint, determines the result or lets someone repeat a check. Leave routine choices to the contributor.
+When you need Jesse's decision, begin your message with **Decision needed-flag**. Ask the question that affects the others first. Explain what conflicts or remains unclear, what each answer would change and why you recommend one. Continue with any work that doesn't depend on the answer.
 
-For example, two saved outings can share a seed. To test deletion, create two outings from the same seed, rescue a dinosaur in only one, delete the other and reopen the survivor. Its rescue must remain. Two different seeds could conceal a deletion that wrongly treats a seed as the identity of a save.
+## Give instructions
 
-Keep claims at the strength their sources support.
+A reader should know who does what, when and where, why it matters and how to recognize success. Where judgment is theirs, explain what a good choice accomplishes and what it must preserve.
 
-| Claim | What to establish |
-| --- | --- |
-| Decision | Who chose it, when, the reason given and what the choice covers. |
-| Proposal | What would change and whose judgment or approval is still needed. |
-| Assumption | What the reasoning relies on and how a different value might change it. |
-| Implementation | Which version or identifiable working state contains the behavior. |
-| Observation | What happened, under which conditions and when. |
-| Inference | What the evidence suggests, its limits and what would settle the uncertainty. |
+Different methods may work equally well. A particular method belongs in the instruction when it affects the result, protects something that must stay intact or lets someone repeat a check.
 
-Use ordinary sentences when the distinction is already clear. Keep it intact in headings, summaries and chat. A simulation can estimate opportunities to answer. Only observing a family can tell us which ones a child noticed or enjoyed.
+“You must” sets a requirement. “You may” gives permission. “I recommend” offers advice. Use “might” where a possibility could sound like permission.
 
-If sources disagree, compare their dates, subject, authority and scope. A plan and a released game can describe different states. Follow the [decision rule](../AGENTS.md#decision-needed-flag) for a conflict that remains. State what the unresolved choice blocks and what can proceed.
+Give exact names, paths, commands and units where they matter. If a value can vary, say by how much. Spell out boundaries that could change the answer. “Ten or more” includes ten. “More than ten” doesn't.
 
-## Make the result independently checkable
+If two parts of the work depend on each other, explain what each supplies, what has to change together and what can change independently.
 
-Describe a plausible failure that could pass the obvious check. Give the starting conditions, action and observable result that expose it. Use the approved reference or earlier state when something must remain unchanged. If the same mistake could change both the result and its expected value, take the expectation from an independent source.
+## Explain how to check a result
 
-For example, the game and world editor can agree perfectly while both placing the same species at every lake. Test the rule against a new world in which that species is ineligible. Its appearance would expose the exception even if both screens agree.
+Where do you start, what do you do and what should happen? If someone has to judge the result, who decides and what do they need to see?
 
-Report the measured value separately from the threshold, the units and the precision of the measurement. Suppose a proposed action works up to and including 27 m and the display rounds to the nearest metre. At 27.0 m and 27.4 m both labels would read “27 m”. Only the first should offer the action. Those are predictions. To report a result, check the actual distance, label and action together.
+Could the check pass while something important is still wrong? Two reports can agree because they copied the same wrong figure. If one mistake could affect both, check against an independent source.
 
-A child answering with the first letter highlighted leaves open whether they can identify it by sound. Use [Verification](verification.md) to choose the smallest check that answers the question.
+Separate what you expected from what you saw. Include dates, versions, conditions and measurement limits when they affect what you can conclude.
 
-## Keep the explanation current
+## The verification loop: Test the document before finishing
 
-When a decision changes, update the passage that will guide someone’s next action. Trace its effect on examples, instructions and acceptance conditions. Preserve dated findings and say when a new version or a different question limits their use. Keep agreed future work in [Plans](../plans/STANDARDS.md) until it takes effect.
+**How do we know the writing worked?** Checking the draft against the source tells us whether the account is accurate. Hearing someone explain it back tells us what they understood. A document can pass one test and fail the other.
 
-If a reader could follow a summary and do the wrong thing, correct the summary. A qualification hidden in a technical note cannot rescue an inaccurate opening.
+For a correction that preserves meaning, reread the passage in context and check the affected fact or link. For new writing or a change in meaning, even a one-word change, start with what the reader should take away.
 
-## Check the writing through use
+**Can the reader use it?** Try the thing the document is meant to help someone do. Where a rule applies, try a similar case where the answer should change. Do the explanation, examples, instructions and exceptions agree?
 
-For a small correction, read the passage in context and verify the affected fact or link. For substantial writing, do the following before handing it over.
+**What got lost or changed?** Look back through the request, original material and corrections. Can a reader recover the important connections? If the conversation explained something better, bring that explanation into the document.
 
-1. Read the opening alone. Can the intended reader answer the question they came with? For a proposal, can Jesse explain the choice, consequence, evidence limit and next decision?
-2. Follow the document as a contributor arriving without the chat. Locate what to do, why, what must survive and how to check it. Try a nearby case where the answer changes.
-3. Compare the account with the original request, corrections, observations and [decisions](knowledge.md#how-to-use-a-handoff). Look for missing reasons, stronger claims, examples turned into obligations and authority the user never gave.
-4. Follow the links from the usual starting point and check the [document conventions](documents.md). If a chat message explains a consequential point better, improve the document and repeat the affected check.
+Then look in the other direction. What would the draft lead someone to believe or do? What supports that reading? Did a suggestion become a requirement or a personal interpretation become someone else's stated view?
 
-Use [Audit](audit.md#when-to-seek-review) to decide when someone else should try the task. The reader needs the resulting explanation and any remaining limitation. Leave the drafting process out of it.
+**What can you cut?** Two passages may reach the same conclusion for different reasons. Would removing one make anything harder to understand, find, judge or do? Keep the part that helps. Cut the repetition. Check that the reasoning still holds.
+
+**What did someone else understand?** A private draft for your own use needs no cold reader. When others will rely on the document, ask someone who didn't write it and hasn't seen the source material to read it cold. Give them only what the intended reader will have.
+
+> In your own words, what matters here? How do the ideas fit together, and why? What's still open? Where did you have to guess, and what would have helped?
+
+Let them answer before offering clues. If they'll exercise judgment, then give them a new case where a likely misunderstanding would change their decision. Ask what they'd do and why.
+
+**What needs to change?** Whoever delivers the document compares the draft and the reader's account with the original material. If you delegated the writing, that comparison is yours. If you know the discussion, you can check accuracy but you can't read the draft cold. A cold reader can help check the sources after giving their own account.
+
+Look for gaps the reader noticed and ideas they missed entirely. Did they reach any required decision? Where several choices were valid, did they understand the goal and the limits?
+
+Check your own interpretation before revising. The reader may need a missing fact, a clearer connection between facts already there or an honest account of what's unknown. Repair what caused the misunderstanding and repeat only the affected check. A reader who now knows the answer can't test a first impression again.
+
+If no cold reader was available, say what you checked and what remains unverified.
+
+Apply this standard to itself. If you can't say what a change would help someone understand, find or do, leave the wording and headings alone.

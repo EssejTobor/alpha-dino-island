@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-handbook-workflow
-version: "0.9.0"
+version: "0.10.0"
 title: Workflow
 type: standard
 summary: "How to follow a request across the project, coordinate sessions and hand over a checked result."
 created: 2026-12-08 6:39 PM EST
-updated: 2026-12-16 12:11 AM EST
+updated: 2026-12-24 10:49 AM EST
 tags: [handbook, workflow, plans, release, sessions]
 related: [alpha-dino-island-handbook-standards, alpha-dino-island-plans-standards]
 ---
@@ -16,21 +16,21 @@ One contributor owns the combined result. Start with the request and [Now](../pl
 
 ## Working with the user
 
-In contributor instructions, the **user** directs the work. In the game, the **player** operates the controls. Distinguish the grown-up’s task from the child’s when the difference matters.
+The **user** directs the work. The people who use the result may be someone else, and two of them may need different things from it. Say which person you mean when the difference matters. In this game, a grown-up steers and a child finds the letters.
 
 | Request | What to return |
 | --- | --- |
 | Review or brainstorm | Explain the findings, alternatives and consequences in conversation. |
-| Design an experience | Use [Game design and systems engineering](game-design.md) to recommend how play should work and identify the tradeoffs. |
+| Design an experience | Use [Game design and systems engineering](game-design.md) to recommend how it should work for the people using it and identify the tradeoffs. |
 | Analyze an idea | Compare predictions with an independent example or measurement. Explain the consequence, limits and what would change the recommendation. |
 | Develop or revise the plan | Maintain the [plans](../plans/STANDARDS.md) as decisions settle. Show what remains open and what it affects. |
 | Implement a change | Carry it through the affected files and verification. A plan entry alone leaves the request unfinished. |
 
-Read the whole [handoff](knowledge.md#how-to-use-a-handoff), including corrections. Separate what Jesse wants now from possible methods and later work. Recover prior decisions before asking him to repeat them. Use the [decision rule](../AGENTS.md#decision-needed-flag) for a choice the assignment depends on. After an answer, apply it where it changes the work and reconsider which other questions still matter.
+Read the whole [handoff](knowledge.md#how-to-use-a-handoff) and recover earlier decisions before asking Jesse to repeat them. Use the [decision rule](../AGENTS.md#decision-needed-flag) for a choice the assignment depends on. After an answer, apply it where it changes the work and reconsider which other questions still matter.
 
 ## Follow the change through play
 
-The contributor taking the request owns the result across the affected parts, even when others help. Start with what the child can notice or decide and what the grown-up can do about it. Follow the relevant connections below.
+The contributor taking the request owns the result across the affected parts, even when others help. A change can work where it was made and break something that depends on it. Start with what the person using the result will notice or be able to do. Follow that through every place that shares the same information, leads to the same destination or remembers what happened. In this game, use the connections below.
 
 | If the request changes… | Follow it through to the result |
 | --- | --- |
@@ -43,8 +43,8 @@ When asked for a design, explain which connections the proposal would change and
 
 ## From idea to release
 
-1. **Define success.** Describe the family’s or contributor’s starting point, action and expected result. Identify one similar case that should behave differently. Capture a reference before changing anything that must be preserved.
-2. **Trace the work.** Use the [map](../README.md#how-the-repository-is-organized) and the local standards. Check what the actual files do. Begin a local correction at the error. For a shared decision, follow [its effects on play](#follow-the-change-through-play).
+1. **Define success.** Describe where the person using the result starts, what they do and what should happen. Identify one similar case that should behave differently. Capture a reference before changing anything that must be preserved.
+2. **Trace the work.** Use the [map](../README.md#how-the-repository-is-organized) and the local standards. Check what the actual files do. Begin a local correction at the error. For a shared decision, follow [everything that depends on it](#follow-the-change-through-play).
 3. **Make and check the change.** Follow [Code](code.md) or [Documents](documents.md). Run the applicable [checks](verification.md). Apply the [review criteria](audit.md#when-to-seek-review), resolve consequential failures and repeat the affected checks. Compare the combined result with [Done](done.md).
 4. **Get the judgment that matters.** Give the user a short way to try the affected experience and say what remains to judge. Keep playtest evidence local. Carry agreed corrections back into the work.
 5. **For a release**, check the integrated candidate and delivery. After Jesse accepts it, record why the version was made, what changed including small fixes, checks and limitations under `## <version> — <YYYY-MM-DD>` in the [changelog](../CHANGELOG.md). Update the game version in README text and the affected standards. [Close the items](../plans/STANDARDS.md#closing-an-item) and advance only the agreed work. Publication requires separate authorization.

@@ -1,11 +1,11 @@
 ---
 id: alpha-dino-island-plans-standards
-version: "0.8.1"
+version: "0.8.2"
 title: Plans standards
 type: standard
 summary: "How to resume an assignment, preserve choices and close work without losing the reasoning behind it."
 created: 2026-12-08 5:13 PM EST
-updated: 2026-12-16 12:43 AM EST
+updated: 2026-12-24 10:49 AM EST
 tags: [standards, plans, now, next, on-hold, questions, release]
 related: [alpha-dino-island-plans-now, alpha-dino-island-plans-next, alpha-dino-island-plans-on-hold, alpha-dino-island-plans-questions, alpha-dino-island-handbook-workflow, alpha-dino-island-plans-animal-development, alpha-dino-island-archive-standards]
 ---
@@ -34,7 +34,7 @@ Preserve what an example establishes. A family asking for room to look around ca
 
 ### Writing an item
 
-Give each item a descriptive heading. Use [Writing](../handbook/writing.md#choose-the-opening) to put the reader’s next decision first. Cover the relevant questions in the form that makes them easiest to answer. A short correction can fit in a sentence.
+Give each item a descriptive heading. Use [Writing](../handbook/writing.md#organize-for-use) to put the reader’s next decision first. Cover the relevant questions in the form that makes them easiest to answer. A short correction can fit in a sentence.
 
 - **What** changes for the family or contributor? Where does the work belong and what must remain intact?
 - **Why** does it matter? Retain the reason that explains the choice or would justify revisiting it. Mark a missing reason as unknown. Ask only if the answer affects a decision.
